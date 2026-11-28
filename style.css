@@ -829,6 +829,32 @@ footer::before {
     line-height: 1.65;
 }
 
+/* Wider screens: role and dates in a left column, the story beside them,
+   so lines stay around 80 characters instead of running the card's full width */
+@media (min-width: 769px) {
+    .experience-card {
+        display: grid;
+        grid-template-columns: 250px 1fr;
+        column-gap: 28px;
+    }
+
+    .experience-header {
+        flex-direction: column;
+        flex-wrap: nowrap;
+        justify-content: flex-start;
+        gap: 12px;
+        margin-bottom: 0;
+        padding: 0 24px 0 0;
+        border-bottom: none;
+        border-right: 2px solid var(--divider);
+    }
+
+    .experience-meta {
+        align-items: flex-start;
+        text-align: left;
+    }
+}
+
 @keyframes fadeInUp {
     from {
         opacity: 0;
