@@ -239,14 +239,24 @@ nav a:hover {
     height: 9px;
     border-radius: 50%;
     background: #2dd4bf;
-    box-shadow: 0 0 0 0 rgba(45, 212, 191, 0.6);
+    position: relative;
+}
+
+/* The pulse is a ring that grows and fades. Only transform and opacity change, so the
+   browser doesn't repaint the hero every frame (an animated box-shadow did). */
+.status-dot::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    background: rgba(45, 212, 191, 0.55);
     animation: status-pulse 2.4s ease-out infinite;
 }
 
 @keyframes status-pulse {
-    0%   { box-shadow: 0 0 0 0 rgba(45, 212, 191, 0.55); }
-    70%  { box-shadow: 0 0 0 9px rgba(45, 212, 191, 0); }
-    100% { box-shadow: 0 0 0 0 rgba(45, 212, 191, 0); }
+    0%   { transform: scale(1); opacity: 1; }
+    70%  { transform: scale(3); opacity: 0; }
+    100% { transform: scale(3); opacity: 0; }
 }
 
 .snowflakes {
@@ -2218,7 +2228,7 @@ a.log-meta:hover {
     .penguin-avatar,
     .hero-content h1,
     .hero-content p,
-    .status-dot {
+    .status-dot::after {
         animation: none;
     }
 }

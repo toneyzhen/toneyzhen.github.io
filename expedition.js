@@ -324,7 +324,6 @@
         const ctx = canvas.getContext('2d');
         let lon0 = -98;
         const lat0 = 28;
-        let geo = null;
         let running = false;
         let visible = true;
         let last = 0;
@@ -336,46 +335,111 @@
             ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
         }
 
-        function drawRings(rings, cx, cy, r, sinL0, cosL0) {
-            let any = false;
-            for (const ring of rings) {
-                for (let i = 0; i < ring.length; i++) {
-                    const lam = (ring[i][0] - lon0) * Math.PI / 180;
-                    const phi = ring[i][1] * Math.PI / 180;
-                    const cosPhi = Math.cos(phi);
-                    let x = cosPhi * Math.sin(lam);
-                    let y = cosL0 * Math.sin(phi) - sinL0 * cosPhi * Math.cos(lam);
-                    const front = sinL0 * Math.sin(phi) + cosL0 * cosPhi * Math.cos(lam) > 0;
-                    if (front) any = true;
-                    else {
-                        const len = Math.hypot(x, y) || 1;
-                        x /= len;
-                        y /= len;
+        // The map is turned into ready-to-draw numbers once, when it loads, instead of every
+        // frame: each point keeps the sine and cosine of its longitude and latitude, detail
+        // smaller than a pixel at this size is dropped, and each shape remembers roughly where
+        // it is so shapes on the far side can be skipped. Turning the globe is then just
+        // multiplication, which keeps the spin cheap on phones.
+        const RAD = Math.PI / 180;
+        const MIN_STEP = 0.3; // degrees; about a third of a pixel on the preview
+        let shapes = null;
+
+        function prepare(features) {
+            const out = [];
+            for (const f of features) {
+                const g = f.geometry;
+                if (!g) continue;
+                const polys = g.type === 'Polygon' ? [g.coordinates] : g.coordinates;
+                for (const rings of polys) {
+                    let sx = 0, sy = 0, sz = 0;
+                    const packed = rings.map((ring) => {
+                        const pts = [];
+                        let lastLon = Infinity, lastLat = Infinity;
+                        ring.forEach(([lon, lat], i) => {
+                            if (i > 0 && i < ring.length - 1 && Math.abs(lon - lastLon) + Math.abs(lat - lastLat) < MIN_STEP) return;
+                            lastLon = lon;
+                            lastLat = lat;
+                            const l = lon * RAD, ph = lat * RAD;
+                            const sl = Math.sin(l), cl = Math.cos(l), sp = Math.sin(ph), cp = Math.cos(ph);
+                            pts.push(sl, cl, sp, cp);
+                            sx += cp * cl; sy += cp * sl; sz += sp;
+                        });
+                        return new Float32Array(pts);
+                    });
+                    const len = Math.hypot(sx, sy, sz) || 1;
+                    const center = [sx / len, sy / len, sz / len];
+                    // the widest angle from the shape's middle to any of its points
+                    let minDot = 1;
+                    for (const pts of packed) {
+                        for (let i = 0; i < pts.length; i += 4) {
+                            const d = pts[i + 3] * pts[i + 1] * center[0] + pts[i + 3] * pts[i] * center[1] + pts[i + 2] * center[2];
+                            if (d < minDot) minDot = d;
+                        }
                     }
-                    const px = cx + x * r;
-                    const py = cy - y * r;
-                    if (i === 0) ctx.moveTo(px, py);
-                    else ctx.lineTo(px, py);
+                    // skip test: hidden when the middle is more than 90 degrees plus that angle away.
+                    // Shapes wider than a hemisphere (reach 2) are always drawn.
+                    out.push({ rings: packed, center, reach: minDot < 0 ? 2 : Math.sqrt(1 - minDot * minDot) });
+                }
+            }
+            return out;
+        }
+
+        // Adds one shape to the current path. Shapes that share colors are drawn as one path
+        // with a single fill and stroke, which is far cheaper than one fill per country.
+        function traceShape(shape, cx, cy, r, sinL0, cosL0, sinLon0, cosLon0, view) {
+            // entirely on the far side: nothing to draw
+            const facing = shape.center[0] * view[0] + shape.center[1] * view[1] + shape.center[2] * view[2];
+            if (facing < -shape.reach) return false;
+            // a shape with no point facing us is left out, or its outline squashed onto the
+            // globe's edge could fill the whole disc (Antarctica seen from above)
+            let any = false;
+            for (const pts of shape.rings) {
+                for (let i = 0; i < pts.length && !any; i += 4) {
+                    if (sinL0 * pts[i + 2] + cosL0 * pts[i + 3] * (pts[i + 1] * cosLon0 + pts[i] * sinLon0) > 0) any = true;
+                }
+            }
+            if (!any) return false;
+            for (const pts of shape.rings) {
+                for (let i = 0; i < pts.length; i += 4) {
+                    const sl = pts[i], cl = pts[i + 1], sp = pts[i + 2], cp = pts[i + 3];
+                    const sinLam = sl * cosLon0 - cl * sinLon0;
+                    const cosLam = cl * cosLon0 + sl * sinLon0;
+                    let x = cp * sinLam;
+                    let y = cosL0 * sp - sinL0 * cp * cosLam;
+                    if (sinL0 * sp + cosL0 * cp * cosLam <= 0) {
+                        const d = Math.hypot(x, y) || 1;
+                        x /= d;
+                        y /= d;
+                    }
+                    if (i === 0) ctx.moveTo(cx + x * r, cy - y * r);
+                    else ctx.lineTo(cx + x * r, cy - y * r);
                 }
                 ctx.closePath();
             }
             return any;
         }
 
-        function drawFeature(f, fill, stroke, cx, cy, r, sinL0, cosL0) {
-            const g = f.geometry;
-            if (!g) return;
-            const polys = g.type === 'Polygon' ? [g.coordinates] : g.coordinates;
-            for (const rings of polys) {
-                ctx.beginPath();
-                if (!drawRings(rings, cx, cy, r, sinL0, cosL0)) continue;
-                ctx.fillStyle = fill;
-                ctx.fill('evenodd');
-                if (stroke) {
-                    ctx.strokeStyle = stroke;
-                    ctx.stroke();
-                }
-            }
+        // The glow and the ocean never change, so they're painted once per size and copied in
+        let backdrop = null;
+        function paintBackdrop(w, h, cx, cy, r) {
+            const dpr = canvas.width / w;
+            backdrop = document.createElement('canvas');
+            backdrop.width = canvas.width;
+            backdrop.height = canvas.height;
+            const b = backdrop.getContext('2d');
+            b.setTransform(dpr, 0, 0, dpr, 0, 0);
+            const glow = b.createRadialGradient(cx, cy, r * 0.9, cx, cy, r * 1.25);
+            glow.addColorStop(0, 'rgba(125, 211, 252, 0.25)');
+            glow.addColorStop(1, 'rgba(125, 211, 252, 0)');
+            b.fillStyle = glow;
+            b.fillRect(0, 0, w, h);
+            const ocean = b.createRadialGradient(cx - r * 0.3, cy - r * 0.3, r * 0.1, cx, cy, r);
+            ocean.addColorStop(0, '#12305a');
+            ocean.addColorStop(1, '#071429');
+            b.beginPath();
+            b.arc(cx, cy, r, 0, Math.PI * 2);
+            b.fillStyle = ocean;
+            b.fill();
         }
 
         function draw() {
@@ -384,36 +448,33 @@
             const r = Math.min(w, h) / 2 - 14;
             const cx = w / 2;
             const cy = h / 2 - 6;
-            ctx.clearRect(0, 0, w, h);
+            if (!backdrop || backdrop.width !== canvas.width || backdrop.height !== canvas.height) paintBackdrop(w, h, cx, cy, r);
+            ctx.save();
+            ctx.setTransform(1, 0, 0, 1, 0, 0);
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            ctx.drawImage(backdrop, 0, 0);
+            ctx.restore();
 
-            const glow = ctx.createRadialGradient(cx, cy, r * 0.9, cx, cy, r * 1.25);
-            glow.addColorStop(0, 'rgba(125, 211, 252, 0.25)');
-            glow.addColorStop(1, 'rgba(125, 211, 252, 0)');
-            ctx.fillStyle = glow;
-            ctx.fillRect(0, 0, w, h);
-
-            const ocean = ctx.createRadialGradient(cx - r * 0.3, cy - r * 0.3, r * 0.1, cx, cy, r);
-            ocean.addColorStop(0, '#12305a');
-            ocean.addColorStop(1, '#071429');
-            ctx.beginPath();
-            ctx.arc(cx, cy, r, 0, Math.PI * 2);
-            ctx.fillStyle = ocean;
-            ctx.fill();
-
-            if (geo) {
+            if (shapes) {
                 ctx.save();
                 ctx.beginPath();
                 ctx.arc(cx, cy, r, 0, Math.PI * 2);
                 ctx.clip();
                 ctx.lineWidth = 0.6;
-                const sinL0 = Math.sin(lat0 * Math.PI / 180);
-                const cosL0 = Math.cos(lat0 * Math.PI / 180);
-                for (const f of geo.countries) {
-                    const hit = isVisited(f);
-                    drawFeature(f, hit ? VISITED_FILL : 'rgba(125, 211, 252, 0.16)', 'rgba(125, 211, 252, 0.35)', cx, cy, r, sinL0, cosL0);
-                }
-                for (const f of geo.states) {
-                    if (isVisited(f)) drawFeature(f, VISITED_FILL, 'rgba(4, 18, 31, 0.6)', cx, cy, r, sinL0, cosL0);
+                const sinL0 = Math.sin(lat0 * RAD), cosL0 = Math.cos(lat0 * RAD);
+                const sinLon0 = Math.sin(lon0 * RAD), cosLon0 = Math.cos(lon0 * RAD);
+                const view = [cosL0 * cosLon0, cosL0 * sinLon0, sinL0];
+                for (const group of shapes) {
+                    ctx.beginPath();
+                    let any = false;
+                    for (const shape of group.shapes) {
+                        if (traceShape(shape, cx, cy, r, sinL0, cosL0, sinLon0, cosLon0, view)) any = true;
+                    }
+                    if (!any) continue;
+                    ctx.fillStyle = group.fill;
+                    ctx.fill('evenodd');
+                    ctx.strokeStyle = group.stroke;
+                    ctx.stroke();
                 }
                 ctx.restore();
             }
@@ -457,7 +518,12 @@
         $('globeOpen').addEventListener('click', updateRunning);
 
         loadGeo().then((g) => {
-            geo = g;
+            const visitedCountries = g.countries.filter(isVisited);
+            shapes = [
+                { fill: 'rgba(125, 211, 252, 0.16)', stroke: 'rgba(125, 211, 252, 0.35)', shapes: prepare(g.countries.filter((f) => !isVisited(f))) },
+                { fill: VISITED_FILL, stroke: 'rgba(125, 211, 252, 0.35)', shapes: prepare(visitedCountries) },
+                { fill: VISITED_FILL, stroke: 'rgba(4, 18, 31, 0.6)', shapes: prepare(g.states.filter(isVisited)) },
+            ];
             draw();
             updateRunning();
         }).catch(() => {});
