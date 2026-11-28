@@ -1,28 +1,28 @@
 {
-  "updated": "2026-11-27T23:43+00:00",
+  "updated": "2026-11-28T22:14+00:00",
   "recent": {
-    "name": "Heather",
-    "artist": "Conan Gray",
-    "art": "https://lastfm-img.freetls.fastly.net/i/u/300x300/4f133a7c64471f91a30bf6ae80946c8c.jpg",
+    "name": "Monëy So Big",
+    "artist": "Yeat",
+    "art": "https://lastfm-img.freetls.fastly.net/i/u/300x300/1e89fbb3aa2514cc450f01db338071b2.gif",
     "nowPlaying": false,
-    "playedAt": 1795823031
+    "playedAt": 1795904052
   },
   "topArtists": [
     {
       "name": "Sabrina Carpenter",
-      "plays": 280
+      "plays": 284
     },
     {
       "name": "Olivia Rodrigo",
-      "plays": 150
+      "plays": 157
     },
     {
       "name": "Taylor Swift",
-      "plays": 141
+      "plays": 151
     },
     {
       "name": "Future",
-      "plays": 119
+      "plays": 126
     },
     {
       "name": "XXXTENTACION",
@@ -33,17 +33,17 @@
     {
       "name": "opposite",
       "artist": "Sabrina Carpenter",
-      "plays": 224
+      "plays": 228
     },
     {
       "name": "Life Is Good (feat. Drake)",
       "artist": "Future",
-      "plays": 102
+      "plays": 108
     },
     {
       "name": "Heather",
       "artist": "Conan Gray",
-      "plays": 66
+      "plays": 83
     },
     {
       "name": "3.5",
@@ -57,7 +57,7 @@
     }
   ],
   "stats": {
-    "plays": 2768,
+    "plays": 2984,
     "since": 1794423867
   }
 }
