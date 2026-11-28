@@ -620,29 +620,39 @@
         return canvas.toDataURL('image/jpeg', 0.9);
     }
 
-    async function openGlobe() {
-        const dialog = $('globeDialog');
-        dialog.showModal();
-        const stage = $('globeStage');
-        const loading = $('globeLoading');
+    const globeDialog = $('globeDialog');
+    const globeStage = $('globeStage');
+    const globeLoading = $('globeLoading');
+    let textureUrl = null; // the painted map, kept (a couple of MB) so reopening is quicker
 
-        if (globe) {
-            globe.resumeAnimation();
-            globe.width(stage.clientWidth).height(stage.clientHeight);
-            return;
-        }
+    // One resize watcher for the page's lifetime; it sizes whichever globe is showing
+    new ResizeObserver(() => {
+        if (globe && globeDialog.open) globe.width(globeStage.clientWidth).height(globeStage.clientHeight);
+    }).observe(globeStage);
+
+    function showGlobeMessage(text) {
+        globeLoading.textContent = text;
+        globeStage.replaceChildren(globeLoading);
+    }
+
+    async function openGlobe() {
+        globeDialog.showModal();
+        if (globe) return;
+        showGlobeMessage('Loading the globe…');
 
         try {
             const [geo] = await Promise.all([loadGeo(), loadScript('vendor/globe.gl.min.js')]);
+            if (!globeDialog.open || globe) return; // closed while it was loading
             // Only the visited places are 3D shapes; everything else is painted onto the globe's image.
             const visited = geo.countries.concat(geo.states).filter(isVisited);
             const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+            textureUrl = textureUrl || globeTexture(geo);
 
-            globe = new Globe(stage, { animateIn: !reduceMotion })
-                .width(stage.clientWidth)
-                .height(stage.clientHeight)
+            globe = new Globe(globeStage, { animateIn: !reduceMotion })
+                .width(globeStage.clientWidth)
+                .height(globeStage.clientHeight)
                 .backgroundColor('rgba(0,0,0,0)')
-                .globeImageUrl(globeTexture(geo))
+                .globeImageUrl(textureUrl)
                 .showAtmosphere(true)
                 .atmosphereColor('#7dd3fc')
                 .atmosphereAltitude(0.2)
@@ -653,7 +663,7 @@
                 .polygonStrokeColor(() => 'rgba(153, 246, 228, 0.6)')
                 .polygonAltitude((f) => (f.properties.name === selected ? 0.05 : 0.02))
                 .polygonLabel((f) => `<div class="globe-tooltip"><b>${esc(f.properties.name)}</b><br>Been here</div>`)
-                .onPolygonHover((f) => { stage.style.cursor = f ? 'pointer' : ''; })
+                .onPolygonHover((f) => { globeStage.style.cursor = f ? 'pointer' : ''; })
                 .onPolygonClick((f) => selectPlace(f.properties.name));
 
             // Rendering at 3x on a phone costs 9x the pixels for little visible gain
@@ -664,20 +674,26 @@
             controls.autoRotateSpeed = 0.5;
             controls.addEventListener('start', () => { controls.autoRotate = false; });
             globe.pointOfView({ lat: 34, lng: -98, altitude: 2.3 });
-
-            new ResizeObserver(() => {
-                if (dialog.open) globe.width(stage.clientWidth).height(stage.clientHeight);
-            }).observe(stage);
-            if (loading) loading.remove();
+            globeLoading.remove();
         } catch (err) {
-            const message = loading || el('p', 'globe-loading');
-            message.textContent = "The 3D globe couldn't load in this browser. The places are listed beside it.";
-            stage.replaceChildren(message);
+            showGlobeMessage("The 3D globe couldn't load in this browser. The places are listed beside it.");
         }
     }
 
+    // Closing frees the 3D globe. Its map image and 3D engine hold a few hundred MB, which
+    // would otherwise stay taken for as long as the page is open. Reopening rebuilds it.
+    function releaseGlobe() {
+        if (!globe) return;
+        const renderer = globe.renderer();
+        globe.pauseAnimation();
+        renderer.dispose();
+        renderer.forceContextLoss();
+        globe = null;
+        showGlobeMessage('Loading the globe…');
+    }
+
     $('globeOpen').addEventListener('click', openGlobe);
-    $('globeDialog').addEventListener('close', () => { if (globe) globe.pauseAnimation(); });
+    globeDialog.addEventListener('close', releaseGlobe);
 
     fetch('data/places.json', { cache: 'no-cache' })
         .then((r) => r.json())

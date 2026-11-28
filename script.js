@@ -197,8 +197,10 @@ createScrollPenguin();
     if (!link || !dialog || !pages || typeof dialog.showModal !== 'function') return;
 
     const pdfUrl = link.getAttribute('href');
+    let task = null; // the PDF.js loading task; destroying it frees the document and its worker
     let doc = null;
     let renderedWidth = 0;
+    let visit = 0; // counts openings, so work from an earlier opening knows it's stale
 
     function showStatus(text, withLink) {
         const p = document.createElement('p');
@@ -215,14 +217,15 @@ createScrollPenguin();
         pages.replaceChildren(p);
     }
 
+    // Starts loading the PDF. The returned task can be destroyed to stop PDF.js and free its memory.
     async function loadDocument() {
         const base = document.baseURI;
         const pdfjs = await import(new URL('vendor/pdfjs/pdf.min.mjs', base).href);
         pdfjs.GlobalWorkerOptions.workerSrc = new URL('vendor/pdfjs/pdf.worker.min.mjs', base).href;
-        return pdfjs.getDocument({ url: new URL(pdfUrl, base).href }).promise;
+        return pdfjs.getDocument({ url: new URL(pdfUrl, base).href });
     }
 
-    async function render() {
+    async function render(mine = visit) {
         const width = Math.min(pages.clientWidth - 2 * parseFloat(getComputedStyle(pages).paddingLeft), 820);
         if (width <= 0 || Math.abs(width - renderedWidth) < 40) return;
         renderedWidth = width;
@@ -230,6 +233,7 @@ createScrollPenguin();
         const out = [];
         for (let n = 1; n <= doc.numPages; n++) {
             const page = await doc.getPage(n);
+            if (mine !== visit) return;
             const viewport = page.getViewport({ scale: width / page.getViewport({ scale: 1 }).width });
             const canvas = document.createElement('canvas');
             canvas.width = Math.floor(viewport.width * dpr);
@@ -263,23 +267,43 @@ createScrollPenguin();
             });
             out.push(wrap);
         }
+        if (mine !== visit) return;
         pages.replaceChildren(...out);
     }
 
     async function open() {
         dialog.showModal();
+        const mine = ++visit;
         try {
             if (!doc) {
                 showStatus('Loading resume…');
-                doc = await loadDocument();
+                const t = await loadDocument();
+                if (mine !== visit) { t.destroy(); return; } // closed while loading
+                task = t;
+                doc = await task.promise;
+                if (mine !== visit) return;
             }
-            await render();
+            await render(mine);
         } catch (err) {
+            if (mine !== visit) return;
             console.warn('Resume viewer:', err);
             renderedWidth = 0;
             showStatus("The resume couldn't be displayed here.", true);
         }
     }
+
+    // Closing frees the drawn pages and PDF.js, which together hold about 100 MB.
+    // The PDF file itself stays in the browser's cache, so reopening is quick.
+    dialog.addEventListener('close', () => {
+        visit++;
+        pages.replaceChildren();
+        renderedWidth = 0;
+        doc = null;
+        if (task) {
+            task.destroy();
+            task = null;
+        }
+    });
 
     link.addEventListener('click', (e) => {
         e.preventDefault();
