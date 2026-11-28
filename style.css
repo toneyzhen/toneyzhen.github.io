@@ -11,7 +11,8 @@
     --horizon: rgba(125, 211, 252, 0.7);
     --horizon-glow: rgba(125, 211, 252, 0.3);
     --section-bg: #112240;
-    --section-alt-bg: #0f1f3b;
+    --section-alt-bg: #0a1630;
+    --heading: #f0f7ff;
     --card-bg: #172d50;
     --ice-border: #22426a;
     --divider: #1c3557;
@@ -299,18 +300,45 @@ main section:nth-child(even) {
     background: var(--section-alt-bg);
 }
 
+/* a fainter echo of the horizon line where each later section begins */
+main section:not(.hero):not(.hero + section) {
+    border-top: 2px solid rgba(125, 211, 252, 0.45);
+    box-shadow: 0 -6px 24px rgba(125, 211, 252, 0.18);
+}
+
 /* the two tallest sections sit a little tighter */
 #projects,
 #log {
     padding: 44px 0 50px;
 }
 
+/* Section titles: the only near-white text on the page, with an accent bar underneath */
 h2 {
-    font-size: 36px;
+    font-size: 44px;
+    font-weight: 800;
+    letter-spacing: -0.01em;
     text-align: center;
-    margin-bottom: 28px;
-    color: var(--accent);
+    margin-bottom: 34px;
+    color: var(--heading);
     position: relative;
+}
+
+h2::after {
+    content: "";
+    display: block;
+    width: 56px;
+    height: 4px;
+    margin: 14px auto 0;
+    border-radius: 2px;
+    background: linear-gradient(90deg, #2dd4bf, #7dd3fc);
+    box-shadow: 0 0 14px rgba(125, 211, 252, 0.45);
+}
+
+@media (max-width: 600px) {
+    h2 {
+        font-size: 32px;
+        margin-bottom: 28px;
+    }
 }
 
 .projects-grid {
