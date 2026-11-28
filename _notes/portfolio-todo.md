@@ -29,5 +29,4 @@ skips folders starting with `_`, so this note isn't part of the live site.
 - Live Last.fm shows whatever played last, which isn't under my control.
 
 ## Experience
-- Research assistant: give the 79% accuracy a baseline.
-- Internship: tighten to one line.
+- Research assistant: give the 79% accuracy a baseline, if there is one.
