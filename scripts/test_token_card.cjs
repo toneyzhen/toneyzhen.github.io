@@ -13,14 +13,14 @@ vm.createContext(context);
 vm.runInContext(source.slice(start, end), context);
 
 context.renderTokens({
-    series: [{ key: 'opus', label: 'Opus' }, { key: 'gpt-test', label: 'GPT Test' }],
-    totals: { opus: 1000000, 'gpt-test': 500000 },
-    weeks: [{ start: '2026-11-23', opus: 1, 'gpt-test': 1 }],
+    series: [{ key: 'claude', label: 'Claude Code' }, { key: 'codex', label: 'Codex' }],
+    totals: { claude: 1000000, codex: 500000 },
+    weeks: [{ start: '2026-11-23', claude: 1, codex: 1 }],
     since: '2026-01-02', updated: '2026-11-29',
 });
 assert.equal(nodes.tokenTotal.textContent, '1.5M');
 assert.match(nodes.tokenSince.textContent, /tokens recorded since.*2026/);
-assert.equal(nodes.tokenBreakdown.textContent, 'Opus: 1M · GPT Test: 500k');
+assert.equal(nodes.tokenBreakdown.textContent, 'Claude Code: 1M · Codex: 500k');
 assert.match(nodes.tokenTotal.title, /excluding cached input reads/);
 assert.equal(nodes.tokenCard.hidden, false);
 
@@ -30,5 +30,5 @@ assert.equal(nodes.tokenCard.hidden, true);
 
 context.renderTokens(JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'data', 'tokens.json'), 'utf8')));
 assert.equal(nodes.tokenCard.hidden, false);
-assert.match(nodes.tokenBreakdown.textContent, /Opus.*gpt-/);
+assert.match(nodes.tokenBreakdown.textContent, /Claude Code.*Codex/);
 console.log('Token card checks passed (all-history total, breakdown, empty data, real export).');

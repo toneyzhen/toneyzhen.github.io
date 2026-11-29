@@ -62,6 +62,8 @@ class TokenUsageTests(unittest.TestCase):
         self.write(self.codex, "a.jsonl", self.codex_records())
         data = usage.build(self.claude, 1, (self.codex, self.archive))
         self.assertEqual(sum(data["totals"].values()), 320)
+        self.assertEqual(data["series"], [{"key": "codex", "label": "Codex"}])
+        self.assertEqual(data["totals"], {"codex": 320})
         self.assertEqual(data["since"], "2026-01-02")
         self.assertFalse(data["cached_input_reads_included"])
         self.assertEqual(sum(v for k, v in data["weeks"][0].items() if k != "start"), 0)
@@ -71,6 +73,18 @@ class TokenUsageTests(unittest.TestCase):
         data = usage.build(self.root / "missing", 2, (self.root / "also-missing",))
         self.assertEqual(data["totals"], {})
         self.assertIsNone(data["since"])
+
+    def test_public_breakdown_groups_models_by_tool(self):
+        records = [{"type": "assistant", "timestamp": "2026-01-02T12:00:00Z", "message": {
+            "id": str(i), "model": model, "usage": {"output_tokens": 10}}}
+            for i, model in enumerate(['claude-opus-test', 'claude-sonnet-test'])]
+        self.write(self.claude, 'a.jsonl', records)
+        self.write(self.codex, 'a.jsonl', self.codex_records())
+        data = usage.build(self.claude, 26, (self.codex,))
+        self.assertEqual(data['totals'], {'claude': 20, 'codex': 320})
+        self.assertEqual(data['series'], [{'key': 'claude', 'label': 'Claude Code'}, {'key': 'codex', 'label': 'Codex'}])
+        self.assertNotIn('gpt-', json.dumps(data))
+        self.assertNotIn('opus', json.dumps(data))
 
     def test_independent_sessions_with_equal_counters_both_count(self):
         records = self.codex_records()

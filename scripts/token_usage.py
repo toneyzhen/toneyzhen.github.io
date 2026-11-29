@@ -131,10 +131,15 @@ def build(logs_dir, weeks_back, codex_dirs=()):
     today = datetime.now().astimezone().date()
     this_week = today - timedelta(days=today.weekday())  # weeks start on Monday, local time
     starts = [this_week - timedelta(weeks=i) for i in range(weeks_back - 1, -1, -1)]
-    weeks = {s: {key: 0 for key, _ in FAMILIES} for s in starts}
+    weeks = {s: {} for s in starts}
     totals = {}
     first = None
-    for stamp, fam, tokens in chain(read_replies(logs_dir), read_codex_replies(*codex_dirs)):
+    # Publish tool totals; individual model names remain local to the readers.
+    records = chain(
+        ((stamp, "claude", tokens) for stamp, _, tokens in read_replies(logs_dir)),
+        ((stamp, "codex", tokens) for stamp, _, tokens in read_codex_replies(*codex_dirs)),
+    )
+    for stamp, fam, tokens in records:
         if not tokens:
             continue
         try:
@@ -146,9 +151,8 @@ def build(logs_dir, weeks_back, codex_dirs=()):
         week = day - timedelta(days=day.weekday())
         if week in weeks:
             weeks[week][fam] = weeks[week].get(fam, 0) + tokens
-    labels = dict(FAMILIES + [("other", "Other Claude models"), ("codex-other", "Other Codex models")])
-    order = list(labels)
-    used = sorted(totals, key=lambda k: (order.index(k) if k in order else len(order), k))
+    labels = {"claude": "Claude Code", "codex": "Codex"}
+    used = [key for key in labels if totals.get(key)]
     return {
         "updated": datetime.now(timezone.utc).date().isoformat(),
         "source": "Claude Code + Codex",
@@ -216,7 +220,7 @@ def main():
         sys.exit("No agent logs found. Set --logs or --codex-logs to an existing history folder.")
     data = build(args.logs, args.weeks, (args.codex_logs, args.codex_archive))
     shown = sum(sum(v for k, v in w.items() if k != "start") for w in data["weeks"])
-    print(f"Last {args.weeks} weeks: {shown:,} tokens across {len(data['series'])} model families "
+    print(f"Last {args.weeks} weeks: {shown:,} tokens across {len(data['series'])} tools "
           f"(logs since {data['since'] or 'n/a'})")
     print(f"Total recorded: {sum(data['totals'].values()):,} tokens (cached input reads excluded)")
 
