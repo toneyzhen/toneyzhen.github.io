@@ -1,35 +1,37 @@
 #!/usr/bin/env python3
-"""Weekly Claude Code token totals for the site's "Building with AI" chart.
+"""Claude Code and Codex token totals for the site's "Building with AI" log.
 
-Claude Code records every reply, with its model and exact token counts, in log files on
-your computer (~/.claude/projects/**/*.jsonl). This reads them and totals tokens per week
-per model family. Counted: tokens in, new context written to the cache, and tokens out.
-Cache reads (Claude re-reading the same context every turn) are left out; they would
-inflate the totals roughly 50-100x.
+Reads original agent histories, including sessions run through T3 Code:
+~/.claude/projects/**/*.jsonl and ~/.codex/{sessions,archived_sessions}/**/*.jsonl.
+Counted: fresh input, new context written to the cache, and output. Cached input
+reads are excluded. Codex includes cached reads in input_tokens, so subtract them;
+Claude reports them separately. Reasoning is already included in Codex output.
+Totals cover available history; weekly buckets cover the latest 26 weeks.
 
-Only weekly totals leave your computer: no prompts, code, file names or project names.
+Only aggregate totals leave your computer: no prompts, code, file names or project names.
 
 Usage:
   python scripts/token_usage.py              # write data/tokens.json in this repo
   python scripts/token_usage.py --publish    # upload data/tokens.json to GitHub instead
                                              # (needs the GitHub CLI: gh auth login)
-Options: --logs DIR, --weeks N (default 26), --repo OWNER/NAME, --dry-run
+Options: --logs DIR, --codex-logs DIR, --codex-archive DIR, --weeks N (default 26),
+         --repo OWNER/NAME, --dry-run
 """
 
 import argparse
 import base64
 import json
 import os
-import re
 import subprocess
 import sys
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
+from itertools import chain
 
 REPO = "toneyzhen/toneyzhen.github.io"
 FILE = "data/tokens.json"
 # Fixed order = fixed colors on the site; a family keeps its color whichever others appear.
-FAMILIES = [("opus", "Opus"), ("sonnet", "Sonnet"), ("haiku", "Haiku"), ("other", "Other models")]
+FAMILIES = [("opus", "Opus"), ("sonnet", "Sonnet"), ("haiku", "Haiku")]
 
 
 def default_logs_dir():
@@ -37,9 +39,36 @@ def default_logs_dir():
     return Path(config) / "projects" if config else Path.home() / ".claude" / "projects"
 
 
+def codex_home():
+    return Path(os.environ.get("CODEX_HOME") or Path.home() / ".codex")
+
+
+def log_files(root):
+    # Claude's encoded project names can exceed Windows' legacy 260-character limit.
+    path = str(Path(root).resolve())
+    if os.name == "nt" and not path.startswith("\\\\?\\"):
+        path = "\\\\?\\UNC\\" + path[2:] if path.startswith("\\\\") else "\\\\?\\" + path
+    return Path(path).rglob("*.jsonl")
+
+
+def json_lines(path):
+    """Ignore incomplete trailing records while an agent is still writing its log."""
+    try:
+        with path.open(encoding="utf-8", errors="replace") as lines:
+            for line in lines:
+                try:
+                    entry = json.loads(line)
+                except ValueError:
+                    continue
+                if isinstance(entry, dict):
+                    yield entry
+    except OSError as exc:
+        print(f"Couldn't read an agent log: {exc.strerror}", file=sys.stderr)
+
+
 def family(model):
     m = (model or "").lower()
-    for key, _ in FAMILIES[:-1]:
+    for key, _ in FAMILIES:
         if key in m:
             return key
     return "other"
@@ -48,59 +77,87 @@ def family(model):
 def read_replies(logs_dir):
     """One entry per reply. Claude Code writes a reply once per content block, so dedupe by id."""
     replies = {}
-    for path in Path(logs_dir).rglob("*.jsonl"):
-        try:
-            lines = path.open(encoding="utf-8", errors="replace")
-        except OSError:
-            continue
-        with lines:
-            for line in lines:
-                if '"usage"' not in line:
-                    continue
-                try:
-                    entry = json.loads(line)
-                except ValueError:
-                    continue
-                msg = entry.get("message")
-                if entry.get("type") != "assistant" or not isinstance(msg, dict) or not msg.get("usage"):
-                    continue
-                if (msg.get("model") or "").startswith("<"):  # synthetic placeholder replies
-                    continue
-                usage = msg["usage"]
-                tokens = sum(int(usage.get(k) or 0) for k in ("input_tokens", "cache_creation_input_tokens", "output_tokens"))
-                key = (msg.get("id") or entry.get("uuid"), entry.get("requestId"))
-                stamp = entry.get("timestamp")
-                if not stamp or not key[0]:
-                    continue
-                prev = replies.get(key)
-                if not prev or tokens > prev[2]:
-                    replies[key] = (stamp, family(msg.get("model")), tokens)
+    for path in log_files(logs_dir):
+        for entry in json_lines(path):
+            msg = entry.get("message")
+            if entry.get("type") != "assistant" or not isinstance(msg, dict) or not msg.get("usage"):
+                continue
+            if (msg.get("model") or "").startswith("<"):
+                continue
+            usage = msg["usage"]
+            tokens = sum(int(usage.get(k) or 0) for k in ("input_tokens", "cache_creation_input_tokens", "output_tokens"))
+            key = msg.get("id") or entry.get("uuid")
+            stamp = entry.get("timestamp")
+            if not stamp or not key:
+                continue
+            prev = replies.get(key)
+            if not prev or tokens > prev[2]:
+                replies[key] = (stamp, family(msg.get("model")), tokens)
     return replies.values()
 
 
-def build(logs_dir, weeks_back):
+def read_codex_replies(*roots):
+    """Difference cumulative session counters; repeated snapshots and file copies count once."""
+    sessions = {}
+    for root in roots:
+        for path in log_files(root):
+            session, model = None, "codex-other"
+            for entry in json_lines(path):
+                payload = entry.get("payload") or {}
+                if entry.get("type") == "session_meta":
+                    session = payload.get("id") or payload.get("session_id")
+                elif entry.get("type") == "turn_context":
+                    model = payload.get("model") or model
+                elif entry.get("type") == "event_msg" and payload.get("type") == "token_count":
+                    usage = (payload.get("info") or {}).get("total_token_usage")
+                    stamp = entry.get("timestamp")
+                    if not session or not stamp or not isinstance(usage, dict):
+                        continue
+                    counters = tuple(max(0, int(usage.get(k) or 0)) for k in (
+                        "input_tokens", "cached_input_tokens", "output_tokens"))
+                    sessions.setdefault(session, []).append((stamp, model, counters))
+    for events in sessions.values():
+        previous = (0, 0, 0)
+        for stamp, model, counters in sorted(events, key=lambda e: e[0]):
+            # High water marks also ignore older snapshots copied into resumed logs.
+            delta = tuple(max(0, value - old) for value, old in zip(counters, previous))
+            previous = tuple(max(value, old) for value, old in zip(counters, previous))
+            tokens = max(0, delta[0] - delta[1]) + delta[2]
+            if tokens:
+                yield stamp, model, tokens
+
+
+def build(logs_dir, weeks_back, codex_dirs=()):
     today = datetime.now().astimezone().date()
     this_week = today - timedelta(days=today.weekday())  # weeks start on Monday, local time
     starts = [this_week - timedelta(weeks=i) for i in range(weeks_back - 1, -1, -1)]
     weeks = {s: {key: 0 for key, _ in FAMILIES} for s in starts}
-    totals = {key: 0 for key, _ in FAMILIES}
+    totals = {}
     first = None
-    for stamp, fam, tokens in read_replies(logs_dir):
-        day = datetime.fromisoformat(stamp.replace("Z", "+00:00")).astimezone().date()
+    for stamp, fam, tokens in chain(read_replies(logs_dir), read_codex_replies(*codex_dirs)):
+        if not tokens:
+            continue
+        try:
+            day = datetime.fromisoformat(stamp.replace("Z", "+00:00")).astimezone().date()
+        except (ValueError, TypeError):
+            continue
         first = min(first, day) if first else day
-        totals[fam] += tokens
+        totals[fam] = totals.get(fam, 0) + tokens
         week = day - timedelta(days=day.weekday())
         if week in weeks:
-            weeks[week][fam] += tokens
-    used = [(k, label) for k, label in FAMILIES if totals[k]]
+            weeks[week][fam] = weeks[week].get(fam, 0) + tokens
+    labels = dict(FAMILIES + [("other", "Other Claude models"), ("codex-other", "Other Codex models")])
+    order = list(labels)
+    used = sorted(totals, key=lambda k: (order.index(k) if k in order else len(order), k))
     return {
         "updated": datetime.now(timezone.utc).date().isoformat(),
-        "source": "Claude Code",
+        "source": "Claude Code + Codex",
+        "cached_input_reads_included": False,
         "estimated": False,
         "since": first.isoformat() if first else None,
-        "series": [{"key": k, "label": label} for k, label in used],
-        "totals": {k: totals[k] for k, _ in used},
-        "weeks": [{"start": s.isoformat(), **{k: weeks[s][k] for k, _ in used}} for s in starts],
+        "series": [{"key": k, "label": labels.get(k, k)} for k in used],
+        "totals": {k: totals[k] for k in used},
+        "weeks": [{"start": s.isoformat(), **{k: weeks[s].get(k, 0) for k in used}} for s in starts],
     }
 
 
@@ -128,7 +185,7 @@ def publish(data, repo, dry_run):
         print("Token totals unchanged; nothing to upload.")
         return
     body = {
-        "message": "Update token usage from Claude Code",
+        "message": "Update token usage from Claude Code and Codex",
         "content": base64.b64encode((json.dumps(data, indent=2) + "\n").encode()).decode(),
         **({"sha": sha} if sha else {}),
     }
@@ -144,6 +201,8 @@ def publish(data, repo, dry_run):
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--logs", default=str(default_logs_dir()), help="Claude Code projects folder")
+    ap.add_argument("--codex-logs", default=str(codex_home() / "sessions"), help="Codex sessions folder")
+    ap.add_argument("--codex-archive", default=str(codex_home() / "archived_sessions"), help="Archived Codex sessions folder")
     ap.add_argument("--weeks", type=int, default=26)
     ap.add_argument("--publish", action="store_true", help="upload to GitHub with the gh CLI instead of writing locally")
     ap.add_argument("--repo", default=REPO)
@@ -151,19 +210,22 @@ def main():
     ap.add_argument("--dry-run", action="store_true")
     args = ap.parse_args()
 
-    if not Path(args.logs).is_dir():
-        sys.exit(f"No Claude Code logs at {args.logs}. Use --logs to point at your .claude/projects folder.")
-    data = build(args.logs, args.weeks)
+    if args.weeks < 1:
+        ap.error("--weeks must be positive")
+    if not any(Path(p).is_dir() for p in (args.logs, args.codex_logs, args.codex_archive)):
+        sys.exit("No agent logs found. Set --logs or --codex-logs to an existing history folder.")
+    data = build(args.logs, args.weeks, (args.codex_logs, args.codex_archive))
     shown = sum(sum(v for k, v in w.items() if k != "start") for w in data["weeks"])
     print(f"Last {args.weeks} weeks: {shown:,} tokens across {len(data['series'])} model families "
           f"(logs since {data['since'] or 'n/a'})")
+    print(f"Total recorded: {sum(data['totals'].values()):,} tokens (cached input reads excluded)")
 
     if args.publish:
         publish(data, args.repo, args.dry_run)
     elif args.dry_run:
         print(json.dumps(data, indent=2)[:1500])
     else:
-        with open(args.out, "w", encoding="utf-8") as f:
+        with open(args.out, "w", encoding="utf-8", newline="\n") as f:
             json.dump(data, f, indent=2)
             f.write("\n")
         print(f"Wrote {args.out}")

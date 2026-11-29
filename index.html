@@ -19,7 +19,7 @@
     <link rel="icon" href="favicon.ico" sizes="any">
     <link rel="icon" href="favicon.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="apple-touch-icon.png">
-    <link rel="stylesheet" href="style.css?v=10">
+    <link rel="stylesheet" href="style.css?v=11">
 </head>
 <body>
     <div class="snowflakes" id="snowflakes" aria-hidden="true"></div>
@@ -359,8 +359,10 @@
 
                 <article class="log-card token-card" id="tokenCard" hidden>
                     <h3>Building with AI</h3>
-                    <p class="token-total"><strong id="tokenTotal"></strong> Claude tokens used in the past month</p>
+                    <p class="token-total"><strong id="tokenTotal"></strong> <span id="tokenSince">tokens recorded</span></p>
                     <span class="log-meta" id="tokenMeta"></span>
+                    <p class="token-breakdown" id="tokenBreakdown"></p>
+                    <p class="token-note">Claude Code + Codex, including T3 Code sessions. Cached input reads excluded.</p>
                 </article>
                 </div>
             </div>
@@ -459,6 +461,6 @@
     </footer>
 
     <script src="script.js?v=3"></script>
-    <script src="expedition.js?v=5"></script>
+    <script src="expedition.js?v=6"></script>
 </body>
 </html>

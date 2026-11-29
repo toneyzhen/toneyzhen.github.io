@@ -2284,6 +2284,16 @@ a.log-meta:hover {
     grid-row: 1;
 }
 
+.token-breakdown,
+.token-note {
+    grid-column: 1 / -1;
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.6;
+    margin: 0;
+    overflow-wrap: anywhere;
+}
+
 /* The hero's 100px side padding left phones only ~120px for content */
 @media (max-width: 768px) {
     .hero {

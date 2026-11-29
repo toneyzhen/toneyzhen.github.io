@@ -1,0 +1,34 @@
+// Check the compact card's accounting and text without starting a browser.
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const vm = require('node:vm');
+const path = require('node:path');
+const source = fs.readFileSync(path.join(__dirname, '..', 'expedition.js'), 'utf8');
+const start = source.indexOf('    function fmtTokens(');
+const end = source.indexOf('    /*', source.indexOf('    function renderTokens(', start));
+const nodes = Object.fromEntries(['tokenTotal', 'tokenSince', 'tokenBreakdown', 'tokenMeta', 'tokenCard']
+    .map((id) => [id, { textContent: '', title: '', hidden: true }]));
+const context = { $: (id) => nodes[id] };
+vm.createContext(context);
+vm.runInContext(source.slice(start, end), context);
+
+context.renderTokens({
+    series: [{ key: 'opus', label: 'Opus' }, { key: 'gpt-test', label: 'GPT Test' }],
+    totals: { opus: 1000000, 'gpt-test': 500000 },
+    weeks: [{ start: '2026-11-23', opus: 1, 'gpt-test': 1 }],
+    since: '2026-01-02', updated: '2026-11-29',
+});
+assert.equal(nodes.tokenTotal.textContent, '1.5M');
+assert.match(nodes.tokenSince.textContent, /tokens recorded since.*2026/);
+assert.equal(nodes.tokenBreakdown.textContent, 'Opus: 1M · GPT Test: 500k');
+assert.match(nodes.tokenTotal.title, /excluding cached input reads/);
+assert.equal(nodes.tokenCard.hidden, false);
+
+nodes.tokenCard.hidden = true;
+context.renderTokens({ series: [], totals: {} });
+assert.equal(nodes.tokenCard.hidden, true);
+
+context.renderTokens(JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'data', 'tokens.json'), 'utf8')));
+assert.equal(nodes.tokenCard.hidden, false);
+assert.match(nodes.tokenBreakdown.textContent, /Opus.*gpt-/);
+console.log('Token card checks passed (all-history total, breakdown, empty data, real export).');

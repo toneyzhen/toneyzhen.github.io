@@ -865,7 +865,7 @@
     whenNear($('musicCard'), startListening);
 
     /* ------------------------------------------------------------------ */
-    /* Building with AI: tokens in the past month (data/tokens.json)       */
+    /* Building with AI: total recorded tokens (data/tokens.json)         */
     /* ------------------------------------------------------------------ */
 
     function fmtTokens(n) {
@@ -875,14 +875,17 @@
     }
 
     function renderTokens(data) {
-        // the data is weekly, so "the past month" is the four most recent finished weeks
-        // (the newest bucket is the week in progress, which early in the week is nearly empty)
-        const keys = (data.series || []).map((s) => s.key);
-        const total = (data.weeks || []).slice(-5, -1)
-            .reduce((sum, w) => sum + keys.reduce((a, k) => a + (w[k] || 0), 0), 0);
+        const series = (data.series || []).filter((s) => Number.isSafeInteger(data.totals?.[s.key]) && data.totals[s.key] > 0);
+        const total = series.reduce((sum, s) => sum + data.totals[s.key], 0);
         if (!total) return;
         $('tokenTotal').textContent = fmtTokens(total);
-        $('tokenTotal').title = total.toLocaleString() + ' tokens';
+        $('tokenTotal').title = total.toLocaleString() + ' tokens, excluding cached input reads';
+        const since = data.since && new Date(data.since + 'T12:00:00');
+        $('tokenSince').textContent = since && !Number.isNaN(since.getTime())
+            ? `tokens recorded since ${since.toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' })}`
+            : 'tokens recorded';
+        $('tokenBreakdown').textContent = series.map((s) => `${s.label}: ${fmtTokens(data.totals[s.key])}`).join(' · ');
+        $('tokenBreakdown').title = series.map((s) => `${s.label}: ${data.totals[s.key].toLocaleString()}`).join('; ');
         if (data.updated) {
             const day = new Date(data.updated + 'T12:00:00').toLocaleDateString(undefined, { month: 'short', day: 'numeric' });
             $('tokenMeta').textContent = `Updated ${day}`;

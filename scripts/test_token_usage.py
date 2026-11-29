@@ -1,0 +1,103 @@
+"""Usage accounting checks: cache rules, repeated records, archives, and model changes."""
+import json
+import os
+import tempfile
+import unittest
+from pathlib import Path
+
+import token_usage as usage
+
+
+def event(stamp, incoming, cached, outgoing):
+    return {"type": "event_msg", "timestamp": stamp, "payload": {
+        "type": "token_count", "info": {"total_token_usage": {
+            "input_tokens": incoming, "cached_input_tokens": cached,
+            "output_tokens": outgoing, "reasoning_output_tokens": outgoing // 2,
+        }}}}
+
+
+class TokenUsageTests(unittest.TestCase):
+    def setUp(self):
+        self.temp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.temp.cleanup)
+        self.root = Path(self.temp.name)
+        self.claude = self.root / "claude"
+        self.codex = self.root / "codex"
+        self.archive = self.root / "archive"
+        for folder in (self.claude, self.codex, self.archive):
+            folder.mkdir()
+
+    def write(self, folder, name, records):
+        (folder / name).write_text("\n".join(json.dumps(e) for e in records) + "\n{partial", encoding="utf-8")
+
+    def codex_records(self):
+        return [
+            {"type": "session_meta", "payload": {"id": "session-a"}},
+            {"type": "turn_context", "payload": {"model": "gpt-test"}},
+            event("2026-01-02T12:00:00Z", 1000, 900, 50),  # 150, reasoning already in output
+            event("2026-01-02T12:01:00Z", 1000, 900, 50),  # repeated limits snapshot
+            {"type": "turn_context", "payload": {"model": "gpt-next"}},
+            event("2026-01-09T12:00:00Z", 2000, 1800, 120),  # +170
+            {"type": "event_msg", "payload": {"type": "token_count", "info": None}},
+        ]
+
+    def test_codex_deltas_model_switch_and_duplicate_archives(self):
+        records = self.codex_records()
+        self.write(self.codex, "session.jsonl", records)
+        self.write(self.archive, "copy.jsonl", records)
+        replies = list(usage.read_codex_replies(self.codex, self.archive))
+        self.assertEqual([(r[1], r[2]) for r in replies], [("gpt-test", 150), ("gpt-next", 170)])
+
+    def test_claude_keeps_cache_writes_excludes_reads_and_deduplicates(self):
+        record = {"type": "assistant", "timestamp": "2026-01-02T12:00:00Z", "message": {
+            "id": "reply-a", "model": "claude-opus-test", "usage": {
+                "input_tokens": 100, "cache_creation_input_tokens": 200,
+                "cache_read_input_tokens": 9000, "output_tokens": 50}}}
+        self.write(self.claude, "a.jsonl", [record])
+        duplicate = dict(record, requestId="request-added-in-copy")
+        self.write(self.claude, "copy.jsonl", [duplicate])
+        self.assertEqual(list(usage.read_replies(self.claude)), [("2026-01-02T12:00:00Z", "opus", 350)])
+
+    def test_all_history_total_survives_short_chart_window(self):
+        self.write(self.codex, "a.jsonl", self.codex_records())
+        data = usage.build(self.claude, 1, (self.codex, self.archive))
+        self.assertEqual(sum(data["totals"].values()), 320)
+        self.assertEqual(data["since"], "2026-01-02")
+        self.assertFalse(data["cached_input_reads_included"])
+        self.assertEqual(sum(v for k, v in data["weeks"][0].items() if k != "start"), 0)
+        self.assertEqual(set(data), {"updated", "source", "estimated", "since", "series", "totals", "weeks", "cached_input_reads_included"})
+
+    def test_missing_providers_and_empty_history(self):
+        data = usage.build(self.root / "missing", 2, (self.root / "also-missing",))
+        self.assertEqual(data["totals"], {})
+        self.assertIsNone(data["since"])
+
+    def test_independent_sessions_with_equal_counters_both_count(self):
+        records = self.codex_records()
+        self.write(self.codex, "a.jsonl", records)
+        second = [dict(r) for r in records]
+        second[0] = {"type": "session_meta", "payload": {"id": "session-b"}}
+        self.write(self.codex, "b.jsonl", second)
+        self.assertEqual(sum(r[2] for r in usage.read_codex_replies(self.codex)), 640)
+
+    @unittest.skipUnless(os.name == 'nt', 'Windows path-length regression')
+    def test_long_windows_project_paths_are_read(self):
+        folder = self.codex
+        for i in range(6):
+            folder = folder / ('long-project-name-' + str(i) + '-' * 25)
+        # Create through the extended path, then scan from its ordinary parent.
+        extended = Path('\\\\?\\' + str(folder.resolve()))
+        extended.mkdir(parents=True)
+        self.write(extended, 'a.jsonl', self.codex_records())
+        def cleanup_long_path():
+            (extended / 'a.jsonl').unlink()
+            parent = extended
+            for _ in range(6):
+                parent.rmdir()
+                parent = parent.parent
+        self.addCleanup(cleanup_long_path)
+        self.assertEqual(sum(r[2] for r in usage.read_codex_replies(self.codex)), 320)
+
+
+if __name__ == "__main__":
+    unittest.main()

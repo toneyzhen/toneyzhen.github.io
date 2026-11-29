@@ -1,4 +1,4 @@
-# Registers a daily Windows Task Scheduler job that uploads Claude Code token totals
+# Registers a daily Windows Task Scheduler job that uploads Claude Code + Codex totals
 # to the site (scripts/token_usage.py --publish). Run once, in PowerShell:
 #
 #   powershell -ExecutionPolicy Bypass -File scripts\schedule_token_sync.ps1
@@ -40,6 +40,6 @@ $trigger = New-ScheduledTaskTrigger -Daily -At '9:00 PM'
 $settings = New-ScheduledTaskSettingsSet -StartWhenAvailable -AllowStartIfOnBatteries -DontStopIfGoingOnBatteries -ExecutionTimeLimit (New-TimeSpan -Minutes 10)
 
 Register-ScheduledTask -TaskName $taskName -Action $action -Trigger $trigger -Settings $settings `
-    -Description 'Uploads weekly Claude Code token totals to toneyzhen.github.io (data/tokens.json).' -Force | Out-Null
+    -Description 'Uploads Claude Code and Codex token totals, excluding cached reads, to toneyzhen.github.io (data/tokens.json).' -Force | Out-Null
 
 Write-Host "Scheduled '$taskName' to run daily at 9:00 PM (or at next startup if missed)."
