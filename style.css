@@ -1143,7 +1143,7 @@ footer::before {
     width: 140%;
     height: 70%;
     filter: blur(48px);
-    mix-blend-mode: screen;
+    /* No mix-blend-mode: blend + blur here made Brave drop the hero text after a tab switch. */
     opacity: 0.55;
 }
 
