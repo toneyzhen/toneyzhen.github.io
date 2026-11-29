@@ -2478,3 +2478,11 @@ a.log-meta:hover {
     font-size: 12px;
     vertical-align: 2px;
 }
+
+/* Secondary links (code, live app) beside a side project's name */
+.side-list a.side-code {
+    margin-left: 10px;
+    color: var(--muted);
+    font-size: 14px;
+    font-weight: 500;
+}
