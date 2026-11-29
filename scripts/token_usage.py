@@ -6,7 +6,8 @@ Reads original agent histories, including sessions run through T3 Code:
 Counted: fresh input, new context written to the cache, and output. Cached input
 reads are excluded. Codex includes cached reads in input_tokens, so subtract them;
 Claude reports them separately. Reasoning is already included in Codex output.
-Totals cover available history; weekly buckets cover the latest 26 weeks.
+Totals cover available history; past_month covers today and the preceding 29 local
+calendar days. Weekly buckets cover the latest 26 weeks.
 
 Only aggregate totals leave your computer: no prompts, code, file names or project names.
 
@@ -127,12 +128,14 @@ def read_codex_replies(*roots):
                 yield stamp, model, tokens
 
 
-def build(logs_dir, weeks_back, codex_dirs=()):
-    today = datetime.now().astimezone().date()
+def build(logs_dir, weeks_back, codex_dirs=(), today=None):
+    today = today or datetime.now().astimezone().date()
+    month_start = today - timedelta(days=29)
     this_week = today - timedelta(days=today.weekday())  # weeks start on Monday, local time
     starts = [this_week - timedelta(weeks=i) for i in range(weeks_back - 1, -1, -1)]
     weeks = {s: {} for s in starts}
     totals = {}
+    month_totals = {}
     first = None
     # Publish tool totals; individual model names remain local to the readers.
     records = chain(
@@ -148,6 +151,8 @@ def build(logs_dir, weeks_back, codex_dirs=()):
             continue
         first = min(first, day) if first else day
         totals[fam] = totals.get(fam, 0) + tokens
+        if month_start <= day <= today:
+            month_totals[fam] = month_totals.get(fam, 0) + tokens
         week = day - timedelta(days=day.weekday())
         if week in weeks:
             weeks[week][fam] = weeks[week].get(fam, 0) + tokens
@@ -161,6 +166,7 @@ def build(logs_dir, weeks_back, codex_dirs=()):
         "since": first.isoformat() if first else None,
         "series": [{"key": k, "label": labels.get(k, k)} for k in used],
         "totals": {k: totals[k] for k in used},
+        "past_month": {"days": 30, "totals": {k: month_totals.get(k, 0) for k in used}},
         "weeks": [{"start": s.isoformat(), **{k: weeks[s].get(k, 0) for k in used}} for s in starts],
     }
 
@@ -223,6 +229,7 @@ def main():
     print(f"Last {args.weeks} weeks: {shown:,} tokens across {len(data['series'])} tools "
           f"(logs since {data['since'] or 'n/a'})")
     print(f"Total recorded: {sum(data['totals'].values()):,} tokens (cached input reads excluded)")
+    print(f"Past 30 days: {sum(data['past_month']['totals'].values()):,} tokens")
 
     if args.publish:
         publish(data, args.repo, args.dry_run)

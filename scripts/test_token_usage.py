@@ -4,6 +4,7 @@ import os
 import tempfile
 import unittest
 from pathlib import Path
+from datetime import date
 
 import token_usage as usage
 
@@ -67,7 +68,25 @@ class TokenUsageTests(unittest.TestCase):
         self.assertEqual(data["since"], "2026-01-02")
         self.assertFalse(data["cached_input_reads_included"])
         self.assertEqual(sum(v for k, v in data["weeks"][0].items() if k != "start"), 0)
-        self.assertEqual(set(data), {"updated", "source", "estimated", "since", "series", "totals", "weeks", "cached_input_reads_included"})
+        self.assertEqual(set(data), {"updated", "source", "estimated", "since", "series", "totals", "weeks", "cached_input_reads_included", "past_month"})
+
+    def test_month_window_uses_exact_days_and_codex_deltas(self):
+        claude = [{"type": "assistant", "timestamp": f"2026-{day}T12:00:00Z", "message": {
+            "id": day, "model": "claude-opus-test", "usage": {"output_tokens": tokens}}}
+            for day, tokens in [('01-01', 5), ('01-02', 10), ('01-31', 20), ('02-01', 40)]]
+        self.write(self.claude, 'a.jsonl', claude)
+        codex = self.codex_records()[:2] + [
+            event('2026-01-01T12:00:00Z', 1000, 900, 50),
+            event('2026-01-02T12:00:00Z', 2000, 1800, 120),
+            event('2026-01-31T12:00:00Z', 3000, 2700, 190),
+            event('2026-02-01T12:00:00Z', 4000, 3600, 260),
+        ]
+        self.write(self.codex, 'a.jsonl', codex)
+        data = usage.build(self.claude, 1, (self.codex,), today=date(2026, 1, 31))
+        self.assertEqual(data['past_month'], {'days': 30, 'totals': {'claude': 30, 'codex': 340}})
+        # A month is independent of the weekly chart window, and advances each day.
+        next_day = usage.build(self.claude, 1, (self.codex,), today=date(2026, 2, 1))
+        self.assertEqual(next_day['past_month']['totals'], {'claude': 60, 'codex': 340})
 
     def test_missing_providers_and_empty_history(self):
         data = usage.build(self.root / "missing", 2, (self.root / "also-missing",))

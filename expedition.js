@@ -865,7 +865,7 @@
     whenNear($('musicCard'), startListening);
 
     /* ------------------------------------------------------------------ */
-    /* Building with AI: total recorded tokens (data/tokens.json)         */
+    /* Building with AI: past 30 days of tokens (data/tokens.json)         */
     /* ------------------------------------------------------------------ */
 
     function fmtTokens(n) {
@@ -875,17 +875,14 @@
     }
 
     function renderTokens(data) {
-        const series = (data.series || []).filter((s) => Number.isSafeInteger(data.totals?.[s.key]) && data.totals[s.key] > 0);
-        const total = series.reduce((sum, s) => sum + data.totals[s.key], 0);
-        if (!total) return;
+        const totals = data.past_month?.totals;
+        const series = (data.series || []).filter((s) => Number.isSafeInteger(totals?.[s.key]) && totals[s.key] >= 0);
+        if (!series.length) return;
+        const total = series.reduce((sum, s) => sum + totals[s.key], 0);
         $('tokenTotal').textContent = fmtTokens(total);
-        $('tokenTotal').title = total.toLocaleString() + ' tokens, excluding cached input reads';
-        const since = data.since && new Date(data.since + 'T12:00:00');
-        $('tokenSince').textContent = since && !Number.isNaN(since.getTime())
-            ? `tokens recorded since ${since.toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' })}`
-            : 'tokens recorded';
-        $('tokenBreakdown').textContent = series.map((s) => `${s.label}: ${fmtTokens(data.totals[s.key])}`).join(' · ');
-        $('tokenBreakdown').title = series.map((s) => `${s.label}: ${data.totals[s.key].toLocaleString()}`).join('; ');
+        $('tokenTotal').title = total.toLocaleString() + ' tokens in the past 30 days, excluding cached input reads';
+        $('tokenBreakdown').textContent = series.map((s) => `${s.label}: ${fmtTokens(totals[s.key])}`).join(' · ');
+        $('tokenBreakdown').title = series.map((s) => `${s.label}: ${totals[s.key].toLocaleString()}`).join('; ');
         if (data.updated) {
             const day = new Date(data.updated + 'T12:00:00').toLocaleDateString(undefined, { month: 'short', day: 'numeric' });
             $('tokenMeta').textContent = `Updated ${day}`;
