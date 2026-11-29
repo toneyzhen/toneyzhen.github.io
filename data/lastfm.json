@@ -1,11 +1,11 @@
 {
-  "updated": "2026-11-28T22:14+00:00",
+  "updated": "2026-11-29T22:16+00:00",
   "recent": {
-    "name": "Monëy So Big",
-    "artist": "Yeat",
-    "art": "https://lastfm-img.freetls.fastly.net/i/u/300x300/1e89fbb3aa2514cc450f01db338071b2.gif",
+    "name": "Lovefool",
+    "artist": "The Cardigans",
+    "art": "https://lastfm-img.freetls.fastly.net/i/u/300x300/7b2357bb0ad16b4cd9efcb7b09d700ee.png",
     "nowPlaying": false,
-    "playedAt": 1795904052
+    "playedAt": 1795990574
   },
   "topArtists": [
     {
@@ -14,19 +14,19 @@
     },
     {
       "name": "Olivia Rodrigo",
-      "plays": 157
+      "plays": 158
     },
     {
       "name": "Taylor Swift",
-      "plays": 151
+      "plays": 153
     },
     {
       "name": "Future",
-      "plays": 126
+      "plays": 128
     },
     {
       "name": "XXXTENTACION",
-      "plays": 86
+      "plays": 89
     }
   ],
   "topTracks": [
@@ -48,7 +48,7 @@
     {
       "name": "3.5",
       "artist": "Ian",
-      "plays": 55
+      "plays": 56
     },
     {
       "name": "YuNg BrAtZ",
@@ -57,7 +57,7 @@
     }
   ],
   "stats": {
-    "plays": 2984,
+    "plays": 3032,
     "since": 1794423867
   }
 }
