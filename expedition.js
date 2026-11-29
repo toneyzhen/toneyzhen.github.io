@@ -858,7 +858,10 @@
         }
 
         if (LASTFM.apiKey) {
-            setInterval(() => { if (!document.hidden) loadLive(['recent']); }, 60000);
+            // Refresh "now playing" only while someone can see the card
+            let onScreen = true;
+            new IntersectionObserver((entries) => { onScreen = entries[0].isIntersecting; }).observe($('musicCard'));
+            setInterval(() => { if (onScreen && !document.hidden) loadLive(['recent']); }, 60000);
         }
     }
 

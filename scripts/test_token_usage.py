@@ -1,4 +1,4 @@
-"""Usage accounting checks: cache rules, repeated records, archives, and model changes."""
+"""Usage accounting checks: cache rules, repeated records, archives, and the 30-day window."""
 import json
 import os
 import tempfile
@@ -42,12 +42,12 @@ class TokenUsageTests(unittest.TestCase):
             {"type": "event_msg", "payload": {"type": "token_count", "info": None}},
         ]
 
-    def test_codex_deltas_model_switch_and_duplicate_archives(self):
+    def test_codex_deltas_and_duplicate_archives(self):
         records = self.codex_records()
         self.write(self.codex, "session.jsonl", records)
         self.write(self.archive, "copy.jsonl", records)
         replies = list(usage.read_codex_replies(self.codex, self.archive))
-        self.assertEqual([(r[1], r[2]) for r in replies], [("gpt-test", 150), ("gpt-next", 170)])
+        self.assertEqual([r[1] for r in replies], [150, 170])
 
     def test_claude_keeps_cache_writes_excludes_reads_and_deduplicates(self):
         record = {"type": "assistant", "timestamp": "2026-01-02T12:00:00Z", "message": {
@@ -57,18 +57,16 @@ class TokenUsageTests(unittest.TestCase):
         self.write(self.claude, "a.jsonl", [record])
         duplicate = dict(record, requestId="request-added-in-copy")
         self.write(self.claude, "copy.jsonl", [duplicate])
-        self.assertEqual(list(usage.read_replies(self.claude)), [("2026-01-02T12:00:00Z", "opus", 350)])
+        self.assertEqual(list(usage.read_replies(self.claude)), [("2026-01-02T12:00:00Z", 350)])
 
-    def test_all_history_total_survives_short_chart_window(self):
+    def test_all_history_total_and_published_fields(self):
         self.write(self.codex, "a.jsonl", self.codex_records())
-        data = usage.build(self.claude, 1, (self.codex, self.archive))
+        data = usage.build(self.claude, (self.codex, self.archive))
         self.assertEqual(sum(data["totals"].values()), 320)
         self.assertEqual(data["series"], [{"key": "codex", "label": "Codex"}])
         self.assertEqual(data["totals"], {"codex": 320})
         self.assertEqual(data["since"], "2026-01-02")
-        self.assertFalse(data["cached_input_reads_included"])
-        self.assertEqual(sum(v for k, v in data["weeks"][0].items() if k != "start"), 0)
-        self.assertEqual(set(data), {"updated", "source", "estimated", "since", "series", "totals", "weeks", "cached_input_reads_included", "past_month"})
+        self.assertEqual(set(data), {"updated", "since", "series", "totals", "past_month"})
 
     def test_month_window_uses_exact_days_and_codex_deltas(self):
         claude = [{"type": "assistant", "timestamp": f"2026-{day}T12:00:00Z", "message": {
@@ -82,14 +80,15 @@ class TokenUsageTests(unittest.TestCase):
             event('2026-02-01T12:00:00Z', 4000, 3600, 260),
         ]
         self.write(self.codex, 'a.jsonl', codex)
-        data = usage.build(self.claude, 1, (self.codex,), today=date(2026, 1, 31))
+        data = usage.build(self.claude, (self.codex,), today=date(2026, 1, 31))
         self.assertEqual(data['past_month'], {'days': 30, 'totals': {'claude': 30, 'codex': 340}})
-        # A month is independent of the weekly chart window, and advances each day.
-        next_day = usage.build(self.claude, 1, (self.codex,), today=date(2026, 2, 1))
+        self.assertEqual(data['updated'], '2026-01-31')  # the local day, not the UTC one
+        # The window advances each day.
+        next_day = usage.build(self.claude, (self.codex,), today=date(2026, 2, 1))
         self.assertEqual(next_day['past_month']['totals'], {'claude': 60, 'codex': 340})
 
     def test_missing_providers_and_empty_history(self):
-        data = usage.build(self.root / "missing", 2, (self.root / "also-missing",))
+        data = usage.build(self.root / "missing", (self.root / "also-missing",))
         self.assertEqual(data["totals"], {})
         self.assertIsNone(data["since"])
 
@@ -99,7 +98,7 @@ class TokenUsageTests(unittest.TestCase):
             for i, model in enumerate(['claude-opus-test', 'claude-sonnet-test'])]
         self.write(self.claude, 'a.jsonl', records)
         self.write(self.codex, 'a.jsonl', self.codex_records())
-        data = usage.build(self.claude, 26, (self.codex,))
+        data = usage.build(self.claude, (self.codex,))
         self.assertEqual(data['totals'], {'claude': 20, 'codex': 320})
         self.assertEqual(data['series'], [{'key': 'claude', 'label': 'Claude Code'}, {'key': 'codex', 'label': 'Codex'}])
         self.assertNotIn('gpt-', json.dumps(data))
@@ -111,7 +110,7 @@ class TokenUsageTests(unittest.TestCase):
         second = [dict(r) for r in records]
         second[0] = {"type": "session_meta", "payload": {"id": "session-b"}}
         self.write(self.codex, "b.jsonl", second)
-        self.assertEqual(sum(r[2] for r in usage.read_codex_replies(self.codex)), 640)
+        self.assertEqual(sum(r[1] for r in usage.read_codex_replies(self.codex)), 640)
 
     @unittest.skipUnless(os.name == 'nt', 'Windows path-length regression')
     def test_long_windows_project_paths_are_read(self):
@@ -129,7 +128,7 @@ class TokenUsageTests(unittest.TestCase):
                 parent.rmdir()
                 parent = parent.parent
         self.addCleanup(cleanup_long_path)
-        self.assertEqual(sum(r[2] for r in usage.read_codex_replies(self.codex)), 320)
+        self.assertEqual(sum(r[1] for r in usage.read_codex_replies(self.codex)), 320)
 
 
 if __name__ == "__main__":

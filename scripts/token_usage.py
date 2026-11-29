@@ -6,8 +6,8 @@ Reads original agent histories, including sessions run through T3 Code:
 Counted: fresh input, new context written to the cache, and output. Cached input
 reads are excluded. Codex includes cached reads in input_tokens, so subtract them;
 Claude reports them separately. Reasoning is already included in Codex output.
-Totals cover available history; past_month covers today and the preceding 29 local
-calendar days. Weekly buckets cover the latest 26 weeks.
+Totals cover available history; past_month (what the site shows) covers today and the
+preceding 29 local calendar days.
 
 Only aggregate totals leave your computer: no prompts, code, file names or project names.
 
@@ -15,8 +15,7 @@ Usage:
   python scripts/token_usage.py              # write data/tokens.json in this repo
   python scripts/token_usage.py --publish    # upload data/tokens.json to GitHub instead
                                              # (needs the GitHub CLI: gh auth login)
-Options: --logs DIR, --codex-logs DIR, --codex-archive DIR, --weeks N (default 26),
-         --repo OWNER/NAME, --dry-run
+Options: --logs DIR, --codex-logs DIR, --codex-archive DIR, --repo OWNER/NAME, --dry-run
 """
 
 import argparse
@@ -25,14 +24,12 @@ import json
 import os
 import subprocess
 import sys
-from datetime import datetime, timedelta, timezone
+from datetime import datetime, timedelta
 from pathlib import Path
 from itertools import chain
 
 REPO = "toneyzhen/toneyzhen.github.io"
 FILE = "data/tokens.json"
-# Fixed order = fixed colors on the site; a family keeps its color whichever others appear.
-FAMILIES = [("opus", "Opus"), ("sonnet", "Sonnet"), ("haiku", "Haiku")]
 
 
 def default_logs_dir():
@@ -67,14 +64,6 @@ def json_lines(path):
         print(f"Couldn't read an agent log: {exc.strerror}", file=sys.stderr)
 
 
-def family(model):
-    m = (model or "").lower()
-    for key, _ in FAMILIES:
-        if key in m:
-            return key
-    return "other"
-
-
 def read_replies(logs_dir):
     """One entry per reply. Claude Code writes a reply once per content block, so dedupe by id."""
     replies = {}
@@ -92,8 +81,8 @@ def read_replies(logs_dir):
             if not stamp or not key:
                 continue
             prev = replies.get(key)
-            if not prev or tokens > prev[2]:
-                replies[key] = (stamp, family(msg.get("model")), tokens)
+            if not prev or tokens > prev[1]:
+                replies[key] = (stamp, tokens)
     return replies.values()
 
 
@@ -102,13 +91,11 @@ def read_codex_replies(*roots):
     sessions = {}
     for root in roots:
         for path in log_files(root):
-            session, model = None, "codex-other"
+            session = None
             for entry in json_lines(path):
                 payload = entry.get("payload") or {}
                 if entry.get("type") == "session_meta":
                     session = payload.get("id") or payload.get("session_id")
-                elif entry.get("type") == "turn_context":
-                    model = payload.get("model") or model
                 elif entry.get("type") == "event_msg" and payload.get("type") == "token_count":
                     usage = (payload.get("info") or {}).get("total_token_usage")
                     stamp = entry.get("timestamp")
@@ -116,31 +103,27 @@ def read_codex_replies(*roots):
                         continue
                     counters = tuple(max(0, int(usage.get(k) or 0)) for k in (
                         "input_tokens", "cached_input_tokens", "output_tokens"))
-                    sessions.setdefault(session, []).append((stamp, model, counters))
+                    sessions.setdefault(session, []).append((stamp, counters))
     for events in sessions.values():
         previous = (0, 0, 0)
-        for stamp, model, counters in sorted(events, key=lambda e: e[0]):
+        for stamp, counters in sorted(events, key=lambda e: e[0]):
             # High water marks also ignore older snapshots copied into resumed logs.
             delta = tuple(max(0, value - old) for value, old in zip(counters, previous))
             previous = tuple(max(value, old) for value, old in zip(counters, previous))
             tokens = max(0, delta[0] - delta[1]) + delta[2]
             if tokens:
-                yield stamp, model, tokens
+                yield stamp, tokens
 
 
-def build(logs_dir, weeks_back, codex_dirs=(), today=None):
+def build(logs_dir, codex_dirs=(), today=None):
     today = today or datetime.now().astimezone().date()
     month_start = today - timedelta(days=29)
-    this_week = today - timedelta(days=today.weekday())  # weeks start on Monday, local time
-    starts = [this_week - timedelta(weeks=i) for i in range(weeks_back - 1, -1, -1)]
-    weeks = {s: {} for s in starts}
     totals = {}
     month_totals = {}
     first = None
-    # Publish tool totals; individual model names remain local to the readers.
     records = chain(
-        ((stamp, "claude", tokens) for stamp, _, tokens in read_replies(logs_dir)),
-        ((stamp, "codex", tokens) for stamp, _, tokens in read_codex_replies(*codex_dirs)),
+        ((stamp, "claude", tokens) for stamp, tokens in read_replies(logs_dir)),
+        ((stamp, "codex", tokens) for stamp, tokens in read_codex_replies(*codex_dirs)),
     )
     for stamp, fam, tokens in records:
         if not tokens:
@@ -153,21 +136,14 @@ def build(logs_dir, weeks_back, codex_dirs=(), today=None):
         totals[fam] = totals.get(fam, 0) + tokens
         if month_start <= day <= today:
             month_totals[fam] = month_totals.get(fam, 0) + tokens
-        week = day - timedelta(days=day.weekday())
-        if week in weeks:
-            weeks[week][fam] = weeks[week].get(fam, 0) + tokens
     labels = {"claude": "Claude Code", "codex": "Codex"}
     used = [key for key in labels if totals.get(key)]
     return {
-        "updated": datetime.now(timezone.utc).date().isoformat(),
-        "source": "Claude Code + Codex",
-        "cached_input_reads_included": False,
-        "estimated": False,
+        "updated": today.isoformat(),  # local date; in UTC the 9 PM run is already tomorrow
         "since": first.isoformat() if first else None,
         "series": [{"key": k, "label": labels.get(k, k)} for k in used],
         "totals": {k: totals[k] for k in used},
         "past_month": {"days": 30, "totals": {k: month_totals.get(k, 0) for k in used}},
-        "weeks": [{"start": s.isoformat(), **{k: weeks[s].get(k, 0) for k in used}} for s in starts],
     }
 
 
@@ -213,22 +189,16 @@ def main():
     ap.add_argument("--logs", default=str(default_logs_dir()), help="Claude Code projects folder")
     ap.add_argument("--codex-logs", default=str(codex_home() / "sessions"), help="Codex sessions folder")
     ap.add_argument("--codex-archive", default=str(codex_home() / "archived_sessions"), help="Archived Codex sessions folder")
-    ap.add_argument("--weeks", type=int, default=26)
     ap.add_argument("--publish", action="store_true", help="upload to GitHub with the gh CLI instead of writing locally")
     ap.add_argument("--repo", default=REPO)
     ap.add_argument("--out", default=str(Path(__file__).resolve().parent.parent / FILE))
     ap.add_argument("--dry-run", action="store_true")
     args = ap.parse_args()
 
-    if args.weeks < 1:
-        ap.error("--weeks must be positive")
     if not any(Path(p).is_dir() for p in (args.logs, args.codex_logs, args.codex_archive)):
         sys.exit("No agent logs found. Set --logs or --codex-logs to an existing history folder.")
-    data = build(args.logs, args.weeks, (args.codex_logs, args.codex_archive))
-    shown = sum(sum(v for k, v in w.items() if k != "start") for w in data["weeks"])
-    print(f"Last {args.weeks} weeks: {shown:,} tokens across {len(data['series'])} tools "
-          f"(logs since {data['since'] or 'n/a'})")
-    print(f"Total recorded: {sum(data['totals'].values()):,} tokens (cached input reads excluded)")
+    data = build(args.logs, (args.codex_logs, args.codex_archive))
+    print(f"Total recorded: {sum(data['totals'].values()):,} tokens (cached input reads excluded, logs since {data['since'] or 'n/a'})")
     print(f"Past 30 days: {sum(data['past_month']['totals'].values()):,} tokens")
 
     if args.publish:

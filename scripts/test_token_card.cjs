@@ -16,7 +16,6 @@ context.renderTokens({
     series: [{ key: 'claude', label: 'Claude Code' }, { key: 'codex', label: 'Codex' }],
     totals: { claude: 9000000, codex: 8000000 },
     past_month: { days: 30, totals: { claude: 1000000, codex: 500000 } },
-    weeks: [{ start: '2026-11-23', claude: 1, codex: 1 }],
     since: '2026-01-02', updated: '2026-11-29',
 });
 assert.equal(nodes.tokenTotal.textContent, '1.5M');
