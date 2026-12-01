@@ -1,54 +1,54 @@
 {
-  "updated": "2026-11-29T22:16+00:00",
+  "updated": "2026-12-01T06:07+00:00",
   "recent": {
-    "name": "Lovefool",
-    "artist": "The Cardigans",
-    "art": "https://lastfm-img.freetls.fastly.net/i/u/300x300/7b2357bb0ad16b4cd9efcb7b09d700ee.png",
+    "name": "Unethical",
+    "artist": "Faouzia",
+    "art": "https://lastfm-img.freetls.fastly.net/i/u/300x300/842108f72e002ae0fa9e37d40b50a6e8.jpg",
     "nowPlaying": false,
-    "playedAt": 1795990574
+    "playedAt": 1796105257
   },
   "topArtists": [
     {
       "name": "Sabrina Carpenter",
-      "plays": 284
+      "plays": 289
     },
     {
       "name": "Olivia Rodrigo",
-      "plays": 158
+      "plays": 167
     },
     {
       "name": "Taylor Swift",
-      "plays": 153
+      "plays": 156
     },
     {
       "name": "Future",
-      "plays": 128
+      "plays": 146
     },
     {
       "name": "XXXTENTACION",
-      "plays": 89
+      "plays": 90
     }
   ],
   "topTracks": [
     {
       "name": "opposite",
       "artist": "Sabrina Carpenter",
-      "plays": 228
+      "plays": 233
     },
     {
       "name": "Life Is Good (feat. Drake)",
       "artist": "Future",
-      "plays": 108
+      "plays": 123
     },
     {
       "name": "Heather",
       "artist": "Conan Gray",
-      "plays": 83
+      "plays": 84
     },
     {
       "name": "3.5",
       "artist": "Ian",
-      "plays": 56
+      "plays": 57
     },
     {
       "name": "YuNg BrAtZ",
@@ -57,7 +57,7 @@
     }
   ],
   "stats": {
-    "plays": 3032,
+    "plays": 3180,
     "since": 1794423867
   }
 }
