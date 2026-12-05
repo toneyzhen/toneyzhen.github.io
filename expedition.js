@@ -1,11 +1,7 @@
-// Expedition Log: bookshelf (Goodreads), globe of places visited, and Last.fm listening.
+// Expedition Log: bookshelf (Goodreads), globe of places visited, and Spotify listening.
 
 (function () {
     'use strict';
-
-    // Last.fm's read-only API key is meant to be used in the browser. Create one at
-    // https://www.last.fm/api/account/create and paste the "API key" (not the shared secret) here.
-    const LASTFM = { user: 'toney562', apiKey: '7454f6c38ac3e0ce8887c2ecc22f99d2' };
 
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const $ = (id) => document.getElementById(id);
@@ -701,52 +697,10 @@
         .catch(() => { $('globeMeta').textContent = ''; });
 
     /* ------------------------------------------------------------------ */
-    /* Listening (Last.fm)                                                 */
+    /* Listening: daily Spotify snapshot (data/spotify.json)               */
     /* ------------------------------------------------------------------ */
 
-    const LASTFM_BLANK_ART = '2a96cbd8b46e442fc41c2b86b821562f';
-
-    // Live data and the daily snapshot (data/lastfm.json) share one shape:
-    // { recent: {name, artist, art, nowPlaying, playedAt}, topArtists: [{name, plays}],
-    //   topTracks: [{name, artist, plays}], stats: {plays, since} }
-
-    function lastfm(method, params) {
-        const q = new URLSearchParams({ method, user: LASTFM.user, api_key: LASTFM.apiKey, format: 'json', ...params });
-        return fetch('https://ws.audioscrobbler.com/2.0/?' + q).then((r) => r.json()).then((data) => {
-            if (data.error) throw new Error(data.message);
-            return data;
-        });
-    }
-
-    const normalize = {
-        recent(data) {
-            const t = [].concat(data.recenttracks.track || [])[0];
-            if (!t) return null;
-            return {
-                name: t.name,
-                artist: t.artist && (t.artist['#text'] || t.artist.name),
-                art: (t.image || []).map((i) => i['#text']).filter((u) => u && !u.includes(LASTFM_BLANK_ART)).pop() || null,
-                nowPlaying: !!(t['@attr'] && t['@attr'].nowplaying === 'true'),
-                playedAt: t.date ? +t.date.uts : null,
-            };
-        },
-        topArtists(data) {
-            return [].concat(data.topartists.artist || []).map((a) => ({ name: a.name, plays: +a.playcount }));
-        },
-        topTracks(data) {
-            return [].concat(data.toptracks.track || []).map((t) => ({ name: t.name, artist: t.artist && t.artist.name, plays: +t.playcount }));
-        },
-        stats(data) {
-            return { plays: +data.user.playcount, since: +data.user.registered.unixtime };
-        },
-    };
-
-    const LIVE_CALLS = {
-        recent: ['user.getrecenttracks', { limit: 1 }],
-        topArtists: ['user.gettopartists', { period: '1month', limit: 5 }],
-        topTracks: ['user.gettoptracks', { period: '1month', limit: 5 }],
-        stats: ['user.getinfo', {}],
-    };
+    // { recent: {name, artist, art, playedAt}, topArtists: [{name}], topTracks: [{name, artist}] }
 
     function timeAgo(seconds) {
         const diff = Date.now() / 1000 - seconds;
@@ -758,52 +712,26 @@
         return 'just now';
     }
 
-    function setNowPlaying(status, track, artist, art, live) {
+    function setNowPlaying(status, track, artist, art) {
         $('npStatus').textContent = status;
         $('npTrack').textContent = track || '';
         $('npArtist').textContent = artist || '';
         $('npArt').style.backgroundImage = art ? `url("${art.replace(/"/g, '%22')}")` : '';
-        $('nowPlaying').classList.toggle('live', !!live);
-        $('npEq').hidden = !live || reduceMotion;
     }
-
-    const render = {
-        recent(r) {
-            if (!r) return setNowPlaying('Nothing played yet', 'Waiting for the first song', '');
-            const status = r.nowPlaying ? 'Now playing' : r.playedAt ? 'Last played ' + timeAgo(r.playedAt) : 'Recently played';
-            setNowPlaying(status, r.name, r.artist, r.art, r.nowPlaying);
-        },
-        topArtists(items) {
-            renderTopList($('topArtists'), items, 'artists');
-        },
-        topTracks(items) {
-            renderTopList($('topTracks'), items, 'tracks');
-        },
-        stats(s) {
-            $('musicStats').textContent = `${s.plays.toLocaleString()} songs played`;
-        },
-    };
 
     function renderTopList(list, items, kind) {
         list.replaceChildren();
         if (!items || !items.length) {
-            const message = items ? `Not enough listening this month to rank ${kind} yet.` : `Top ${kind} will show up here when Last.fm is reachable.`;
+            const message = items ? `Not enough listening this month to rank ${kind} yet.` : `Top ${kind} will show up here once Spotify syncs.`;
             list.appendChild(el('li', 'log-hint', message));
             return;
         }
-        const max = Math.max(...items.map((i) => i.plays));
         items.forEach((item) => {
             const li = el('li');
             const text = el('span', 'item-text');
             text.appendChild(el('span', 'item-name', item.name));
             if (item.artist) text.appendChild(el('span', 'item-sub', item.artist));
             li.appendChild(text);
-            li.appendChild(el('span', 'item-plays', `${item.plays.toLocaleString()} plays`));
-            const bar = el('span', 'item-bar');
-            const fill = el('b');
-            fill.style.width = Math.max(6, (item.plays / max) * 100) + '%';
-            bar.appendChild(fill);
-            li.appendChild(bar);
             list.appendChild(li);
         });
     }
@@ -830,42 +758,21 @@
         });
     })();
 
-    async function loadLive(parts) {
-        const shown = {};
-        await Promise.all(parts.map(async (part) => {
-            try {
-                const [method, params] = LIVE_CALLS[part];
-                render[part](normalize[part](await lastfm(method, params)));
-                shown[part] = true;
-            } catch (e) { /* keep whatever the snapshot showed */ }
-        }));
-        return shown;
+    function renderListening(data) {
+        const r = data && data.recent;
+        if (r) setNowPlaying('Last played ' + timeAgo(r.playedAt), r.name, r.artist, r.art);
+        else if (data) setNowPlaying('Nothing played yet', 'Waiting for the first song', '');
+        else setNowPlaying('Offline', "Couldn't load listening right now", '');
+        renderTopList($('topArtists'), data && data.topArtists, 'artists');
+        renderTopList($('topTracks'), data && data.topTracks, 'tracks');
     }
 
-    async function startListening() {
-        const snapshot = await fetch('data/lastfm.json', { cache: 'no-cache' })
+    whenNear($('musicCard'), () => {
+        fetch('data/spotify.json', { cache: 'no-cache' })
             .then((r) => (r.ok ? r.json() : null))
-            .catch(() => null);
-        if (snapshot) {
-            Object.keys(render).forEach((part) => { if (snapshot[part] !== undefined) render[part](snapshot[part]); });
-        }
-
-        const live = LASTFM.apiKey ? await loadLive(Object.keys(LIVE_CALLS)) : {};
-        if (!snapshot) {
-            if (!live.recent) setNowPlaying('Offline', "Couldn't reach Last.fm right now", '');
-            if (!live.topArtists) renderTopList($('topArtists'), null, 'artists');
-            if (!live.topTracks) renderTopList($('topTracks'), null, 'tracks');
-        }
-
-        if (LASTFM.apiKey) {
-            // Refresh "now playing" only while someone can see the card
-            let onScreen = true;
-            new IntersectionObserver((entries) => { onScreen = entries[0].isIntersecting; }).observe($('musicCard'));
-            setInterval(() => { if (onScreen && !document.hidden) loadLive(['recent']); }, 60000);
-        }
-    }
-
-    whenNear($('musicCard'), startListening);
+            .catch(() => null)
+            .then(renderListening);
+    });
 
     /* ------------------------------------------------------------------ */
     /* Building with AI: past 30 days of tokens (data/tokens.json)         */

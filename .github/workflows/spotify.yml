@@ -1,4 +1,4 @@
-name: Update listening snapshot from Last.fm
+name: Update listening snapshot from Spotify
 
 on:
   schedule:
@@ -6,8 +6,8 @@ on:
   workflow_dispatch:
   push:
     paths:
-      - ".github/workflows/lastfm.yml"
-      - "scripts/fetch_lastfm.py"
+      - ".github/workflows/spotify.yml"
+      - "scripts/fetch_spotify.py"
 
 permissions:
   contents: write
@@ -21,22 +21,23 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Fetch Last.fm data
+      - name: Fetch Spotify listening
         env:
-          # Last.fm's read-only key is public by design; it's also in expedition.js.
-          LASTFM_USER: toney562
-          LASTFM_API_KEY: 7454f6c38ac3e0ce8887c2ecc22f99d2
-        run: python3 scripts/fetch_lastfm.py data/lastfm.json
+          # Set once with scripts/spotify_auth.py
+          SPOTIFY_CLIENT_ID: ${{ secrets.SPOTIFY_CLIENT_ID }}
+          SPOTIFY_CLIENT_SECRET: ${{ secrets.SPOTIFY_CLIENT_SECRET }}
+          SPOTIFY_REFRESH_TOKEN: ${{ secrets.SPOTIFY_REFRESH_TOKEN }}
+        run: python3 scripts/fetch_spotify.py data/spotify.json
 
       - name: Commit if the data changed
         run: |
-          git add data/lastfm.json
+          git add data/spotify.json
           if git diff --cached --quiet; then
             echo "No changes to commit"
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -m "Update listening snapshot from Last.fm"
+          git commit -m "Update listening snapshot from Spotify"
           git pull --rebase
           git push

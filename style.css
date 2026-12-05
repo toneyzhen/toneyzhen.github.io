@@ -1237,8 +1237,7 @@ a.log-meta:hover {
     color: var(--accent);
 }
 
-.log-hint,
-.log-footnote {
+.log-hint {
     color: var(--faint);
     font-size: 13px;
 }
@@ -1460,10 +1459,6 @@ a.log-meta:hover {
     letter-spacing: 0.08em;
 }
 
-.now-playing.live .np-status {
-    color: #2dd4bf;
-}
-
 .np-track,
 .np-artist {
     white-space: nowrap;
@@ -1479,36 +1474,6 @@ a.log-meta:hover {
 .np-artist {
     color: var(--muted);
     font-size: 14px;
-}
-
-.eq {
-    display: flex;
-    align-items: flex-end;
-    gap: 3px;
-    height: 20px;
-    flex: 0 0 auto;
-}
-
-.eq[hidden] {
-    display: none;
-}
-
-.eq i {
-    width: 4px;
-    height: 100%;
-    border-radius: 2px;
-    background: #2dd4bf;
-    transform-origin: bottom;
-    animation: eq-bounce 0.9s ease-in-out infinite alternate;
-}
-
-.eq i:nth-child(2) { animation-delay: -0.3s; }
-.eq i:nth-child(3) { animation-delay: -0.6s; }
-.eq i:nth-child(4) { animation-delay: -0.15s; }
-
-@keyframes eq-bounce {
-    from { transform: scaleY(0.25); }
-    to   { transform: scaleY(1); }
 }
 
 .top-head {
@@ -1616,26 +1581,6 @@ a.log-meta:hover {
 .item-sub {
     color: var(--faint);
     font-size: 12px;
-}
-
-.item-plays {
-    color: var(--faint);
-    font-size: 12px;
-    font-variant-numeric: tabular-nums;
-}
-
-.item-bar {
-    grid-column: 2 / 4;
-    height: 3px;
-    border-radius: 2px;
-    background: var(--divider);
-    overflow: hidden;
-}
-
-.item-bar b {
-    display: block;
-    height: 100%;
-    background: linear-gradient(90deg, #2dd4bf, #7dd3fc);
 }
 
 /* Dialogs */
@@ -2073,7 +2018,6 @@ a.log-meta:hover {
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .eq i,
     .log-dialog[open] {
         animation: none;
     }
