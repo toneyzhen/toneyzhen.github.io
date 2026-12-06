@@ -189,8 +189,6 @@ nav a:hover {
     clip-path: inset(5% 0 0 0); /* crop out top 5% of the image */
 }
 
-
-
 @keyframes waddle {
     0%, 100% { transform: rotate(-5deg); }
     50% { transform: rotate(5deg); }
@@ -387,10 +385,8 @@ h2::after {
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 80px;
     border-bottom: 3px solid var(--ice-border);
 }
-
 
 .project-img img {
     width: 100%;
@@ -1518,13 +1514,13 @@ a.log-meta:hover {
     flex-direction: column;
     gap: 6px;
     counter-reset: rank;
-    min-height: 166px; /* both lists are five one-line rows, so switching tabs doesn't jump */
+    min-height: 136px; /* both lists are five one-line rows, so switching tabs doesn't jump */
 }
 
 .top-list li {
     counter-increment: rank;
     display: grid;
-    grid-template-columns: 18px 1fr auto;
+    grid-template-columns: 18px 1fr;
     align-items: center;
     gap: 3px 10px;
     font-size: 14px;
@@ -2188,7 +2184,6 @@ a.log-meta:hover {
 .log-strips:not(:has(> :not([hidden]))) {
     display: none;
 }
-
 
 .log-card[hidden] {
     display: none;

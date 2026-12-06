@@ -19,7 +19,10 @@ jobs:
   update:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
+
+      - name: Check the sync scripts
+        run: python3 -m unittest discover -s scripts -p "test_*.py"
 
       - name: Fetch Spotify listening
         env:

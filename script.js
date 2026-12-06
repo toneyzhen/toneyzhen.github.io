@@ -186,8 +186,6 @@ function createScrollPenguin() {
 
 createScrollPenguin();
 
-
-
 // Resume: open in a pop-up on the page on every device. PDF.js draws the pages, since phone
 // browsers can't show a PDF inside a page by themselves. It loads only on the first open.
 (function () {
