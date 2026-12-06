@@ -1,10 +1,10 @@
 {
-  "updated": "2026-12-06T18:29+00:00",
+  "updated": "2026-12-06T22:28+00:00",
   "recent": {
-    "name": "Hollywood",
-    "artist": "Future",
-    "art": "https://i.scdn.co/image/ab67616d00001e02df594136a4d46f1347159c21",
-    "playedAt": 1796546816
+    "name": "Young And Beautiful",
+    "artist": "Lana Del Rey",
+    "art": "https://i.scdn.co/image/ab67616d00001e02d7fb3e4c63020039d1cff6b2",
+    "playedAt": 1796595995
   },
   "topArtists": [
     {
@@ -17,10 +17,10 @@
       "name": "Gracie Abrams"
     },
     {
-      "name": "Sabrina Carpenter"
+      "name": "Billie Eilish"
     },
     {
-      "name": "Billie Eilish"
+      "name": "Sabrina Carpenter"
     }
   ],
   "topTracks": [
