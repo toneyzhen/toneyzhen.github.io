@@ -1,17 +1,17 @@
 {
-  "updated": "2026-12-05T22:27+00:00",
+  "updated": "2026-12-06T18:29+00:00",
   "recent": {
-    "name": "THE GREATEST",
-    "artist": "Billie Eilish",
-    "art": "https://i.scdn.co/image/ab67616d00001e0271d62ea7ea8a5be92d3c1f62",
-    "playedAt": 1796509459
+    "name": "Hollywood",
+    "artist": "Future",
+    "art": "https://i.scdn.co/image/ab67616d00001e02df594136a4d46f1347159c21",
+    "playedAt": 1796546816
   },
   "topArtists": [
     {
-      "name": "Taylor Swift"
+      "name": "Olivia Rodrigo"
     },
     {
-      "name": "Olivia Rodrigo"
+      "name": "Taylor Swift"
     },
     {
       "name": "Gracie Abrams"
@@ -29,10 +29,6 @@
       "artist": "Sabrina Carpenter"
     },
     {
-      "name": "528 Hz Positive Transformation",
-      "artist": "Healing Miracle Frequencies"
-    },
-    {
       "name": "Life Is Good (feat. Drake)",
       "artist": "Future, Drake"
     },
@@ -43,6 +39,10 @@
     {
       "name": "Heather",
       "artist": "Conan Gray"
+    },
+    {
+      "name": "852 Hz",
+      "artist": "puretones"
     }
   ]
 }
