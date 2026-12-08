@@ -1,10 +1,10 @@
 {
-  "updated": "2026-12-06T22:28+00:00",
+  "updated": "2026-12-08T04:36+00:00",
   "recent": {
-    "name": "Young And Beautiful",
-    "artist": "Lana Del Rey",
-    "art": "https://i.scdn.co/image/ab67616d00001e02d7fb3e4c63020039d1cff6b2",
-    "playedAt": 1796595995
+    "name": "II. Passacaglia \"Death of Falstaff\"",
+    "artist": "William Walton, Michaela Rózsa Růžičková, Czech Symphony Orchestra",
+    "art": "https://i.scdn.co/image/ab67616d00001e0296ed3640af5d04e3da4852e3",
+    "playedAt": 1796703665
   },
   "topArtists": [
     {
@@ -41,8 +41,8 @@
       "artist": "Conan Gray"
     },
     {
-      "name": "852 Hz",
-      "artist": "puretones"
+      "name": "3.5",
+      "artist": "ian"
     }
   ]
 }
