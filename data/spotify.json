@@ -1,10 +1,10 @@
 {
-  "updated": "2026-12-08T04:36+00:00",
+  "updated": "2026-12-09T01:27+00:00",
   "recent": {
-    "name": "II. Passacaglia \"Death of Falstaff\"",
-    "artist": "William Walton, Michaela Rózsa Růžičková, Czech Symphony Orchestra",
-    "art": "https://i.scdn.co/image/ab67616d00001e0296ed3640af5d04e3da4852e3",
-    "playedAt": 1796703665
+    "name": "Swan Lake (Suite), Op. 20a, TH.219: I. Scene - Swan Theme",
+    "artist": "Pyotr Ilyich Tchaikovsky, Czech Symphony Orchestra, Michaela Rózsa Růžičková",
+    "art": "https://i.scdn.co/image/ab67616d00001e0233c0a204f83265f8a8629137",
+    "playedAt": 1796779471
   },
   "topArtists": [
     {
@@ -33,16 +33,16 @@
       "artist": "Future, Drake"
     },
     {
-      "name": "UNETHICAL",
-      "artist": "Faouzia"
-    },
-    {
       "name": "Heather",
       "artist": "Conan Gray"
     },
     {
       "name": "3.5",
       "artist": "ian"
+    },
+    {
+      "name": "UNETHICAL",
+      "artist": "Faouzia"
     }
   ]
 }
