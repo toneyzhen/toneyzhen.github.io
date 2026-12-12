@@ -1,10 +1,10 @@
 {
-  "updated": "2026-12-11T07:47+00:00",
+  "updated": "2026-12-12T07:50+00:00",
   "recent": {
-    "name": "Low",
-    "artist": "SZA",
-    "art": "https://i.scdn.co/image/ab67616d00001e02bc18bdade69ec5ef0bb25b17",
-    "playedAt": 1796975077
+    "name": "when the party's over",
+    "artist": "Billie Eilish",
+    "art": "https://i.scdn.co/image/ab67616d00001e0250a3147b4edd7701a876c6ce",
+    "playedAt": 1797061780
   },
   "topArtists": [
     {
@@ -37,12 +37,12 @@
       "artist": "Conan Gray"
     },
     {
-      "name": "3.5",
-      "artist": "ian"
-    },
-    {
       "name": "Hollywood",
       "artist": "Future"
+    },
+    {
+      "name": "3.5",
+      "artist": "ian"
     }
   ]
 }
