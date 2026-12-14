@@ -1,10 +1,10 @@
 {
-  "updated": "2026-12-13T06:04+00:00",
+  "updated": "2026-12-14T05:53+00:00",
   "recent": {
-    "name": "I Love You, I'm Sorry",
-    "artist": "Gracie Abrams",
-    "art": "https://i.scdn.co/image/ab67616d00001e026e2101520787791370f4a96b",
-    "playedAt": 1797141683
+    "name": "Last Friday Night (T.G.I.F.)",
+    "artist": "Katy Perry",
+    "art": "https://i.scdn.co/image/ab67616d00001e02d20c38f295039520d688a888",
+    "playedAt": 1797227598
   },
   "topArtists": [
     {
@@ -41,8 +41,8 @@
       "artist": "Future"
     },
     {
-      "name": "3.5",
-      "artist": "ian"
+      "name": "Money In The Grave (Drake ft. Rick Ross)",
+      "artist": "Drake, Rick Ross"
     }
   ]
 }
