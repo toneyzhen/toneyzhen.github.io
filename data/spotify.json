@@ -1,10 +1,10 @@
 {
-  "updated": "2026-12-15T12:11+00:00",
+  "updated": "2026-12-16T07:27+00:00",
   "recent": {
-    "name": "Happier Than Ever",
-    "artist": "Billie Eilish",
-    "art": "https://i.scdn.co/image/ab67616d00001e022a038d3bf875d23e4aeaa84e",
-    "playedAt": 1797319298
+    "name": "Coming Up Roses",
+    "artist": "Harry Styles",
+    "art": "https://i.scdn.co/image/ab67616d00001e0274959140f550b11049c18a38",
+    "playedAt": 1797405959
   },
   "topArtists": [
     {
@@ -20,7 +20,7 @@
       "name": "Billie Eilish"
     },
     {
-      "name": "Sabrina Carpenter"
+      "name": "Lana Del Rey"
     }
   ],
   "topTracks": [
