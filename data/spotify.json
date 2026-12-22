@@ -1,10 +1,10 @@
 {
-  "updated": "2026-12-21T22:43+00:00",
+  "updated": "2026-12-22T21:00+00:00",
   "recent": {
-    "name": "Superscar",
+    "name": "Starving Artist",
     "artist": "ADÉLA",
-    "art": "https://i.scdn.co/image/ab67616d00001e027defa29b13dc40d5a95bc9a0",
-    "playedAt": 1797884069
+    "art": "https://i.scdn.co/image/ab67616d00001e0205af604c8fe61c4c25d9d3eb",
+    "playedAt": 1797973104
   },
   "topArtists": [
     {
@@ -14,13 +14,13 @@
       "name": "Taylor Swift"
     },
     {
+      "name": "ADÉLA"
+    },
+    {
       "name": "Billie Eilish"
     },
     {
       "name": "Gracie Abrams"
-    },
-    {
-      "name": "ADÉLA"
     }
   ],
   "topTracks": [
@@ -33,16 +33,16 @@
       "artist": "Future, Drake"
     },
     {
-      "name": "Heather",
-      "artist": "Conan Gray"
-    },
-    {
       "name": "Hollywood",
       "artist": "Future"
     },
     {
       "name": "Velvet",
       "artist": "Koven Wei, SUGAR"
+    },
+    {
+      "name": "Happier Than Ever",
+      "artist": "Billie Eilish"
     }
   ]
 }
