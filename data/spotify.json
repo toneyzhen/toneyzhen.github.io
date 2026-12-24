@@ -1,20 +1,20 @@
 {
-  "updated": "2026-12-23T20:53+00:00",
+  "updated": "2026-12-24T20:50+00:00",
   "recent": {
-    "name": "Fuck Love",
-    "artist": "XXXTENTACION, Trippie Redd",
-    "art": "https://i.scdn.co/image/ab67616d00001e02203c89bd4391468eea4cc3f5",
-    "playedAt": 1798059089
+    "name": "Ain't In LA",
+    "artist": "ADÉLA",
+    "art": "https://i.scdn.co/image/ab67616d00001e02ac9d5d5263e9f03802d6864c",
+    "playedAt": 1798097030
   },
   "topArtists": [
     {
       "name": "Olivia Rodrigo"
     },
     {
-      "name": "Taylor Swift"
+      "name": "ADÉLA"
     },
     {
-      "name": "ADÉLA"
+      "name": "Taylor Swift"
     },
     {
       "name": "Billie Eilish"
@@ -25,12 +25,12 @@
   ],
   "topTracks": [
     {
-      "name": "opposite",
-      "artist": "Sabrina Carpenter"
-    },
-    {
       "name": "Life Is Good (feat. Drake)",
       "artist": "Future, Drake"
+    },
+    {
+      "name": "opposite",
+      "artist": "Sabrina Carpenter"
     },
     {
       "name": "Hollywood",
