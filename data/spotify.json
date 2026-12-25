@@ -1,17 +1,17 @@
 {
-  "updated": "2026-12-24T20:50+00:00",
+  "updated": "2026-12-25T20:50+00:00",
   "recent": {
-    "name": "Ain't In LA",
+    "name": "SexOnTheBeat",
     "artist": "ADÉLA",
-    "art": "https://i.scdn.co/image/ab67616d00001e02ac9d5d5263e9f03802d6864c",
-    "playedAt": 1798097030
+    "art": "https://i.scdn.co/image/ab67616d00001e027defa29b13dc40d5a95bc9a0",
+    "playedAt": 1798230223
   },
   "topArtists": [
     {
-      "name": "Olivia Rodrigo"
+      "name": "ADÉLA"
     },
     {
-      "name": "ADÉLA"
+      "name": "Olivia Rodrigo"
     },
     {
       "name": "Taylor Swift"
@@ -20,14 +20,10 @@
       "name": "Billie Eilish"
     },
     {
-      "name": "Gracie Abrams"
+      "name": "Lana Del Rey"
     }
   ],
   "topTracks": [
-    {
-      "name": "Life Is Good (feat. Drake)",
-      "artist": "Future, Drake"
-    },
     {
       "name": "opposite",
       "artist": "Sabrina Carpenter"
@@ -43,6 +39,10 @@
     {
       "name": "Happier Than Ever",
       "artist": "Billie Eilish"
+    },
+    {
+      "name": "Nicole Kidman",
+      "artist": "ADÉLA"
     }
   ]
 }
