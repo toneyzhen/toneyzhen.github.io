@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 380" width="640" height="380" font-family="system-ui,'Segoe UI',Roboto,sans-serif">
+<rect width="640" height="380" fill="#0a1630"/>
+<text x="32" y="40" fill="#e6f1ff" font-size="20" font-weight="700">Remembering its own answers makes the model miss people</text>
+<text x="32" y="63" fill="#a8b8d0" font-size="15">How often it says a pedestrian is there, frame by frame</text>
+<text x="70" y="100" fill="#e6f1ff" font-size="16" font-weight="600">Qwen2.5-VL-7B</text>
+<line x1="70" x2="278" y1="310" y2="310" stroke="#24385c"/>
+<text x="62" y="315" fill="#a8b8d0" font-size="13" text-anchor="end">0%</text>
+<line x1="70" x2="278" y1="215" y2="215" stroke="#24385c"/>
+<text x="62" y="220" fill="#a8b8d0" font-size="13" text-anchor="end">50%</text>
+<line x1="70" x2="278" y1="120" y2="120" stroke="#24385c"/>
+<text x="62" y="125" fill="#a8b8d0" font-size="13" text-anchor="end">100%</text>
+<line x1="174" x2="174" y1="120" y2="310" stroke="#a8b8d0" stroke-dasharray="4 4"/>
+<text x="174" y="330" fill="#a8b8d0" font-size="13" text-anchor="middle">in clear view</text>
+<polyline points="70,310.0 96,306.1 122,307.7 148,289.0 174,253.7 200,247.1 226,241.7 252,238.8 278,228.6" fill="none" stroke="#2dd4bf" stroke-width="3.5" stroke-linejoin="round"/>
+<circle cx="278" cy="228.6" r="5" fill="#2dd4bf"/>
+<text x="287" y="233.6" fill="#2dd4bf" font-size="15" font-weight="700">43%</text>
+<polyline points="70,310.0 96,310.0 122,310.0 148,302.1 174,298.2 200,299.5 226,293.3 252,290.2 278,282.9" fill="none" stroke="#f87171" stroke-width="3.5" stroke-linejoin="round"/>
+<circle cx="278" cy="282.9" r="5" fill="#f87171"/>
+<text x="287" y="287.9" fill="#f87171" font-size="15" font-weight="700">14%</text>
+<text x="360" y="100" fill="#e6f1ff" font-size="16" font-weight="600">LLaVA-OneVision-7B</text>
+<line x1="360" x2="568" y1="310" y2="310" stroke="#24385c"/>
+<line x1="360" x2="568" y1="215" y2="215" stroke="#24385c"/>
+<line x1="360" x2="568" y1="120" y2="120" stroke="#24385c"/>
+<line x1="464" x2="464" y1="120" y2="310" stroke="#a8b8d0" stroke-dasharray="4 4"/>
+<text x="464" y="330" fill="#a8b8d0" font-size="13" text-anchor="middle">in clear view</text>
+<polyline points="360,254.8 386,213.1 412,224.3 438,215.7 464,169.8 490,169.8 516,166.7 542,165.5 568,168.3" fill="none" stroke="#2dd4bf" stroke-width="3.5" stroke-linejoin="round"/>
+<circle cx="568" cy="168.3" r="5" fill="#2dd4bf"/>
+<text x="577" y="173.3" fill="#2dd4bf" font-size="15" font-weight="700">75%</text>
+<polyline points="360,254.8 386,232.4 412,231.2 438,227.4 464,214.3 490,211.7 516,200.0 542,199.2 568,198.4" fill="none" stroke="#f87171" stroke-width="3.5" stroke-linejoin="round"/>
+<circle cx="568" cy="198.4" r="5" fill="#f87171"/>
+<text x="577" y="203.4" fill="#f87171" font-size="15" font-weight="700">59%</text>
+<circle cx="78" cy="357" r="6" fill="#2dd4bf"/><text x="92" y="362" fill="#cbd5e1" font-size="15">Each frame on its own</text>
+<circle cx="290" cy="357" r="6" fill="#f87171"/><text x="304" y="362" fill="#cbd5e1" font-size="15">With its earlier frames and answers</text>
+</svg>

@@ -10,7 +10,7 @@
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://toneyzhen.github.io/">
     <meta property="og:title" content="Toney Zhen | AI/ML Engineer &amp; Researcher">
-    <meta property="og:description" content="M.S. in AI at SJSU, open to full-time AI/ML engineering roles. Deepfake detection, LLM safety guardrails and research in computer vision.">
+    <meta property="og:description" content="M.S. in AI at SJSU, open to full-time AI/ML engineering roles. Wireless signal diagnosis, vision-language model research and full-stack web apps.">
     <meta property="og:image" content="https://toneyzhen.github.io/images/og-card.jpg?v=2">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
@@ -19,7 +19,7 @@
     <link rel="icon" href="favicon.ico" sizes="any">
     <link rel="icon" href="favicon.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="apple-touch-icon.png">
-    <link rel="stylesheet" href="style.css?v=15">
+    <link rel="stylesheet" href="style.css?v=16">
 </head>
 <body>
     <div class="snowflakes" id="snowflakes" aria-hidden="true"></div>
@@ -90,10 +90,11 @@
                     <p>Hello there! My name is Toney Zhen, and I'm originally from Whittier,
                         a city in Southeast LA. I'm an engineer who likes building software
                         that solves real problems, and AI/ML is where I want to do it.</p>
-                    <p>Most of my work is about why models fail as much as why they succeed:
-                        fine-tuning vision models to catch AI-generated images, and building
-                        guardrails that keep LLMs safer. Off the clock, I'm usually reading,
-                        chasing my first muscle-up, or out on a hike.</p>
+                    <p>I'm as curious about why models fail as why they succeed. Lately
+                        I've been training one to recognize problems in wireless signals, and
+                        studying whether vision-language models can catch their own mistakes in
+                        driving scenes. Off the clock, I'm usually reading, chasing my first
+                        muscle-up, or out on a hike.</p>
                     <p>I'm always excited for what's next, especially alongside people who
                         are just as curious. ❄️</p>
                 </div>
@@ -143,61 +144,88 @@
             <h2>Featured Projects</h2>
             <div class="projects-grid">
                 <article class="project-card">
-                    <div class="project-img"><img src="images/gradcam.webp" alt="An AI-generated face beside its Grad-CAM heatmap, showing where the model looked when it flagged the image as fake" width="852" height="424" loading="lazy" decoding="async"></div>
                     <div class="project-content">
-                        <h3>Deepfake Image Classifier</h3>
-                        <p class="project-kind">Computer vision · deep learning</p>
-                        <p>Tells real photos from AI-generated ones, and shows where the models stop generalizing.</p>
+                        <h3>AI RF Troubleshooting Assistant</h3>
+                        <p class="project-kind">Ongoing master's project · computer vision</p>
+                        <p>An AI assistant I'm building with a team to help engineers diagnose wireless signal problems from test equipment data.</p>
                         <ul class="project-metrics" aria-label="Results">
-                            <li><strong>0.84 → 0.99</strong> validation AUC</li>
-                            <li><strong>2</strong> datasets</li>
+                            <li><strong>0.975</strong> macro-F1</li>
+                            <li><strong>14,000+</strong> labeled plot images</li>
                         </ul>
                         <div class="project-actions">
                             <details class="project-details">
                                 <summary>How I built it</summary>
                                 <ul class="project-points">
-                                    <li>Fine-tuned ResNet and EfficientNet CNNs as baselines for detecting synthetic images</li>
-                                    <li>Built and tuned ConvNeXt-Tiny, MaxViT and dual-branch MaxViT models, raising in-distribution AUC from 0.84 to 0.99</li>
-                                    <li>Used cross-dataset tests and Grad-CAM to find where the models failed on unseen data</li>
+                                    <li>Built an automated pipeline and live dashboard for a LitePoint wireless tester, helping the team collect 14,000+ labeled plot images</li>
+                                    <li>Fine-tuned a multi-view ResNet-18 CNN to recognize seven signal problems, reaching 0.975 macro-F1 on unseen signal types</li>
+                                    <li>Compared it with a random forest baseline, which reached 0.940</li>
                                 </ul>
                                 <div class="project-tags">
                                     <span class="tag">Python</span>
                                     <span class="tag">PyTorch</span>
-                                    <span class="tag">torchvision</span>
                                     <span class="tag">Scikit-learn</span>
-                                    <span class="tag">CNNs</span>
-                                    <span class="tag">Vision Transformers</span>
                                 </div>
                             </details>
-                            <a class="project-link" href="https://github.com/adv-11/Deepfake-Classification-DeepLearning" target="_blank" rel="noopener">View code on GitHub</a>
                         </div>
                     </div>
+                    <div class="project-img" data-demo="rf"><img class="figure" src="images/rf-faults.svg" alt="Bar chart of test F1 by fault: additive noise, phase noise and low signal power 1.000, compression 0.995, LO leakage 0.982, symbol clock error 0.979, IQ imbalance 0.867" width="640" height="380" loading="lazy" decoding="async"></div>
                 </article>
 
                 <article class="project-card">
-                    <div class="project-img"><img src="images/fabflix.webp" alt="FabFlix MovieMart's movie search page" width="674" height="486" loading="lazy" decoding="async"></div>
+                    <div class="project-content">
+                        <h3>AV Hallucination Study</h3>
+                        <p class="project-kind">AI safety · vision-language models</p>
+                        <p>Do vision-language models correct their own mistakes in driving scenes, such as missing a pedestrian who later becomes clearly visible?</p>
+                        <ul class="project-metrics" aria-label="Results">
+                            <li><strong>22–25 points</strong> accuracy lost with memory</li>
+                            <li><strong>145</strong> driving sequences</li>
+                        </ul>
+                        <div class="project-actions">
+                            <details class="project-details">
+                                <summary>How I built it</summary>
+                                <ul class="project-points">
+                                    <li>Built an evaluation pipeline to test two 4-bit quantized 7B models on real nuScenes driving sequences, with and without memory of past answers</li>
+                                    <li>Found that memory cut accuracy by 22–25 percentage points</li>
+                                    <li>Showed that clearing the memory helped, while prompting the models to reconsider did not</li>
+                                    <li>Co-authored an IEEE-format course paper on the results</li>
+                                </ul>
+                                <div class="project-tags">
+                                    <span class="tag">Python</span>
+                                    <span class="tag">Hugging Face Transformers</span>
+                                    <span class="tag">Qwen2.5-VL</span>
+                                    <span class="tag">LLaVA</span>
+                                </div>
+                            </details>
+                            <a class="project-link" href="https://github.com/n-zad/av-vlm-belief-persistence" target="_blank" rel="noopener">Code and paper</a>
+                        </div>
+                    </div>
+                    <div class="project-img" data-demo="vlm"><img class="figure" src="images/vlm-history.svg" alt="Two line charts of how often each model reports a pedestrian. Once the pedestrian is in clear view, both Qwen2.5-VL-7B and LLaVA-OneVision-7B report them far less often when they keep their earlier frames and answers" width="640" height="380" loading="lazy" decoding="async"></div>
+                </article>
+
+                <article class="project-card">
                     <div class="project-content">
                         <h3>FabFlix MovieMart</h3>
                         <p class="project-kind">Full-stack web app · cloud deployment</p>
-                        <p>An online movie store over a catalog of 20,000+ movies and 70,000+ stars, built to hold up under load.</p>
+                        <p>An online movie store for searching, browsing and buying 20,000+ movies, built to hold up under load.</p>
                         <ul class="project-metrics" aria-label="Results">
-                            <li><strong>~9,000</strong> requests/min</li>
+                            <li><strong>~8,000</strong> requests/min</li>
                             <li><strong>20,000+</strong> movies</li>
                         </ul>
                         <div class="project-actions">
                             <details class="project-details">
                                 <summary>How I built it</summary>
                                 <ul class="project-points">
-                                    <li>Built sessions, fuzzy-search autocomplete, advanced search and secure login, with prepared statements against SQL injection</li>
-                                    <li>Deployed on AWS EC2 with Docker, a Kubernetes cluster, MySQL replication and load balancing</li>
-                                    <li>Sustained about 9,000 requests per minute in Apache JMeter load tests</li>
+                                    <li>Built secure login, a shopping cart, checkout and full-text search with autocomplete</li>
+                                    <li>Added database connection pooling, and XML parsers to import and validate new movie data</li>
+                                    <li>Deployed and scaled it on AWS with Docker, Kubernetes, Tomcat, MySQL replication and load balancing</li>
+                                    <li>Sustained about 8,000 requests per minute in Apache JMeter load tests</li>
                                 </ul>
                                 <div class="project-tags">
+                                    <span class="tag">JavaScript</span>
+                                    <span class="tag">jQuery</span>
                                     <span class="tag">Java</span>
                                     <span class="tag">Jakarta Servlet</span>
                                     <span class="tag">MySQL</span>
-                                    <span class="tag">JavaScript</span>
-                                    <span class="tag">jQuery</span>
                                     <span class="tag">Docker</span>
                                     <span class="tag">Kubernetes</span>
                                     <span class="tag">AWS</span>
@@ -205,58 +233,21 @@
                             </details>
                         </div>
                     </div>
-                </article>
-
-                <article class="project-card">
-                    <div class="project-img"><img src="images/maliciousinput.webp" alt="LLM Shield flagging a malicious prompt" width="428" height="247" loading="lazy" decoding="async"></div>
-                    <div class="project-content">
-                        <h3>LLM Shield</h3>
-                        <p class="project-kind">LLM safety guardrails · team of 4</p>
-                        <p>Lightweight guardrails, built from classic ML, that screen what goes into and comes out of an LLM.</p>
-                        <ul class="project-metrics" aria-label="Results">
-                            <li><strong>96.1%</strong> F1</li>
-                            <li><strong>97.6%</strong> recall</li>
-                            <li><strong>300,000</strong> examples</li>
-                        </ul>
-                        <div class="project-actions">
-                            <details class="project-details">
-                                <summary>How I built it</summary>
-                                <ul class="project-points">
-                                    <li>Built the PII guardrail that blocks personal information before it reaches the LLM, comparing classifiers on 300,000 examples</li>
-                                    <li>Reached 92.9% accuracy and 96.1% F1 by replacing TF-IDF with text embeddings and PCA, nearly halving training time</li>
-                                    <li>Coordinated four complementary input and output guardrails around shared precision and recall targets</li>
-                                </ul>
-                                <div class="project-tags">
-                                    <span class="tag">Python</span>
-                                    <span class="tag">Scikit-learn</span>
-                                    <span class="tag">NumPy</span>
-                                    <span class="tag">Pandas</span>
-                                    <span class="tag">Matplotlib</span>
-                                </div>
-                            </details>
-                            <a class="project-link" href="https://github.com/adv-11/ml-guardrails-project" target="_blank" rel="noopener">View code on GitHub</a>
-                        </div>
-                    </div>
+                    <div class="project-img" data-demo="fabflix"><img src="images/fabflix.webp" alt="FabFlix MovieMart&#39;s movie search page" width="674" height="486" loading="lazy" decoding="async"></div>
                 </article>
             </div>
 
-            <details class="side-projects">
-                <summary><span class="side-label">Side projects <span class="side-count">3</span></span><span class="side-names">Health Optimizer · People · Focus Room</span></summary>
-                <ul class="side-list">
-                    <li>
-                        <a href="https://toneyzhen.github.io/health-optimizer/" target="_blank" rel="noopener">Health Optimizer</a> <a class="side-code" href="https://github.com/toneyzhen/health-optimizer" target="_blank" rel="noopener">Code</a>
-                        <p>Plain-language research on sleep, exercise and nutrition, with three tools built in. They include a sleep schedule planner, a strength routine generator and Whole Food First, a meal planner that auto-solves a day of whole foods meeting every US nutrient target.</p>
-                    </li>
-                    <li>
-                        <a href="https://toneyzhen.github.io/people-crm-demo/" target="_blank" rel="noopener">People</a> <span class="side-note">Demo</span> <a class="side-code" href="https://github.com/toneyzhen/people-crm-demo" target="_blank" rel="noopener">Code</a> <a class="side-code" href="https://people-crm-phi.vercel.app" target="_blank" rel="noopener">Live app</a>
-                        <p>A personal CRM for remembering the people in your life, with notes, birthdays and reminders that sync across devices. The demo runs on sample people in your browser, and its code is public. The live app's code stays private.</p>
-                    </li>
-                    <li>
-                        <a href="https://toneyzhen.github.io/focus-room/" target="_blank" rel="noopener">Focus Room</a> <a class="side-code" href="https://github.com/toneyzhen/focus-room" target="_blank" rel="noopener">Code</a>
-                        <p>A quiet desk for deep work: a focus timer, your top three priorities, a brain dump and reminders.</p>
-                    </li>
-                </ul>
-            </details>
+            <h3 class="side-title">Side projects</h3>
+            <ul class="side-list">
+                <li>
+                    <strong>ToneyHQ</strong> <span class="side-note">Private</span>
+                    <p>A personal dashboard I run on my own laptops, bringing my tasks, week planner, calendars and job search into one place.</p>
+                </li>
+                <li>
+                    <a href="https://toneyzhen.github.io/health-optimizer/" target="_blank" rel="noopener">Health Optimizer</a> <a class="side-code" href="https://github.com/toneyzhen/health-optimizer" target="_blank" rel="noopener">Code</a>
+                    <p>Plain-language health research with free tools for planning your sleep, strength workouts and meals.</p>
+                </li>
+            </ul>
         </div>
         <div class="ice-shelf"></div>
     </section>
@@ -267,19 +258,19 @@
             <dl class="skills-list">
                 <div class="skill-row">
                     <dt>Languages</dt>
-                    <dd><span class="tag">Python</span><span class="tag">SQL</span><span class="tag">Java</span><span class="tag">JavaScript</span></dd>
+                    <dd><span class="tag">Python</span><span class="tag">Java</span><span class="tag">JavaScript</span><span class="tag">SQL</span><span class="tag">C</span><span class="tag">C++</span></dd>
                 </div>
                 <div class="skill-row">
-                    <dt>Deep learning</dt>
-                    <dd><span class="tag">PyTorch</span><span class="tag">torchvision</span><span class="tag">CNNs</span><span class="tag">Vision Transformers</span></dd>
+                    <dt>AI/ML</dt>
+                    <dd><span class="tag">PyTorch</span><span class="tag">torchvision</span><span class="tag">Scikit-learn</span><span class="tag">NumPy</span><span class="tag">Pandas</span><span class="tag">SciPy</span><span class="tag">Matplotlib</span><span class="tag">Computer Vision</span></dd>
                 </div>
                 <div class="skill-row">
-                    <dt>ML &amp; data</dt>
-                    <dd><span class="tag">Scikit-learn</span><span class="tag">NumPy</span><span class="tag">Pandas</span><span class="tag">Matplotlib</span></dd>
+                    <dt>Web &amp; Databases</dt>
+                    <dd><span class="tag">React</span><span class="tag">Node.js</span><span class="tag">Django</span><span class="tag">Flask</span><span class="tag">Jakarta Servlet</span><span class="tag">Tomcat</span><span class="tag">MySQL</span></dd>
                 </div>
                 <div class="skill-row">
-                    <dt>Deployment</dt>
-                    <dd><span class="tag">Docker</span><span class="tag">Kubernetes</span><span class="tag">AWS</span><span class="tag">Flask</span><span class="tag">Git</span></dd>
+                    <dt>Cloud &amp; Tools</dt>
+                    <dd><span class="tag">AWS</span><span class="tag">Docker</span><span class="tag">Kubernetes</span><span class="tag">Git</span><span class="tag">Apache JMeter</span><span class="tag">JUnit</span></dd>
                 </div>
             </dl>
         </div>
@@ -459,5 +450,6 @@
 
     <script src="script.js?v=3"></script>
     <script src="expedition.js?v=9"></script>
+    <script src="demos.js?v=1"></script>
 </body>
 </html>
