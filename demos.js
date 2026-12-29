@@ -202,7 +202,7 @@
         });
         return [
             box('Spectrum', [line(c.spectrum, -100, -40)]),
-            box('Constellation', c.points.map(([x, y]) => s('circle', { cx: 50 + x * 21, cy: 32 - y * 21, r: 0.8 }))),
+            box('Constellation', [s('path', { d: c.points.map(([x, y]) => `M${(50 + x * 21).toFixed(1)} ${(32 - y * 21).toFixed(1)}h0`).join('') })]),
             box('Error by symbol', [line(c.evmSymbol, -45, -15)]),
             box('Error by subcarrier', [line(c.evmTone, -45, -15)]),
         ];
@@ -211,7 +211,8 @@
     function walkRf({ faults, thresholds, cases }) {
         let c = cases[0];
         const plots = h('div', { class: 'demo-plots' });
-        const pick = picker('Test capture', cases.map((k) => k.name), (i) => { c = cases[i]; plots.replaceChildren(...rfPlots(c)); });
+        const drawn = cases.map(rfPlots);
+        const pick = picker('Test capture', cases.map((k) => k.name), (i) => { c = cases[i]; plots.replaceChildren(...drawn[i]); });
         const nets = h('p', { class: 'demo-walk-note' }, h('b', { class: 'demo-pill run' }, '4 ResNet-18 models'), ' one per plot, combined into 7 fault scores');
         const meters = [meter(''), meter(''), meter('')];
         const bars = h('div', { class: 'demo-bars' }, ...meters.map((m) => m.el));

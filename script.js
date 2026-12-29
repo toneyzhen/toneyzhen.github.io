@@ -26,6 +26,11 @@ if (navToggle && navMenu) {
             navToggle.setAttribute('aria-expanded', 'false');
         });
     });
+
+    // Tapping the page or pressing Escape closes the open menu
+    const dismiss = () => { if (navMenu.classList.contains('open')) navToggle.click(); };
+    document.addEventListener('click', (e) => { if (!e.target.closest('header')) dismiss(); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') dismiss(); });
 }
 
 // Create falling snowflakes
@@ -49,6 +54,15 @@ function createSnowflakes() {
 // Snowflakes are pure decoration, so skip them for visitors who ask for less motion
 if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
     createSnowflakes();
+
+    // Pause animations that are out of sight. Snow shows only over the hero and footer; the sections cover it.
+    if ('IntersectionObserver' in window) {
+        const io = new IntersectionObserver((entries) => {
+            entries.forEach((e) => e.target.classList.toggle('away', !e.isIntersecting));
+            document.getElementById('snowflakes').classList.toggle('away', !document.querySelector('#home:not(.away), footer:not(.away)'));
+        });
+        document.querySelectorAll('#home, .about-image, footer').forEach((node) => io.observe(node));
+    }
 }
 
 // Scroll penguin: waddles along the bottom edge as you scroll; click it to slide back to the top
@@ -86,11 +100,34 @@ function createScrollPenguin() {
     let ticking = false;
     let arrived = false;
 
+    // Sizes are measured when the page changes size, not on every scroll, which made scrolling stutter
+    let maxScroll = 0;
+    let travel = 0;
+    let stops = []; // [top of section, its menu link]
+    const links = [...document.querySelectorAll('#navMenu a[href^="#"]')];
+    function measure() {
+        maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+        travel = window.innerWidth - penguin.offsetWidth - 8;
+        stops = links.map((a) => [document.querySelector(a.hash).offsetTop, a]);
+        update();
+    }
+
+    // Marks the section being read in the menu. At the very bottom that's the last one, which is
+    // too short to ever reach the reading line.
+    let current = null;
+    function markSection(progress) {
+        const line = progress > 0.995 ? Infinity : window.scrollY + window.innerHeight * 0.3;
+        const link = stops.filter(([top]) => top <= line).pop()?.[1] || null;
+        if (link === current) return;
+        if (current) current.removeAttribute('aria-current');
+        if (link) link.setAttribute('aria-current', 'location');
+        current = link;
+    }
+
     function update() {
         ticking = false;
-        const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
         const progress = maxScroll > 0 ? Math.min(Math.max(window.scrollY / maxScroll, 0), 1) : 0;
-        const travel = window.innerWidth - penguin.offsetWidth - 8;
+        markSection(progress);
 
         penguin.style.transform = `translateX(${4 + progress * travel}px)`;
         fill.style.transform = `scaleX(${progress})`;
@@ -125,12 +162,11 @@ function createScrollPenguin() {
     }
 
     // Drag the penguin left/right to scrub through the page, like a scrollbar thumb
-    const maxScrollNow = () => document.documentElement.scrollHeight - window.innerHeight;
     let drag = null;
 
     function scrollToProgress(progress) {
         const clamped = Math.min(Math.max(progress, 0), 1);
-        window.scrollTo({ top: clamped * maxScrollNow(), behavior: 'auto' });
+        window.scrollTo({ top: clamped * maxScroll, behavior: 'auto' });
     }
 
     penguin.addEventListener('pointerdown', (e) => {
@@ -147,7 +183,6 @@ function createScrollPenguin() {
             drag.moved = true;
             penguin.classList.add('dragging');
         }
-        const travel = window.innerWidth - penguin.offsetWidth - 8;
         scrollToProgress((e.clientX - drag.grabOffset - 4) / travel);
     });
 
@@ -168,10 +203,9 @@ function createScrollPenguin() {
 
     // Keyboard: arrows nudge the penguin, Home/End jump to the ends
     penguin.addEventListener('keydown', (e) => {
-        const max = maxScrollNow();
-        if (max <= 0) return;
-        const progress = window.scrollY / max;
-        const steps = { ArrowRight: 0.05, ArrowUp: 0.05, ArrowLeft: -0.05, ArrowDown: -0.05 };
+        if (maxScroll <= 0) return;
+        const progress = window.scrollY / maxScroll;
+        const steps = { ArrowRight: 0.05, ArrowDown: 0.05, ArrowLeft: -0.05, ArrowUp: -0.05 };
         if (e.key in steps) scrollToProgress(progress + steps[e.key]);
         else if (e.key === 'Home') scrollToProgress(0);
         else if (e.key === 'End') scrollToProgress(1);
@@ -180,8 +214,9 @@ function createScrollPenguin() {
     });
 
     window.addEventListener('scroll', onScroll, { passive: true });
-    window.addEventListener('resize', () => requestAnimationFrame(update));
-    update();
+    window.addEventListener('resize', () => requestAnimationFrame(measure));
+    if ('ResizeObserver' in window) new ResizeObserver(measure).observe(document.body);
+    measure();
 }
 
 createScrollPenguin();
@@ -304,6 +339,7 @@ createScrollPenguin();
     });
 
     link.addEventListener('click', (e) => {
+        if (e.ctrlKey || e.metaKey || e.shiftKey) return; // the visitor asked for a new tab or window
         e.preventDefault();
         open();
     });

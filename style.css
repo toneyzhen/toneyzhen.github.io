@@ -5,7 +5,7 @@
     --muted: #a3b6cb;
     --faint: #8fa3bb;
     --accent: #7dd3fc;
-    --header-bg: rgba(6, 14, 30, 0.9);
+    --header-bg: rgba(6, 14, 30, 0.96);
     --menu-bg: rgba(6, 14, 30, 0.98);
     --hero-fade: rgba(125, 211, 252, 0.1);
     --horizon: rgba(125, 211, 252, 0.7);
@@ -45,7 +45,6 @@ body {
 
 header {
     background: var(--header-bg);
-    backdrop-filter: blur(10px);
     padding: 10px 0;
     position: sticky;
     top: 0;
@@ -101,7 +100,8 @@ nav a {
     transition: color 0.3s;
 }
 
-nav a:hover {
+nav a:hover,
+nav a[aria-current] {
     color: var(--accent);
 }
 
@@ -155,7 +155,6 @@ nav a:hover {
 }
 
 .hero {
-    min-height: 0;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -176,13 +175,13 @@ nav a:hover {
 }
 
 .penguin-hero {
-    font-size: 120px;
-    line-height: 0; /* the emoji-sized font left a tall empty line under the photo */
     margin-bottom: 22px;
     animation: waddle 2s ease-in-out infinite;
 }
 
 .penguin-hero img {
+    display: block;
+    margin: 0 auto;
     width: 200px;
     height: auto;
     object-fit: cover;
@@ -206,6 +205,13 @@ nav a:hover {
     margin-bottom: 30px;
     color: var(--text);
     animation: fadeInUp 1s ease 0.2s backwards;
+}
+
+.hero-content i {
+    display: block;
+    max-width: 760px;
+    margin: 0 auto;
+    text-wrap: balance;
 }
 
 .quote-note {
@@ -265,6 +271,18 @@ nav a:hover {
     height: 100%;
     pointer-events: none;
     z-index: 1;
+}
+
+.snowflakes.away {
+    visibility: hidden;
+}
+
+/* Off screen: script.js pauses what can't be seen */
+.away,
+.away *,
+.away *::before,
+.away *::after {
+    animation-play-state: paused !important;
 }
 
 .snowflake {
@@ -360,7 +378,7 @@ h2::after {
     border-radius: 15px;
     overflow: hidden;
     box-shadow: 0 5px 20px rgba(0,0,0,0.1);
-    transition: transform 0.3s, box-shadow 0.3s;
+    transition: border-color 0.3s, box-shadow 0.3s;
     border: 3px solid var(--ice-border);
     height: 100%;
     display: flex;
@@ -368,7 +386,6 @@ h2::after {
 }
 
 .project-card:hover {
-    transform: translateY(-10px);
     box-shadow: 0 15px 40px rgba(2, 119, 189, 0.2);
     border-color: var(--accent);
 }
@@ -770,12 +787,11 @@ footer::before {
 }
 
 .penguin-avatar {
-    font-size: 200px;
-    line-height: 0; /* the emoji-sized font left a tall empty line under the photo */
     animation: float 3s ease-in-out infinite;
 }
 
 .penguin-avatar img {
+    display: block;
     width: 100%;
     height: 100%;
     object-fit: cover;
@@ -783,7 +799,7 @@ footer::before {
 
 @keyframes float {
     0%, 100% { transform: translateY(0px); }
-    50% { transform: translateY(-20px); }
+    50% { transform: translateY(-8px); }
 }
 
 .about-text p {
@@ -908,17 +924,12 @@ footer::before {
         font-size: 18px;
     }
 
-    .penguin-hero {
-        font-size: 80px;
-    }
-
     .about-content {
         grid-template-columns: 1fr;
         gap: 30px;
     }
 
     .penguin-avatar {
-        font-size: 120px;
         max-width: 220px;
     }
 
@@ -1566,6 +1577,7 @@ a.log-meta:hover {
     padding: 0;
     max-width: min(1100px, calc(100vw - 32px));
     max-height: calc(100vh - 32px);
+    max-height: calc(100dvh - 32px); /* leaves out a phone browser's toolbars */
     overflow: hidden;
 }
 
@@ -2201,6 +2213,10 @@ a.log-meta:hover {
 }
 
 .token-breakdown,
+.token-note a {
+    color: var(--accent);
+}
+
 .token-note {
     grid-column: 1 / -1;
     color: var(--muted);
@@ -2767,7 +2783,7 @@ a.log-meta:hover {
 }
 
 .demo-trace polyline { fill: none; stroke: var(--accent); stroke-width: 1.2; stroke-linejoin: round; }
-.demo-trace circle { fill: var(--accent); }
+.demo-trace path { stroke: var(--accent); stroke-width: 1.6; stroke-linecap: round; }
 
 .demo-bar.dim {
     opacity: 0.6;
@@ -2776,7 +2792,6 @@ a.log-meta:hover {
 .demo-causes {
     display: grid;
     gap: 6px;
-    min-height: 9.5em; /* room for three causes, so switching captures doesn't move the page */
     align-content: start;
     margin: 0;
     padding-left: 1.4em;
@@ -2838,19 +2853,22 @@ a.log-meta:hover {
     .demo-pill { white-space: normal; }
 }
 
-/* Reserve caption space while a demo plays. */
-.demo-walk > .demo-caption {
-    min-height: 2.9em;
-}
-
-@media (max-width: 600px) {
-    .demo-walk > .demo-caption { min-height: 4.35em; }
-}
-
 /* iPhones zoom the page when a field with text under 16px gets focus */
 @media (pointer: coarse) {
     .demo-prompt {
         font-size: 16px;
+    }
+
+    /* easier to tap */
+    .demo-tabs button,
+    .replay {
+        min-height: 36px;
+    }
+
+    .nav-toggle {
+        width: 44px;
+        height: 44px;
+        padding: 0 6px;
     }
 }
 
@@ -2914,7 +2932,6 @@ a.log-meta:hover {
     }
 
     [data-demo="rf"] .demo-causes {
-        min-height: 0;
         gap: 3px;
         font-size: 12px;
         line-height: 1.4;

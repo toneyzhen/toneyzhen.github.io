@@ -64,6 +64,9 @@ def main():
                 "url": f"https://www.goodreads.com/book/show/{row['Book Id']}",
             })
 
+    if old_books and not any(shelves.values()):
+        sys.exit("The export has no read or currently-reading books; leaving the existing books file unchanged.")
+
     def sort_key(book):
         # newest read first; otherwise keep the order the shelf already had
         return (book["readAt"] or "", -order.get((book["author"], book["title"]), 10_000))

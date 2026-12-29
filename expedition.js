@@ -326,7 +326,7 @@
         const lat0 = 28;
         let running = false;
         let visible = true;
-        let last = 0;
+        let queued = false;
 
         function size() {
             const dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -486,24 +486,24 @@
             ctx.stroke();
         }
 
-        function frame(t) {
+        // About 30 turns a second. Waiting on a timer lets the browser rest in between.
+        function queue() {
+            if (queued) return;
+            queued = true;
+            setTimeout(() => requestAnimationFrame(frame), 25);
+        }
+
+        function frame() {
+            queued = false;
             if (!running) return;
-            if (t - last > 33) {
-                lon0 -= 0.25;
-                last = t;
-                draw();
-            }
-            requestAnimationFrame(frame);
+            lon0 -= 0.25;
+            draw();
+            queue();
         }
 
         function updateRunning() {
-            const should = !reduceMotion && visible && !document.hidden && !$('globeDialog').open;
-            if (should && !running) {
-                running = true;
-                requestAnimationFrame(frame);
-            } else if (!should) {
-                running = false;
-            }
+            running = !reduceMotion && visible && !document.hidden && !$('globeDialog').open;
+            if (running) queue();
         }
 
         size();
@@ -517,7 +517,7 @@
         $('globeDialog').addEventListener('close', updateRunning);
         $('globeOpen').addEventListener('click', updateRunning);
 
-        loadGeo().then((g) => {
+        const loadMap = () => loadGeo().then((g) => {
             const visitedCountries = g.countries.filter(isVisited);
             shapes = [
                 { fill: 'rgba(125, 211, 252, 0.16)', stroke: 'rgba(125, 211, 252, 0.35)', shapes: prepare(g.countries.filter((f) => !isVisited(f))) },
@@ -527,6 +527,8 @@
             draw();
             updateRunning();
         }).catch(() => {});
+        loadMap();
+        $('globeOpen').addEventListener('click', () => { if (!shapes) loadMap(); }); // the first try failed
     }
 
     let globe = null;

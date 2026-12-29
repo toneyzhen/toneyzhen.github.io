@@ -26,7 +26,6 @@ WIDGET = (
     "&sort=date_read&widget_bg_transparent=true&widget_border_width=0&widget_id=1"
     "&widget_text_color=000000&widget_title_size=medium&widget_width=full"
 )
-MAX_READ = 50
 OVERRIDES = "data/book-overrides.json"
 
 
@@ -180,7 +179,7 @@ def main():
     data = {
         "updated": datetime.now(timezone.utc).date().isoformat(),
         "currentlyReading": reading,
-        "read": read[:MAX_READ],
+        "read": read,
     }
 
     # Only the date changed? Keep the old file so there's no commit.
@@ -191,7 +190,7 @@ def main():
     with open(out_path, "w", encoding="utf-8") as f:
         json.dump(data, f, ensure_ascii=False, indent=2)
         f.write("\n")
-    print(f"Wrote {len(reading)} currently reading and {len(data['read'])} read books")
+    print(f"Wrote {len(reading)} currently reading and {len(read)} read books")
 
 
 if __name__ == "__main__":
