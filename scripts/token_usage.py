@@ -1,11 +1,13 @@
 #!/usr/bin/env python3
-"""Claude Code and Codex token totals for the site's "Building with AI" log.
+"""Claude Code, Codex, and Antigravity token totals for the site's "Building with AI" log.
 
 Reads original agent histories, including sessions run through T3 Code:
-~/.claude/projects/**/*.jsonl and ~/.codex/{sessions,archived_sessions}/**/*.jsonl.
+~/.claude/projects/**/*.jsonl, ~/.codex/{sessions,archived_sessions}/**/*.jsonl,
+and Antigravity transcripts under ~/.t3/userdata/providers/antigravity,
+~/.gemini/antigravity/brain, and ~/.gemini/antigravity-acp/brain.
 Counted: fresh input, new context written to the cache, and output. Cached input
 reads are excluded. Codex includes cached reads in input_tokens, so subtract them;
-Claude reports them separately. Reasoning is already included in Codex output.
+Claude and Antigravity report them separately. Reasoning is already included in Codex output.
 Totals cover available history; past_month (what the site shows) covers today and the
 preceding 29 local calendar days.
 
@@ -15,7 +17,8 @@ Usage:
   python scripts/token_usage.py              # write data/tokens.json in this repo
   python scripts/token_usage.py --publish    # upload data/tokens.json to GitHub instead
                                              # (needs the GitHub CLI: gh auth login)
-Options: --logs DIR, --codex-logs DIR, --codex-archive DIR, --repo OWNER/NAME, --dry-run
+Options: --logs DIR, --codex-logs DIR, --codex-archive DIR, --antigravity-logs DIR,
+         --repo OWNER/NAME, --dry-run
 """
 
 import argparse
@@ -41,12 +44,40 @@ def codex_home():
     return Path(os.environ.get("CODEX_HOME") or Path.home() / ".codex")
 
 
-def log_files(root):
-    # Claude's encoded project names can exceed Windows' legacy 260-character limit.
+def default_antigravity_dirs():
+    home = Path.home()
+    return (
+        home / ".t3" / "userdata" / "providers" / "antigravity",
+        home / ".gemini" / "antigravity" / "brain",
+        home / ".gemini" / "antigravity-acp" / "brain",
+    )
+
+
+def _extended_path(root):
+    # Agent encoded project names can exceed Windows' legacy 260-character limit.
     path = str(Path(root).resolve())
     if os.name == "nt" and not path.startswith("\\\\?\\"):
         path = "\\\\?\\UNC\\" + path[2:] if path.startswith("\\\\") else "\\\\?\\" + path
-    return Path(path).rglob("*.jsonl")
+    return Path(path)
+
+
+def log_files(root):
+    root_path = _extended_path(root)
+    if not root_path.is_dir():
+        return ()
+    return root_path.rglob("*.jsonl")
+
+
+def antigravity_transcripts(root):
+    """One transcript per conversation folder: prefer transcript_full.jsonl over transcript.jsonl."""
+    root_path = _extended_path(root)
+    if not root_path.is_dir():
+        return ()
+    chosen = {}
+    for name in ("transcript.jsonl", "transcript_full.jsonl"):
+        for path in root_path.rglob(name):
+            chosen[path.parent] = path
+    return chosen.values()
 
 
 def json_lines(path):
@@ -115,7 +146,29 @@ def read_codex_replies(*roots):
                 yield stamp, tokens
 
 
-def build(logs_dir, codex_dirs=(), today=None):
+def read_antigravity_replies(*roots):
+    """One entry per planner reply. Antigravity reports cache_read_tokens separately, so exclude it."""
+    replies = {}
+    for root in roots:
+        for path in antigravity_transcripts(root):
+            for entry in json_lines(path):
+                if entry.get("type") != "PLANNER_RESPONSE":
+                    continue
+                if "input_tokens" not in entry and "output_tokens" not in entry:
+                    continue
+                stamp = entry.get("created_at")
+                step = entry.get("step_index")
+                key = entry.get("response_id") or (str(path.parent), step)
+                if not stamp or (not entry.get("response_id") and step is None):
+                    continue
+                tokens = max(0, int(entry.get("input_tokens") or 0)) + max(0, int(entry.get("output_tokens") or 0))
+                prev = replies.get(key)
+                if not prev or tokens > prev[1]:
+                    replies[key] = (stamp, tokens)
+    return replies.values()
+
+
+def build(logs_dir, codex_dirs=(), antigravity_dirs=(), today=None):
     today = today or datetime.now().astimezone().date()
     month_start = today - timedelta(days=29)
     totals = {}
@@ -124,6 +177,7 @@ def build(logs_dir, codex_dirs=(), today=None):
     records = chain(
         ((stamp, "claude", tokens) for stamp, tokens in read_replies(logs_dir)),
         ((stamp, "codex", tokens) for stamp, tokens in read_codex_replies(*codex_dirs)),
+        ((stamp, "antigravity", tokens) for stamp, tokens in read_antigravity_replies(*antigravity_dirs)),
     )
     for stamp, fam, tokens in records:
         if not tokens:
@@ -136,7 +190,7 @@ def build(logs_dir, codex_dirs=(), today=None):
         totals[fam] = totals.get(fam, 0) + tokens
         if month_start <= day <= today:
             month_totals[fam] = month_totals.get(fam, 0) + tokens
-    labels = {"claude": "Claude Code", "codex": "Codex"}
+    labels = {"claude": "Claude Code", "codex": "Codex", "antigravity": "Antigravity"}
     used = [key for key in labels if totals.get(key)]
     return {
         "updated": today.isoformat(),  # local date; in UTC the 9 PM run is already tomorrow
@@ -171,7 +225,7 @@ def publish(data, repo, dry_run):
         print("Token totals unchanged; nothing to upload.")
         return
     body = {
-        "message": "Update token usage from Claude Code and Codex",
+        "message": "Update token usage from Claude Code, Codex, and Antigravity",
         "content": base64.b64encode((json.dumps(data, indent=2) + "\n").encode()).decode(),
         **({"sha": sha} if sha else {}),
     }
@@ -189,15 +243,17 @@ def main():
     ap.add_argument("--logs", default=str(default_logs_dir()), help="Claude Code projects folder")
     ap.add_argument("--codex-logs", default=str(codex_home() / "sessions"), help="Codex sessions folder")
     ap.add_argument("--codex-archive", default=str(codex_home() / "archived_sessions"), help="Archived Codex sessions folder")
+    ap.add_argument("--antigravity-logs", action="append", help="Antigravity logs root (repeatable)")
     ap.add_argument("--publish", action="store_true", help="upload to GitHub with the gh CLI instead of writing locally")
     ap.add_argument("--repo", default=REPO)
     ap.add_argument("--out", default=str(Path(__file__).resolve().parent.parent / FILE))
     ap.add_argument("--dry-run", action="store_true")
     args = ap.parse_args()
 
-    if not any(Path(p).is_dir() for p in (args.logs, args.codex_logs, args.codex_archive)):
-        sys.exit("No agent logs found. Set --logs or --codex-logs to an existing history folder.")
-    data = build(args.logs, (args.codex_logs, args.codex_archive))
+    ag_dirs = args.antigravity_logs or [str(p) for p in default_antigravity_dirs()]
+    if not any(Path(p).is_dir() for p in (args.logs, args.codex_logs, args.codex_archive, *ag_dirs)):
+        sys.exit("No agent logs found. Set --logs, --codex-logs, or --antigravity-logs to an existing history folder.")
+    data = build(args.logs, (args.codex_logs, args.codex_archive), ag_dirs)
     print(f"Total recorded: {sum(data['totals'].values()):,} tokens (cached input reads excluded, logs since {data['since'] or 'n/a'})")
     print(f"Past 30 days: {sum(data['past_month']['totals'].values()):,} tokens")
 

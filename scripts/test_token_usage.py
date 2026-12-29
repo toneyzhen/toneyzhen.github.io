@@ -25,7 +25,8 @@ class TokenUsageTests(unittest.TestCase):
         self.claude = self.root / "claude"
         self.codex = self.root / "codex"
         self.archive = self.root / "archive"
-        for folder in (self.claude, self.codex, self.archive):
+        self.antigravity = self.root / "antigravity"
+        for folder in (self.claude, self.codex, self.archive, self.antigravity):
             folder.mkdir()
 
     def write(self, folder, name, records):
@@ -88,9 +89,37 @@ class TokenUsageTests(unittest.TestCase):
         self.assertEqual(next_day['past_month']['totals'], {'claude': 60, 'codex': 340})
 
     def test_missing_providers_and_empty_history(self):
-        data = usage.build(self.root / "missing", (self.root / "also-missing",))
+        data = usage.build(self.root / "missing", (self.root / "also-missing",), (self.root / "no-ag",))
         self.assertEqual(data["totals"], {})
         self.assertIsNone(data["since"])
+
+    def test_antigravity_excludes_cache_prefers_full_and_deduplicates(self):
+        conv = self.antigravity / "brain" / "conv-1" / ".system_generated" / "logs"
+        conv.mkdir(parents=True)
+        compact = [
+            {"type": "PLANNER_RESPONSE", "step_index": 1, "created_at": "2026-01-02T12:00:00Z",
+             "input_tokens": 100, "cache_read_tokens": 5000, "output_tokens": 25, "model": "gemini-test"},
+        ]
+        full = [
+            {"type": "USER_INPUT", "step_index": 0, "created_at": "2026-01-02T11:59:00Z", "content": "hi"},
+            {"type": "PLANNER_RESPONSE", "step_index": 1, "created_at": "2026-01-02T12:00:00Z",
+             "response_id": "resp-1", "input_tokens": 100, "cache_read_tokens": 5000, "output_tokens": 30, "model": "gemini-test"},
+            {"type": "PLANNER_RESPONSE", "step_index": 2, "created_at": "2026-01-02T12:01:00Z",
+             "response_id": "resp-1", "input_tokens": 100, "cache_read_tokens": 5000, "output_tokens": 20, "model": "gemini-test"},
+        ]
+        self.write(conv, "transcript.jsonl", compact)
+        self.write(conv, "transcript_full.jsonl", full)
+        conv2 = self.antigravity / "brain" / "conv-2" / ".system_generated" / "logs"
+        conv2.mkdir(parents=True)
+        self.write(conv2, "transcript.jsonl", [
+            {"type": "PLANNER_RESPONSE", "step_index": 1, "created_at": "2026-01-03T12:00:00Z",
+             "input_tokens": 200, "cache_read_tokens": 900, "output_tokens": 50, "model": "gemini-test"},
+        ])
+        data = usage.build(self.claude, (self.codex,), (self.antigravity,), today=date(2026, 1, 10))
+        self.assertEqual(data["series"], [{"key": "antigravity", "label": "Antigravity"}])
+        self.assertEqual(data["totals"], {"antigravity": 380})
+        self.assertEqual(data["past_month"]["totals"], {"antigravity": 380})
+        self.assertNotIn("gemini-", json.dumps(data))
 
     def test_public_breakdown_groups_models_by_tool(self):
         records = [{"type": "assistant", "timestamp": "2026-01-02T12:00:00Z", "message": {

@@ -1677,7 +1677,7 @@ footer {
 
 .log-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
     gap: 25px;
     align-items: stretch; /* the three cards share one height */
 }
@@ -2660,7 +2660,7 @@ a.log-meta:hover {
 .log-strips {
     grid-column: 1 / -1;
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
     gap: 25px;
 }
 
@@ -2706,6 +2706,10 @@ a.log-meta:hover {
     grid-row: 1;
 }
 
+.token-breakdown {
+    grid-column: 1 / -1;
+}
+
 .token-breakdown,
 .token-note a {
     color: var(--accent);
@@ -2718,6 +2722,21 @@ a.log-meta:hover {
     line-height: 1.6;
     margin: 0;
     overflow-wrap: anywhere;
+}
+
+@media (max-width: 380px) {
+    .token-card {
+        grid-template-columns: 1fr;
+    }
+
+    .token-card .log-meta {
+        grid-column: 1;
+        grid-row: auto;
+    }
+
+    .token-total {
+        grid-row: auto;
+    }
 }
 
 @media (max-width: 768px) {
