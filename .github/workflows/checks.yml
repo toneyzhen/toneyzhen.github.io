@@ -1,0 +1,17 @@
+name: Checks
+
+on:
+  push:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - run: python3 -m unittest discover -s scripts -p "test_*.py"
+      - run: node scripts/test_demos.cjs
+      - run: node scripts/test_token_card.cjs

@@ -32,14 +32,18 @@
         return { bar, set };
     }
 
+    // Views in one spot, one shown at a time. The box is as tall as its tallest view, so switching never moves the page.
+    const stack = (views) => h('div', { class: 'demo-stack' }, ...views);
+    const show = (views, i) => views.forEach((node, j) => { node.hidden = i !== j; });
+
     // Tabs over fixed views, all built up front. Views are [name, node]. Returns the tab row.
     function tabbed(box, label, views) {
         let built = false;
         const tabs = toggles(label, views.map(([name]) => name), (i) => {
-            views.forEach(([, node], j) => { node.hidden = i !== j; });
+            show(views.map(([, node]) => node), i);
             if (built && views[i][1].restart) views[i][1].restart();
         });
-        mount(box, tabs.bar, ...views.map(([, node]) => node));
+        mount(box, tabs.bar, stack(views.map(([, node]) => node)));
         tabs.set(0);
         built = true;
         return tabs.bar;
@@ -47,19 +51,19 @@
 
     // "How it works": a small mock of the project that changes step by step, with a slider and a caption per step.
     // It plays once, from step 1 to the end, while it crosses the middle of the screen. With reduced motion it waits on the result.
-    // show(i) updates the mock for step i (1-based). A caption can be a function, for mocks whose scenario the visitor picks.
+    // draw(i) updates the mock for step i (1-based). A caption can be a function, for mocks whose scenario the visitor picks.
     // The returned element's restart() plays it again from step 1, after the visitor picks a new scenario or tab.
-    function walkthrough(title, parts, caps, show) {
+    function walkthrough(title, parts, caps, draw) {
         const n = caps.length;
         const range = h('input', { type: 'range', min: 1, max: n, value: n, 'aria-label': 'Step through how it works' });
         const count = h('span', { class: 'demo-walk-n' });
         const cap = h('span');
-        const el = h('div', { class: 'demo-walk' },
-            h('div', { class: 'demo-walk-mock' }, h('p', { class: 'demo-walk-bar' }, title), ...parts),
-            range, h('p', { class: 'demo-caption' }, count, cap));
+        const mock = h('div', { class: 'demo-walk-mock' }, h('p', { class: 'demo-walk-bar' }, title), ...parts);
+        const line = h('p', { class: 'demo-caption' }, count, cap);
+        const el = h('div', { class: 'demo-walk' }, mock, range, line);
         const go = (i) => {
             range.value = i;
-            show(i);
+            draw(i);
             count.textContent = `${i}/${n}`;
             cap.textContent = typeof caps[i - 1] === 'function' ? caps[i - 1]() : caps[i - 1];
             range.setAttribute('aria-valuetext', `Step ${i} of ${n}: ${cap.textContent}`);
@@ -74,22 +78,29 @@
         const next = () => {
             timer = at() < n ? setTimeout(() => {
                 const { top, bottom } = el.getBoundingClientRect();
-                if (bottom <= 0 || top >= innerHeight) return stop(); // off screen, or on a hidden tab
+                if (el.hidden || bottom <= 0 || top >= innerHeight) return stop();
                 go(at() + 1);
                 next();
             }, 3500) : 0;
             label();
         };
-        // Keep the tallest step's height, so the page doesn't move while captions change.
+        // Keep the tallest height of any step in any scenario, so nothing moves while it plays or when the scenario changes.
+        el.each = (measure) => measure();
         const reserve = () => {
             const from = at();
-            let tallest = 0;
-            el.style.minHeight = '';
-            for (let i = 1; i <= n; i++) { go(i); tallest = Math.max(tallest, el.offsetHeight); }
-            el.style.minHeight = `${tallest}px`;
+            const parts = [mock, line];
+            const tallest = [0, 0];
+            parts.forEach((p) => { p.style.minHeight = ''; });
+            el.each(() => {
+                for (let i = 1; i <= n; i++) {
+                    go(i);
+                    parts.forEach((p, k) => { tallest[k] = Math.max(tallest[k], p.offsetHeight); });
+                }
+            });
+            parts.forEach((p, k) => { p.style.minHeight = `${tallest[k]}px`; });
             go(from);
         };
-        const play = () => { stop(); paused = false; reserve(); next(); };
+        const play = () => { stop(); paused = false; next(); };
         button.onclick = () => {
             if (timer) { paused = true; return stop(); }
             if (at() === n) go(1);
@@ -100,10 +111,18 @@
         count.before(button);
         go(calm ? n : 1);
         label();
+        // Measure when it first appears and whenever its width changes, such as when a phone is turned.
+        if ('ResizeObserver' in window) {
+            let width = 0;
+            new ResizeObserver(() => {
+                if (el.offsetWidth === width) return;
+                width = el.offsetWidth;
+                reserve();
+            }).observe(el);
+        }
         if ('IntersectionObserver' in window) {
             new IntersectionObserver((entries) => {
-                if (!el.style.minHeight) reserve();
-                if (!entries.at(-1).isIntersecting) stop();
+                if (el.hidden || !entries.at(-1).isIntersecting) stop();
                 else if (!paused && !timer) next();
             }, { rootMargin: '-50% 0px' }).observe(el);
         }
@@ -128,10 +147,17 @@
     // A row of scenario buttons inside a mock: picking one plays the steps again from the first.
     function picker(label, names, pick) {
         let walk = null;
-        const t = toggles(label, names, (i) => { pick(i); if (walk) walk.restart(); });
+        let now = 0;
+        const t = toggles(label, names, (i) => { now = i; pick(i); if (walk) walk.restart(); });
         t.bar.classList.add('demo-walk-pick');
-        // Press the start button before attaching, so the demo doesn't start playing yet.
-        return { bar: t.bar, attach: (w) => { t.set(0); walk = w; return w; } };
+        // Press the first button before attaching, so the demo doesn't start playing yet.
+        const attach = (w) => {
+            t.set(0);
+            walk = w;
+            w.each = (measure) => { names.forEach((_, i) => { pick(i); measure(); }); pick(now); };
+            return w;
+        };
+        return { bar: t.bar, attach };
     }
 
     // --- AI RF Troubleshooting Assistant: real test captures and scores (data/rf-cases.json) ---
@@ -235,14 +261,14 @@
     // Bars with a row of buttons that swap the numbers: options are [name, values, note].
     function swapBars(label, names, options, text, bad) {
         const meters = names.map(meter);
-        const note = h('p', { class: 'demo-caption' });
+        const notes = options.map(([, , caption]) => h('p', { class: 'demo-caption' }, caption));
         const t = toggles(label, options.map(([name]) => name), (i) => {
-            const [, values, caption] = options[i];
+            const [, values] = options[i];
             meters.forEach((m, k) => m.set(values[k], text(values[k]), bad(values[k], k)));
-            note.textContent = caption;
+            show(notes, i);
         });
         t.set(0);
-        return h('div', {}, t.bar, h('div', { class: 'demo-bars' }, ...meters.map((m) => m.el)), note);
+        return h('div', {}, t.bar, h('div', { class: 'demo-bars' }, ...meters.map((m) => m.el)), stack(notes));
     }
 
     function rf(box) {
@@ -382,9 +408,28 @@
         ]);
     }
 
+    // --- ToneyHQ: screenshots of the real app, filled with its made-up sample data ---
+    const HQ_SHOTS = [
+        ['Today', 'today', '', 'What’s happening now, what’s next, and up to three tasks to focus on.'],
+        ['Planner', 'planner', 'ToneyHQ’s Planner: a week calendar beside two suggested tasks, each with an Add button', 'It suggests tasks from birthdays and school due dates. Nothing is added until I click Add.'],
+        ['Job agent', 'jobs', 'ToneyHQ’s Jobs page: two jobs rated Strong fit, each with the reason', 'It finds jobs, rates them against my resume and says why.'],
+        ['Study agent', 'study', 'ToneyHQ’s Study page: a color-coded concept map of machine learning ideas', 'My notes become a concept map. Colors show what I know and what the next quiz should bring back.'],
+        ['Video agent', 'video', 'ToneyHQ’s YouTube page: a video’s big picture and a diagram of its main idea', 'A YouTube link becomes the big picture, diagrams, key ideas and things to apply.'],
+    ];
+
+    function toneyhq(box) {
+        const first = box.querySelector('img');
+        tabbed(box, 'ToneyHQ screenshots', HQ_SHOTS.map(([name, file, alt, caption], i) => {
+            const src = `images/toneyhq-${file}.webp`;
+            const img = i ? h('img', { src, alt, width: 1650, height: 1020, loading: 'lazy', decoding: 'async' }) : first;
+            return [name, h('figure', {}, h('a', { href: src, target: '_blank', rel: 'noopener', title: 'Open full size' }, img), h('figcaption', { class: 'demo-caption' }, caption))];
+        }));
+        box.append(h('p', { class: 'demo-caption' }, 'Real screens with made-up data. Click one to see it full size.'));
+    }
+
     if (typeof module !== 'undefined') module.exports = { rfRank, fabSearch };
-    const BUILD = { rf, vlm, fabflix };
-    const boxes = document.querySelectorAll('.project-img[data-demo]');
+    const BUILD = { rf, vlm, fabflix, toneyhq };
+    const boxes = document.querySelectorAll('[data-demo]');
     const build = (box) => BUILD[box.dataset.demo](box);
     if (!('IntersectionObserver' in window)) return boxes.forEach(build);
     const io = new IntersectionObserver((entries) => entries.forEach((e) => {

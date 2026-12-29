@@ -20,7 +20,10 @@
                 const s = document.createElement('script');
                 s.src = src;
                 s.onload = resolve;
-                s.onerror = () => reject(new Error('Could not load ' + src));
+                s.onerror = () => {
+                    delete scripts[src]; // so the next try downloads it again
+                    reject(new Error('Could not load ' + src));
+                };
                 document.head.appendChild(s);
             });
         }
@@ -264,6 +267,7 @@
                 states: topojson.feature(us, us.objects.states).features
                     .map((f) => Object.assign(f, { kind: 'state' })),
             }));
+            geoPromise.catch(() => { geoPromise = null; }); // so the next try downloads it again
         }
         return geoPromise;
     }
@@ -811,17 +815,13 @@
         $('ghCard').hidden = false;
     }
 
+    // Each card stays hidden if its data can't be loaded
     whenNear($('ghCard').closest('.log-grid'), () => {
-        fetch('data/github.json', { cache: 'no-cache' })
-            .then((r) => (r.ok ? r.json() : null))
-            .then((data) => { if (data) renderContributions(data); })
-            .catch(() => {});
-    });
-
-    whenNear($('tokenCard').closest('.log-grid'), () => {
-        fetch('data/tokens.json', { cache: 'no-cache' })
-            .then((r) => (r.ok ? r.json() : null))
-            .then((data) => { if (data) renderTokens(data); })
-            .catch(() => {});
+        [['github', renderContributions], ['tokens', renderTokens]].forEach(([name, render]) => {
+            fetch(`data/${name}.json`, { cache: 'no-cache' })
+                .then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
+                .then(render)
+                .catch(() => {});
+        });
     });
 })();

@@ -69,6 +69,11 @@ def widget_html(js):
     return re.sub(r"\\(u[0-9a-fA-F]{4}|.)", unescape, raw, flags=re.S)
 
 
+def short_title(title):
+    title = re.sub(r"\s*\([^()]*#[\d.]+\)\s*$", "", title)  # "(Percy Jackson and the Olympians, #2)"
+    return title.split(": ")[0].strip()  # "Atomic Habits: An Easy & Proven Way..."
+
+
 def strip_tags(fragment):
     return html.unescape(re.sub(r"<[^>]+>", "", fragment)).strip()
 
@@ -92,8 +97,7 @@ def parse(markup):
             title = strip_tags(title_div.group(1))
         if not title:
             continue
-        # "Atomic Habits: An Easy & Proven Way..." -> "Atomic Habits"
-        title = title.split(": ")[0].strip()
+        title = short_title(title)
 
         cover = img.group(2) if img else None
         if cover and "nophoto" in cover:
@@ -158,6 +162,10 @@ def main():
             old = json.load(f)
     except (OSError, ValueError):
         old = {}
+
+    # Goodreads sometimes answers for the wrong shelf. Finished books don't all disappear, so don't erase them.
+    if old.get("read") and not read:
+        sys.exit("Goodreads returned no read books; leaving the existing books file unchanged.")
 
     # The widget has no page counts or read dates, and only a short review. Keep what an
     # earlier export import (scripts/import_goodreads_csv.py) added for the same book.

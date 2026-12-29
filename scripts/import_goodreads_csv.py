@@ -14,12 +14,7 @@ import json
 import re
 import sys
 
-OVERRIDES = "data/book-overrides.json"
-
-
-def short_title(title):
-    title = re.sub(r"\s*\([^()]*#[\d.]+\)\s*$", "", title)  # "(Percy Jackson and the Olympians, #2)"
-    return title.split(": ")[0].strip()
+from fetch_goodreads import load_title_overrides, short_title
 
 
 def clean_review(raw):
@@ -43,11 +38,7 @@ def main():
     covers = {(b["author"], b["title"]): b for b in old_books}
     order = {(b["author"], b["title"]): i for i, b in enumerate(old_books)}
 
-    try:
-        with open(OVERRIDES, encoding="utf-8") as f:
-            renames = json.load(f).get("titles", {})
-    except (OSError, ValueError):
-        renames = {}
+    renames = load_title_overrides()
 
     shelves = {"currently-reading": [], "read": []}
     with open(csv_path, encoding="utf-8-sig", newline="") as f:

@@ -50,6 +50,26 @@ class KeepsImportedDetails(unittest.TestCase):
         self.assertEqual(result["readAt"], "2026-05-02")
         self.assertEqual(result["review"], "Long notes from the export")
 
+    def test_wrong_shelf_answer_never_erases_read_books(self):
+        saved = {"updated": "2026-11-01", "currentlyReading": [], "read": [book("Meditations", review="My notes")]}
+        shelves = {"read": [], "currently-reading": [book("New Book")]}
+        with tempfile.TemporaryDirectory() as tmp:
+            path = os.path.join(tmp, "books.json")
+            with open(path, "w", encoding="utf-8") as f:
+                json.dump(saved, f)
+            with mock.patch.object(fetch_goodreads, "fetch_shelf", lambda user, shelf: shelves[shelf]), \
+                 mock.patch.object(sys, "argv", ["fetch_goodreads.py", "1", path]), \
+                 self.assertRaises(SystemExit):
+                fetch_goodreads.main()
+            with open(path, encoding="utf-8") as f:
+                self.assertEqual(json.load(f), saved)
+
+    def test_sync_and_import_shorten_titles_the_same_way(self):
+        import import_goodreads_csv
+        self.assertIs(import_goodreads_csv.short_title, fetch_goodreads.short_title)
+        self.assertEqual(fetch_goodreads.short_title("The Sea of Monsters (Percy Jackson and the Olympians, #2)"),
+                         "The Sea of Monsters")
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -308,10 +308,6 @@ createScrollPenguin();
         open();
     });
 
-    dialog.addEventListener('click', (e) => {
-        if (e.target === dialog || e.target.closest('[data-close]')) dialog.close();
-    });
-
     let resizeTimer = null;
     window.addEventListener('resize', () => {
         if (!dialog.open || !doc) return;

@@ -19,7 +19,7 @@
     <link rel="icon" href="favicon.ico" sizes="any">
     <link rel="icon" href="favicon.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="apple-touch-icon.png">
-    <link rel="stylesheet" href="style.css?v=16">
+    <link rel="stylesheet" href="style.css?v=17">
 </head>
 <body>
     <div class="snowflakes" id="snowflakes" aria-hidden="true"></div>
@@ -118,7 +118,7 @@
                             <span class="experience-location">Irvine, CA</span>
                         </div>
                     </div>
-                    <p class="experience-story">I joined the Pan Research Group as one of only two undergrads. I began with data analysis, writing LAMMPS simulation scripts, running the group's programs, and analyzing their output. The highlight came when I moved on to the cool stuff. I trained a PyTorch model on 300+ labeled images to spot grain boundaries in microscope images, and built another model to turn ordinary TEM images into high-resolution ones. Nobody tells you how much of machine learning is collecting, labeling and cleaning data, and that part was the most painful. But finally getting the grain boundary model working at 79% accuracy, the first model I had built at that scale, was intense and completely worth it. Looking back, my biggest takeaway from this experience is that a team with clear structure and good communication gets so much more done, and that's the kind of team I want to build with.</p>
+                    <p class="experience-story">I joined the Pan Research Group as one of only two undergrads, writing LAMMPS simulation scripts and analyzing their output. Then I moved on to the cool stuff. I trained a PyTorch model on 300+ labeled images to spot grain boundaries in microscope images, and built another to turn ordinary TEM images into high-resolution ones. Nobody tells you how much of machine learning is collecting, labeling and cleaning data, and that was the most painful part. But getting the grain boundary model to 79% accuracy, my first at that scale, was completely worth it. I left knowing how much more a team gets done with clear structure and good communication, and that's the kind of team I want to build with.</p>
                 </div>
 
                 <div class="experience-card">
@@ -132,7 +132,7 @@
                             <span class="experience-location">Remote</span>
                         </div>
                     </div>
-                    <p class="experience-story">This one was an interesting experience. It mostly involved data and spreadsheets, and the funny part was how I went about it. I would spend hours building a program to automate a task that would've been quicker to just do by hand. For example, when I needed information on dozens of locations, I could have searched each one up. Instead, I wrote a script that sent API requests to several online services and gathered everything for me. It never felt like wasted time, though. Every script taught me something new, and honestly, that's the fun part of building programs to solve problems.</p>
+                    <p class="experience-story">This one was mostly data and spreadsheets, and the funny part was how I went about it. I would spend hours building a program to automate a task that would've been quicker to do by hand. When I needed information on dozens of locations, I could have searched each one up. Instead, I wrote a script that gathered everything from several online services. It never felt like wasted time, though. Every script taught me something new, and honestly, that's the fun part.</p>
                 </div>
             </div>
         </div>
@@ -237,17 +237,22 @@
                 </article>
             </div>
 
-            <h3 class="side-title">Side projects</h3>
-            <ul class="side-list">
-                <li>
-                    <strong>ToneyHQ</strong> <span class="side-note">Private</span>
-                    <p>A personal dashboard I run on my own laptops, bringing my tasks, week planner, calendars and job search into one place.</p>
-                </li>
-                <li>
-                    <a href="https://toneyzhen.github.io/health-optimizer/" target="_blank" rel="noopener">Health Optimizer</a> <a class="side-code" href="https://github.com/toneyzhen/health-optimizer" target="_blank" rel="noopener">Code</a>
-                    <p>Plain-language health research with free tools for planning your sleep, strength workouts and meals.</p>
-                </li>
-            </ul>
+            <details class="side-projects">
+                <summary><span class="side-label">Side projects <span class="side-count">2</span></span><span class="side-names">ToneyHQ · Health Optimizer</span></summary>
+                <ul class="side-list">
+                    <li>
+                        <strong>ToneyHQ</strong> <span class="side-note">Private code</span>
+                        <p>I started ToneyHQ to plan my busy life and remind me of due dates, birthdays and holidays. Then I wanted to hand some of the work to agents, so I built them as tools.</p>
+                        <p>One searches the web for jobs and picks out the strong fits for my resume. Another helps me study. I'm a visual learner, so it turns my notes into a concept map, then quizzes me so I don't forget them. A third turns a YouTube link into its main idea, key takeaways and things I can apply to my life.</p>
+                        <div class="project-tags"><span class="tag">Python</span><span class="tag">FastAPI</span><span class="tag">React</span><span class="tag">TypeScript</span><span class="tag">SQLite</span><span class="tag">Claude</span></div>
+                        <div class="shots" data-demo="toneyhq"><img src="images/toneyhq-today.webp" alt="ToneyHQ's Today page: what's happening now, what's next and three tasks to focus on" width="1650" height="1020" loading="lazy" decoding="async"></div>
+                    </li>
+                    <li>
+                        <a href="https://toneyzhen.github.io/health-optimizer/" target="_blank" rel="noopener">Health Optimizer</a> <a class="side-code" href="https://github.com/toneyzhen/health-optimizer" target="_blank" rel="noopener">Code</a>
+                        <p>Plain-language health research with free tools for planning your sleep, strength workouts and meals.</p>
+                    </li>
+                </ul>
+            </details>
         </div>
         <div class="ice-shelf"></div>
     </section>
@@ -448,8 +453,8 @@
         </div>
     </footer>
 
-    <script src="script.js?v=3"></script>
-    <script src="expedition.js?v=9"></script>
-    <script src="demos.js?v=1"></script>
+    <script src="script.js?v=4"></script>
+    <script src="expedition.js?v=10"></script>
+    <script src="demos.js?v=2"></script>
 </body>
 </html>
