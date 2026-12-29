@@ -33,6 +33,25 @@ if (navToggle && navMenu) {
     document.addEventListener('keydown', (e) => { if (e.key === 'Escape') dismiss(); });
 }
 
+// Links to a section: if the page changed height during the glide, glide again until the section is in place.
+// Any input from the visitor cancels it, so it never fights their scrolling.
+(function () {
+    let target = null;
+    document.addEventListener('click', (e) => {
+        const link = e.target.closest('a[href^="#"]');
+        target = link && document.querySelector(link.hash);
+    });
+    ['wheel', 'touchstart', 'pointerdown', 'keydown'].forEach((type) => {
+        window.addEventListener(type, () => { target = null; }, { passive: true });
+    });
+    document.addEventListener('scrollend', () => {
+        if (!target) return;
+        const off = target.getBoundingClientRect().top - parseFloat(getComputedStyle(target).scrollMarginTop);
+        if (Math.abs(off) < 2) target = null;
+        else target.scrollIntoView();
+    });
+})();
+
 // Create falling snowflakes
 function createSnowflakes() {
     const container = document.getElementById('snowflakes');

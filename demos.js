@@ -433,8 +433,19 @@
     if (typeof module !== 'undefined') module.exports = { rfRank, fabSearch };
     const BUILD = { rf, vlm, fabflix, toneyhq };
     const boxes = document.querySelectorAll('[data-demo]');
-    const build = (box) => BUILD[box.dataset.demo](box);
+    const waiting = new Set(boxes);
+    const build = (box) => { if (waiting.delete(box)) BUILD[box.dataset.demo](box); };
     if (!('IntersectionObserver' in window)) return boxes.forEach(build);
+    // Build the demos one by one in quiet moments after the page loads. Built while a menu link glides past, they
+    // made the page taller mid-glide, so it stopped at the wrong section. One inside a closed toggle waits until it's near.
+    const whenIdle = window.requestIdleCallback || ((f) => setTimeout(f, 200));
+    const buildNext = () => {
+        const box = [...waiting].find((b) => !b.closest('details'));
+        if (!box) return;
+        build(box);
+        whenIdle(buildNext);
+    };
+    window.addEventListener('load', () => whenIdle(buildNext));
     const io = new IntersectionObserver((entries) => entries.forEach((e) => {
         if (!e.isIntersecting) return;
         io.unobserve(e.target);

@@ -562,7 +562,7 @@
     // Paints every country and US state border onto one flat image (equirectangular),
     // which the globe wraps around itself. One image is far cheaper than hundreds of 3D shapes.
     function globeTexture(geo) {
-        const W = window.innerWidth > 700 ? 4096 : 2048;
+        const W = window.innerWidth > 700 ? 3072 : 2048; // memory grows with the square of this
         const H = W / 2;
         const canvas = document.createElement('canvas');
         canvas.width = W;
@@ -619,7 +619,9 @@
 
         paint(geo.countries, '#1b385a', 'rgba(125, 211, 252, 0.5)', 1.2 * W / 4096);
         paint(geo.states, null, 'rgba(125, 211, 252, 0.3)', 0.8 * W / 4096);
-        return canvas.toDataURL('image/jpeg', 0.9);
+        const url = canvas.toDataURL('image/jpeg', 0.9);
+        canvas.width = 0; // frees the drawing's memory now instead of whenever the browser gets to it
+        return url;
     }
 
     const globeDialog = $('globeDialog');
@@ -773,12 +775,11 @@
         renderTopList($('topTracks'), data && data.topTracks, 'tracks');
     }
 
-    whenNear($('musicCard'), () => {
-        fetch('data/spotify.json', { cache: 'no-cache' })
-            .then((r) => (r.ok ? r.json() : null))
-            .catch(() => null)
-            .then(renderListening);
-    });
+    // These three files are tiny, so they load right away and the page keeps its height while a menu link glides
+    fetch('data/spotify.json', { cache: 'no-cache' })
+        .then((r) => (r.ok ? r.json() : null))
+        .catch(() => null)
+        .then(renderListening);
 
     /* ------------------------------------------------------------------ */
     /* Building with AI: past 30 days of tokens (data/tokens.json)         */
@@ -818,12 +819,10 @@
     }
 
     // Each card stays hidden if its data can't be loaded
-    whenNear($('ghCard').closest('.log-grid'), () => {
-        [['github', renderContributions], ['tokens', renderTokens]].forEach(([name, render]) => {
-            fetch(`data/${name}.json`, { cache: 'no-cache' })
-                .then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
-                .then(render)
-                .catch(() => {});
-        });
+    [['github', renderContributions], ['tokens', renderTokens]].forEach(([name, render]) => {
+        fetch(`data/${name}.json`, { cache: 'no-cache' })
+            .then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
+            .then(render)
+            .catch(() => {});
     });
 })();
