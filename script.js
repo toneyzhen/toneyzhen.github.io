@@ -80,7 +80,18 @@ if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
             entries.forEach((e) => e.target.classList.toggle('away', !e.isIntersecting));
             document.getElementById('snowflakes').classList.toggle('away', !document.querySelector('#home:not(.away), footer:not(.away)'));
         });
-        document.querySelectorAll('#home, .about-image, footer').forEach((node) => io.observe(node));
+        document.querySelectorAll('#home, #contact, footer').forEach((node) => io.observe(node));
+
+        // Get In Touch: the penguin sets off when the snow ridge comes into view, and starts over once the whole scene has left
+        const scene = document.getElementById('contactScene');
+        const ridge = document.getElementById('contactRidge');
+        const start = (on) => { scene.classList.toggle('play', on); scene.classList.toggle('wait', !on); };
+        start(false);
+        const trek = new IntersectionObserver((entries) => entries.forEach((e) => {
+            if (e.target === ridge ? e.isIntersecting : !e.isIntersecting) start(e.target === ridge);
+        }));
+        trek.observe(scene);
+        trek.observe(ridge);
     }
 }
 

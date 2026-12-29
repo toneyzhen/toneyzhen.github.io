@@ -19,7 +19,7 @@
     <link rel="icon" href="favicon.ico" sizes="any">
     <link rel="icon" href="favicon.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="apple-touch-icon.png">
-    <link rel="stylesheet" href="style.css?v=21">
+    <link rel="stylesheet" href="style.css?v=29">
 </head>
 <body>
     <div class="snowflakes" id="snowflakes" aria-hidden="true"></div>
@@ -33,11 +33,10 @@
                 <span></span>
             </button>
             <ul id="navMenu">
-                <li><a href="#about">About</a></li>
                 <li><a href="#experience">Experience</a></li>
                 <li><a href="#projects">Projects</a></li>
                 <li><a href="#skills">Skills</a></li>
-                <li><a href="#log">Log</a></li>
+                <li><a href="#about">About</a></li>
                 <li><a href="#contact">Contact</a></li>
                 <li><a href="Toney_Resume.pdf" class="nav-resume-btn" id="resumeLink" target="_blank" rel="noopener">Resume</a></li>
             </ul>
@@ -51,56 +50,65 @@
             <div class="stars"></div>
             <div class="aurora"></div>
         </div>
-        <div class="hero-content">
-            <div class="penguin-hero"><img src="images/thumbsup.webp" alt="Toney giving a thumbs-up" width="480" height="640" fetchpriority="high"></div>
-            <h1>Hi, I'm Toney Zhen</h1>
-            <p class="hero-status"><span class="status-dot" aria-hidden="true"></span>Open to full-time AI/ML engineering roles · M.S. in AI at SJSU, graduating 2027</p>
-            <i>"Innovation needs a lot of experimentation, experimentation needs exploration, explorations will result in failures. If you do not have tolerance for failures, you won't succeed."</i>
-            <i>- Jensen Huang</i>
-            <small class="quote-note">I quoted this before Jensen did the thing.</small>
-        </div>
-    </section>
-
-    <section id="about">
-        <div class="container">
-            <h2>About Me</h2>
-            <div class="about-content">
-                <div class="about-image">
-                    <div class="penguin-avatar"><img src="images/gradphoto.webp" alt="Toney shaking hands on stage at UCI graduation" width="600" height="899" loading="lazy" decoding="async"></div>
-                </div>
-                <div class="about-edu" id="education">
-                    <h3>Education</h3>
-                    <div class="edu-item">
-                        <h4>M.S. in Artificial Intelligence</h4>
-                        <p class="edu-school">San Jose State University</p>
-                        <p class="edu-meta"><span class="experience-date">2025–2027 (Expected)</span></p>
-                        <p class="edu-detail"><strong>Coursework:</strong> AI, ML, DL, RL, Intelligent Autonomous Systems</p>
-                    </div>
-                    <div class="edu-item">
-                        <h4>B.S. in Computer Science</h4>
-                        <p class="edu-school">University of California, Irvine</p>
-                        <p class="edu-meta"><span class="experience-date">2020–2024</span> GPA 3.76 / 4.00</p>
-                        <p class="edu-detail"><strong>Coursework:</strong> Web Apps, Databases, Algorithms, OS, System Design</p>
-                        <p class="edu-detail"><strong>Awards &amp; activities:</strong> Regents' Scholar; officer of Chess Club and Pokemon GO Club; member of ACM and Hiking Club</p>
-                    </div>
-                </div>
-                <div class="about-text">
-                    <p>Hello there! My name is Toney Zhen, and I'm originally from Whittier,
-                        a city in Southeast LA. I'm an engineer who likes building software
-                        that solves real problems, and AI/ML is where I want to do it.</p>
+        <div class="container hero-content">
+            <div class="intro">
+                <div class="penguin-hero"><img src="images/thumbsup.webp" alt="Toney giving a thumbs-up" width="480" height="640" fetchpriority="high"></div>
+                <div class="intro-text">
+                    <h1>Hi, I'm Toney Zhen</h1>
+                    <p class="hero-status"><span class="status-dot" aria-hidden="true"></span>Open to full-time AI/ML engineering roles · Graduating May 2027</p>
+                    <p>I'm originally from Whittier, a city in Southeast LA. I'm an engineer who likes
+                        building software that solves real problems, and AI/ML is where I want to do it.</p>
                     <p>I'm as curious about why models fail as why they succeed. Lately
                         I've been training one to recognize problems in wireless signals, and
                         studying whether vision-language models can catch their own mistakes in
-                        driving scenes. Off the clock, I'm usually reading, chasing my first
-                        muscle-up, or out on a hike.</p>
+                        driving scenes.</p>
                     <p>I'm always excited for what's next, especially alongside people who
-                        are just as curious. ❄️</p>
+                        are just as curious.&nbsp;❄️</p>
+                </div>
+            </div>
+            <div class="quote">
+                <i>"Innovation needs a lot of experimentation, experimentation needs exploration, explorations will result in failures. If you do not have tolerance for failures, you won't succeed."</i>
+                <i>- Jensen Huang</i>
+                <small class="quote-note">I quoted this before Jensen did the thing.</small>
+            </div>
+            <div class="edu" id="education">
+                <h2>Education</h2>
+                <div class="penguin-avatar"><img src="images/gradphoto.webp" alt="Toney shaking hands on stage at UCI graduation" width="600" height="899" loading="lazy" decoding="async"></div>
+                <div class="edu-trail" aria-hidden="true">
+                    <div class="edu-leg"><span>2020</span></div>
+                    <div class="edu-leg"><span>2025</span>
+                        <svg viewBox="0 0 64 88" width="44" height="60">
+                            <ellipse cx="32" cy="84" rx="21" ry="3" fill="#0a1830" opacity=".45"/>
+                            <path fill="#ffab40" d="M15 83C15 78 19 76 23 76S30 79 30 83C30 86 15 86 15 83ZM34 83C34 79 37 76 41 76S49 78 49 83C49 86 34 86 34 83Z"/>
+                            <path fill="#33445f" d="M15 51C7 54 2 62 4 68C5 71 9 70 11 67L18 59ZM49 51C57 54 62 46 61 40C60 37 56 38 54 41L46 54Z"/>
+                            <path fill="#4d6388" d="M32 40C46 40 54 52 54 64C54 76 45 81 32 81S10 76 10 64C10 52 18 40 32 40Z"/>
+                            <path fill="#fff" d="M32 46C42 46 47 55 47 65C47 75 41 79 32 79S17 75 17 65C17 55 22 46 32 46Z"/>
+                            <path fill="#4d6388" d="M32 11C45 11 53 20 53 32C53 44 44 51 32 51S11 44 11 32C11 20 19 11 32 11Z"/>
+                            <path fill="#fff" d="M32 26C35 20 49 21 49 34C49 43 41 48 32 48S15 43 15 34C15 21 29 20 32 26Z"/>
+                            <path fill="#ff9eb0" d="M16 39a3.6 2.3 0 1 0 7.2 0a3.6 2.3 0 1 0-7.2 0ZM41 39a3.6 2.3 0 1 0 7.2 0a3.6 2.3 0 1 0-7.2 0Z"/>
+                            <circle cx="24" cy="33" r="3.6" fill="#1a2233"/><circle cx="40" cy="33" r="3.6" fill="#1a2233"/><circle cx="25.3" cy="31.6" r="1.3" fill="#fff"/><circle cx="41.3" cy="31.6" r="1.3" fill="#fff"/>
+                            <path fill="#ffab40" d="M28.5 37Q32 35 35.5 37Q35 41.5 32 41.5T28.5 37Z"/>
+                            <path fill="#101a2e" stroke="#7dd3fc" stroke-width="1" stroke-linejoin="round" d="M17 13V20Q32 27 47 20V13ZM32 1L59 11 32 21 5 11Z"/>
+                            <path fill="none" stroke="#ffd200" stroke-width="2" stroke-linecap="round" d="M32 11L52 14V23"/><path fill="#ffd200" d="M50 22h4l1 7h-6Z"/>
+                        </svg>
+                        <span class="edu-flag">May 2027</span></div>
+                </div>
+                <div class="edu-item">
+                    <h4>B.S. in Computer Science</h4>
+                    <p class="edu-school">University of California, Irvine</p>
+                    <p class="edu-meta"><span class="experience-date">2020–2024</span> GPA 3.76 / 4.00</p>
+                    <ul class="project-tags" aria-label="Coursework"><li class="tag">Web Apps</li><li class="tag">Databases</li><li class="tag">Algorithms</li><li class="tag">Operating Systems</li><li class="tag">System Design</li></ul>
+                    <p class="edu-detail"><strong>Awards &amp; activities:</strong> Regents' Scholar; officer of Chess Club and Pokemon GO Club; member of ACM and Hiking Club</p>
+                </div>
+                <div class="edu-item sjsu">
+                    <h4>M.S. in Artificial Intelligence</h4>
+                    <p class="edu-school">San Jose State University</p>
+                    <p class="edu-meta"><span class="experience-date">2025–2027 (Expected)</span></p>
+                    <ul class="project-tags" aria-label="Coursework"><li class="tag">Artificial Intelligence</li><li class="tag">Machine Learning</li><li class="tag">Deep Learning</li><li class="tag">Reinforcement Learning</li><li class="tag">Intelligent Autonomous Systems</li></ul>
                 </div>
             </div>
         </div>
-        <div class="ice-shelf"></div>
     </section>
-
     <section id="experience">
         <div class="container">
             <h2>Experience</h2>
@@ -282,10 +290,10 @@
         <div class="ice-shelf"></div>
     </section>
 
-    <section id="log">
+    <section id="about">
         <div class="container">
-            <h2>Expedition Log</h2>
-            <p class="log-intro">Off the clock: what I'm reading, where I've waddled, and what's in my headphones.</p>
+            <h2>About Me</h2>
+            <p class="log-intro">Off the clock, I'm usually reading, chasing my first muscle-up, or out on a hike. Here's my bookshelf, where I've waddled, and what's in my headphones.</p>
             <div class="log-grid">
 
                 <article class="log-card">
@@ -409,25 +417,112 @@
     </section>
 
     <section id="contact">
+        <div class="night-sky" aria-hidden="true">
+            <div class="stars"></div>
+            <div class="aurora"></div>
+        </div>
         <div class="container">
             <h2>Get In Touch</h2>
-            <div class="contact-links">
-                <a href="mailto:toney.zhen@sjsu.edu" class="contact-btn">
-                    <span class="contact-icon" aria-hidden="true">📧</span>
-                    <span class="contact-label">Email</span>
-                    <span class="contact-value">toney.zhen@sjsu.edu</span>
+        </div>
+        <!-- The penguin climbs out from behind the snow and waddles off toward the horizon; script.js starts it -->
+        <div class="contact-scene" id="contactScene">
+            <svg width="0" height="0" aria-hidden="true">
+                <linearGradient id="rockLit" x2="0" y2="1"><stop stop-color="#3f76a8"/><stop offset="1" stop-color="#20507f"/></linearGradient>
+                <linearGradient id="rockDark" x2="0" y2="1"><stop stop-color="#2a5583"/><stop offset="1" stop-color="#173f69"/></linearGradient>
+                <symbol id="peakMain" viewBox="0 0 300 230" preserveAspectRatio="none">
+                    <path fill="url(#rockLit)" d="M152 6 144 21 134 42 124 57 118 69 104 86 103 96 91 106 88 125 61 146 52 164 51 175 38 191 27 202 16 212 0 230 174 230 164 222 159 204 154 181 151 155 154 138 161 121 154 93 152 76 157 51 153 34 152 6Z"/>
+                    <path fill="url(#rockDark)" d="M152 6 163 21 169 36 178 52 181 67 203 89 212 109 215 122 222 135 239 154 254 174 276 195 275 204 295 225 300 230 174 230 164 222 159 204 154 181 151 155 154 138 161 121 154 93 152 76 157 51 153 34 152 6Z"/>
+                    <path fill="#173a62" opacity=".45" d="M136 52 113 117 73 230 34 230 92 138ZM145 47 133 124 120 230 88 230 117 149Z"/>
+                    <path fill="#0f2c4e" opacity=".5" d="M160 50 184 127 230 230 195 230 177 146ZM166 44 201 115 279 230 246 230 206 147Z"/>
+                    <path fill="#cfe5f6" opacity=".75" d="M121 78 126 78 110 110 99 127ZM131 78 137 78 125 115 115 138ZM141 78 147 78 142 104 140 116ZM161 78 166 78 170 105 170 118ZM173 78 179 78 186 101 187 110Z"/>
+                    <path fill="#f3faff" d="M152 6 144 21 134 42 124 57 118 69 120 65 111 95 129 70 127 97 140 76 145 101 154 87 152 76 157 51 153 34 152 6Z"/>
+                    <path fill="#a9cbe6" d="M152 6 163 21 169 36 178 52 181 67 201 95 180 71 182 93 169 81 164 100 154 85 152 76 157 51 153 34 152 6Z"/>
+                </symbol>
+                <symbol id="peakLeft" viewBox="0 0 300 230" preserveAspectRatio="none">
+                    <path fill="url(#rockLit)" d="M160 6 152 17 145 34 134 46 126 66 119 81 112 90 104 107 88 126 82 138 57 160 42 181 37 190 26 206 0 230 182 230 170 208 172 189 167 166 174 144 159 120 163 103 162 75 161 54 168 33 160 6Z"/>
+                    <path fill="url(#rockDark)" d="M160 6 168 27 179 38 186 49 189 64 196 77 197 89 211 109 223 128 246 150 257 169 268 185 273 196 285 215 300 230 182 230 170 208 172 189 167 166 174 144 159 120 163 103 162 75 161 54 168 33 160 6Z"/>
+                    <path fill="#173a62" opacity=".45" d="M144 50 117 121 77 230 36 230 103 127ZM150 58 142 115 126 230 93 230 131 122Z"/>
+                    <path fill="#0f2c4e" opacity=".5" d="M169 56 192 133 234 230 201 230 182 134ZM178 57 204 112 280 230 249 230 203 128Z"/>
+                    <path fill="#cfe5f6" opacity=".75" d="M134 64 139 64 126 88 121 98ZM143 64 148 64 139 89 136 101ZM151 64 156 64 151 91 148 104ZM167 64 171 64 174 91 177 104ZM176 64 180 64 187 89 192 100Z"/>
+                    <path fill="#f3faff" d="M160 6 152 17 145 34 134 46 132 56 124 81 141 57 139 81 150 63 153 93 161 67 161 54 168 33 160 6Z"/>
+                    <path fill="#a9cbe6" d="M160 6 168 27 179 38 186 49 197 80 182 61 182 78 171 59 169 86 161 69 161 54 168 33 160 6Z"/>
+                </symbol>
+                <symbol id="peakRight" viewBox="0 0 300 230" preserveAspectRatio="none">
+                    <path fill="url(#rockLit)" d="M138 6 127 23 116 42 106 61 107 70 93 92 87 112 76 128 62 144 60 153 43 165 38 184 25 204 12 221 0 230 160 230 154 219 150 192 152 174 137 156 145 140 148 119 148 103 134 78 134 50 140 26 138 6Z"/>
+                    <path fill="url(#rockDark)" d="M138 6 147 15 146 27 166 49 175 61 182 77 193 89 205 107 212 128 221 141 228 152 245 165 253 174 260 187 279 207 300 230 160 230 154 219 150 192 152 174 137 156 145 140 148 119 148 103 134 78 134 50 140 26 138 6Z"/>
+                    <path fill="#173a62" opacity=".45" d="M120 60 104 115 66 230 31 230 91 121ZM129 60 120 126 109 230 80 230 110 132Z"/>
+                    <path fill="#0f2c4e" opacity=".5" d="M146 45 173 128 224 230 185 230 165 145ZM155 49 196 123 277 230 241 230 185 122Z"/>
+                    <path fill="#cfe5f6" opacity=".75" d="M115 66 119 66 107 93 100 105ZM123 66 127 66 119 93 115 105ZM130 66 134 66 130 90 128 99ZM146 66 151 66 154 89 153 98ZM157 66 162 66 170 89 173 97Z"/>
+                    <path fill="#f3faff" d="M138 6 127 23 116 42 114 55 107 80 120 62 118 89 130 63 132 94 140 73 134 50 140 26 138 6Z"/>
+                    <path fill="#a9cbe6" d="M138 6 147 15 146 27 166 49 182 80 162 58 165 80 154 70 149 85 140 74 134 50 140 26 138 6Z"/>
+                </symbol>
+            </svg>
+            <svg class="far-range" viewBox="0 0 2400 220" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+                <linearGradient id="farBack" x2="0" y2="1"><stop stop-color="#3b6791"/><stop offset=".7" stop-color="#1c3f68"/></linearGradient>
+                <linearGradient id="farFront" x2="0" y2="1"><stop stop-color="#2b557f"/><stop offset=".7" stop-color="#1a3b62"/></linearGradient>
+                <path fill="url(#farBack)" opacity=".6" d="M0 220 0 28 60 52 124 109 155 97 203 29 259 49 297 115 358 84 415 42 493 62 570 110 614 92 648 31 692 50 723 112 805 101 880 34 953 62 1028 116 1063 86 1110 54 1169 57 1224 105 1276 90 1333 40 1415 66 1492 116 1578 85 1659 50 1748 62 1823 111 1875 92 1916 30 1961 62 1994 93 2066 73 2143 30 2222 39 2288 108 2330 85 2365 51 2448 72 2400 120 2400 220Z"/>
+                <path fill="url(#farFront)" d="M0 220 0 83 55 105 123 133 168 118 195 97 238 107 282 136 332 120 396 76 431 106 469 141 496 141 531 77 578 101 630 140 682 132 734 107 775 102 830 158 869 149 919 95 979 101 1025 141 1077 135 1143 78 1198 109 1246 155 1286 128 1336 94 1374 115 1427 145 1474 125 1532 75 1567 95 1610 141 1674 122 1724 89 1760 115 1790 136 1841 115 1900 102 1933 108 1978 137 2019 125 2062 96 2092 97 2137 133 2180 133 2228 93 2289 95 2333 131 2363 126 2397 101 2445 97 2400 120 2400 220Z"/>
+            </svg>
+            <div class="peaks">
+                <a class="peak" href="https://github.com/toneyzhen" target="_blank" rel="noopener">
+                    <svg viewBox="0 0 300 230" preserveAspectRatio="none" aria-hidden="true"><use href="#peakLeft"/></svg>
+                    <span class="peak-text"><span class="contact-label">GitHub</span> <span class="contact-value">@toneyzhen</span></span>
                 </a>
-                <a href="https://github.com/toneyzhen" target="_blank" rel="noopener" class="contact-btn">
-                    <span class="contact-icon" aria-hidden="true">💻</span>
-                    <span class="contact-label">GitHub</span>
-                    <span class="contact-value">@toneyzhen</span>
+                <a class="peak main" href="mailto:toney.zhen@sjsu.edu">
+                    <svg viewBox="0 0 300 230" preserveAspectRatio="none" aria-hidden="true"><use href="#peakMain"/></svg>
+                    <span class="peak-text"><span class="contact-label">Email</span> <span class="contact-value">toney.zhen@<wbr>sjsu.edu</span></span>
                 </a>
-                <a href="https://linkedin.com/in/toney-zhen" target="_blank" rel="noopener" class="contact-btn">
-                    <span class="contact-icon" aria-hidden="true">💼</span>
-                    <span class="contact-label">LinkedIn</span>
-                    <span class="contact-value">/in/toney-zhen</span>
+                <a class="peak" href="https://linkedin.com/in/toney-zhen" target="_blank" rel="noopener">
+                    <svg viewBox="0 0 300 230" preserveAspectRatio="none" aria-hidden="true"><use href="#peakRight"/></svg>
+                    <span class="peak-text"><span class="contact-label">LinkedIn</span> <span class="contact-value">/in/toney-zhen</span></span>
                 </a>
             </div>
+            <div class="mist"></div>
+            <svg class="snowfield" viewBox="-1200 0 4800 165" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+                <linearGradient id="snowGround" x2="0" y2="1"><stop stop-color="#d3e7f6"/><stop offset=".35" stop-color="#a3c4e0"/><stop offset="1" stop-color="#6f9ac2"/></linearGradient>
+                <path fill="url(#snowGround)" d="M-1200 165V14H0Q200 30 420 20T860 18T1200 20T1560 17T1960 22T2400 12H3600V165Z"/>
+                <path fill="#5f8db8" opacity=".3" d="M640 62Q860 40 1090 58Q900 54 760 72ZM1290 48Q1450 34 1640 46Q1480 46 1390 56ZM1270 96Q1480 68 1760 92Q1540 88 1420 108ZM140 88Q380 60 620 82Q420 82 300 102ZM1800 60Q2010 40 2260 58Q2060 58 1940 72Z"/>
+                <path fill="#f3faff" opacity=".45" d="M640 62Q860 34 1090 58Q860 42 640 62ZM1290 48Q1450 29 1640 46Q1450 36 1290 48ZM1270 96Q1480 62 1760 92Q1480 72 1270 96ZM140 88Q380 54 620 82Q380 64 140 88ZM1800 60Q2010 34 2260 58Q2010 44 1800 60Z"/>
+            </svg>
+            <div class="trail" aria-hidden="true"><svg viewBox="0 0 84 142"><defs><g id="print"><path fill="#eaf5ff" opacity=".5" d="M-1.7 3.2Q-3.8 .4-6.6-2.6Q-6.6-4.4-4.9-4.2L-2.3-1.7-1.2-5Q0-6.4 1.2-5L2.3-1.7 4.9-4.2Q6.6-4.4 6.6-2.6Q3.8 .4 1.7 3.2Q0 4.6-1.7 3.2Z" transform="translate(0 1.1)"/><path d="M-1.7 3.2Q-3.8 .4-6.6-2.6Q-6.6-4.4-4.9-4.2L-2.3-1.7-1.2-5Q0-6.4 1.2-5L2.3-1.7 4.9-4.2Q6.6-4.4 6.6-2.6Q3.8 .4 1.7 3.2Q0 4.6-1.7 3.2Z"/></g></defs><use href="#print" transform="translate(33.3 104.2) scale(0.971)" opacity="0.99"/><use href="#print" transform="translate(50.8 98.8) scale(0.921)" opacity="0.98"/><use href="#print" transform="translate(34.1 93.5) scale(0.874)" opacity="0.96"/><use href="#print" transform="translate(49.9 88.5) scale(0.828)" opacity="0.95"/><use href="#print" transform="translate(34.9 83.6) scale(0.784)" opacity="0.93"/><use href="#print" transform="translate(49.0 78.9) scale(0.742)" opacity="0.92"/><use href="#print" transform="translate(35.7 74.5) scale(0.701)" opacity="0.90"/><use href="#print" transform="translate(48.3 70.1) scale(0.662)" opacity="0.89"/><use href="#print" transform="translate(36.4 66.0) scale(0.625)" opacity="0.87"/><use href="#print" transform="translate(47.6 62.0) scale(0.589)" opacity="0.86"/><use href="#print" transform="translate(37.0 58.1) scale(0.554)" opacity="0.85"/><use href="#print" transform="translate(46.9 54.4) scale(0.520)" opacity="0.83"/><use href="#print" transform="translate(37.6 50.8) scale(0.488)" opacity="0.82"/><use href="#print" transform="translate(46.3 47.4) scale(0.457)" opacity="0.81"/><use href="#print" transform="translate(38.2 44.1) scale(0.427)" opacity="0.79"/><use href="#print" transform="translate(45.8 40.9) scale(0.399)" opacity="0.78"/><use href="#print" transform="translate(38.7 37.9) scale(0.371)" opacity="0.77"/><use href="#print" transform="translate(45.3 35.0) scale(0.345)" opacity="0.75"/><use href="#print" transform="translate(39.1 32.2) scale(0.320)" opacity="0.74"/><use href="#print" transform="translate(44.8 29.5) scale(0.296)" opacity="0.73"/><use href="#print" transform="translate(39.5 27.0) scale(0.272)" opacity="0.71"/><use href="#print" transform="translate(44.4 24.5) scale(0.250)" opacity="0.70"/><use href="#print" transform="translate(39.9 22.2) scale(0.229)" opacity="0.69"/><use href="#print" transform="translate(44.0 20.0) scale(0.209)" opacity="0.67"/><use href="#print" transform="translate(40.3 17.9) scale(0.190)" opacity="0.66"/><use href="#print" transform="translate(43.6 15.9) scale(0.172)" opacity="0.65"/><use href="#print" transform="translate(40.6 14.0) scale(0.155)" opacity="0.64"/><use href="#print" transform="translate(43.3 12.2) scale(0.139)" opacity="0.62"/><use href="#print" transform="translate(40.9 10.5) scale(0.124)" opacity="0.61"/><use href="#print" transform="translate(43.0 9.0) scale(0.110)" opacity="0.60"/><use href="#print" transform="translate(41.1 7.5) scale(0.097)" opacity="0.59"/><use href="#print" transform="translate(42.8 6.1) scale(0.084)" opacity="0.57"/><use href="#print" transform="translate(41.3 4.9) scale(0.073)" opacity="0.56"/><use href="#print" transform="translate(42.6 3.7) scale(0.062)" opacity="0.55"/><use href="#print" transform="translate(41.5 2.6) scale(0.053)" opacity="0.54"/><use href="#print" transform="translate(42.4 1.7) scale(0.044)" opacity="0.53"/><use href="#print" transform="translate(41.7 0.8) scale(0.036)" opacity="0.51"/></svg></div>
+            <!-- Drawn from behind. --turn swings the face, belly, scarf and flippers around the body: 0deg faces us, 180deg faces away. -->
+            <div class="walker" aria-hidden="true"><div class="wander">
+                <svg viewBox="0 0 64 84"><ellipse cx="32" cy="80" rx="21" ry="3.2" fill="#2f5a86" opacity=".4"/></svg>
+                <svg viewBox="0 0 64 84" class="foot"><path fill="#ffab40" d="M15 79C15 74 19 72 23 72S30 75 30 79C30 82 15 82 15 79Z"/></svg>
+                <svg viewBox="0 0 64 84" class="foot right"><path fill="#ffab40" d="M34 79C34 75 37 72 41 72S49 74 49 79C49 82 34 82 34 79Z"/></svg>
+                <div class="sway"><div class="bob">
+                    <svg viewBox="0 0 64 84" class="flipper"><path class="tuck" fill="#27364f" d="M15 47C7 50 2 58 4 64C5 67 9 66 11 63L18 55Z"/></svg>
+                    <svg viewBox="0 0 64 84" class="flipper right"><path class="tuck right" fill="#27364f" d="M49 47C57 50 62 58 60 64C59 67 55 66 53 63L46 55Z"/></svg>
+                    <svg viewBox="0 0 64 84">
+                        <linearGradient id="feathers" x2="1" y2=".3"><stop stop-color="#4d6388"/><stop offset=".45" stop-color="#33445f"/><stop offset="1" stop-color="#22304a"/></linearGradient>
+                        <clipPath id="bodyShape"><path d="M32 36C46 36 54 48 54 60C54 72 45 77 32 77S10 72 10 60C10 48 18 36 32 36Z"/></clipPath><clipPath id="headShape"><path d="M32 7C45 7 53 16 53 28C53 40 44 47 32 47S11 40 11 28C11 16 19 7 32 7Z"/></clipPath>
+                        <path fill="#22304a" d="M27 74Q32 83 37 74Z"/>
+                        <path fill="url(#feathers)" d="M32 36C46 36 54 48 54 60C54 72 45 77 32 77S10 72 10 60C10 48 18 36 32 36Z"/>
+                        <g clip-path="url(#bodyShape)"><path class="orbit" fill="#fff" d="M32 42C42 42 47 51 47 61C47 71 41 75 32 75S17 71 17 61C17 51 22 42 32 42Z"/></g>
+                        <path class="near-flipper" fill="#1d2a40" d="M32 47C38 50 38 62 33 68C30 70 28 66 28 61C27 54 28 49 32 47Z"/>
+                    </svg>
+                    <svg viewBox="0 0 64 84" class="head">
+                        <g class="beak"><path fill="#ffab40" d="M28.5 32.5Q32 30.5 35.5 32.5Q35 37 32 37T28.5 32.5Z"/></g>
+                        <path fill="none" stroke="#33445f" stroke-width="2.4" stroke-linecap="round" d="M31 9Q29 4 25 4M33 9Q34 3 38 3"/>
+                        <path fill="url(#feathers)" d="M32 7C45 7 53 16 53 28C53 40 44 47 32 47S11 40 11 28C11 16 19 7 32 7Z"/>
+                        <g clip-path="url(#headShape)"><g class="orbit">
+                            <path fill="#fff" d="M32 21C35 14 49 15 49 29C49 39 41 44 32 44S15 39 15 29C15 15 29 14 32 21Z"/>
+                            <ellipse cx="19.5" cy="35" rx="3.6" ry="2.3" fill="#ff9eb0" opacity=".8"/><ellipse cx="44.5" cy="35" rx="3.6" ry="2.3" fill="#ff9eb0" opacity=".8"/>
+                            <circle cx="24" cy="28.5" r="3.6" fill="#1a2233"/><circle cx="40" cy="28.5" r="3.6" fill="#1a2233"/><circle cx="25.3" cy="27.1" r="1.3" fill="#fff"/><circle cx="41.3" cy="27.1" r="1.3" fill="#fff"/>
+                        </g></g>
+                        <g class="beak near"><path fill="#ffab40" d="M28.5 32.5Q32 30.5 35.5 32.5Q35 37 32 37T28.5 32.5Z"/></g>
+                    </svg>
+                    <svg viewBox="0 0 64 84" class="scarf-end"><g class="orbit front-end"><path fill="#d9434e" d="M27 46H37Q40 54 38 64H28Q30 55 27 46Z"/><path stroke="#fff" stroke-width="1.6" opacity=".75" d="M29 60H38.5"/></g><g class="orbit back-end"><path fill="#d9434e" d="M27 46H37Q40 54 38 64H28Q30 55 27 46Z"/><path stroke="#fff" stroke-width="1.6" opacity=".75" d="M29 60H38.5"/></g></svg>
+                    <svg viewBox="0 0 64 84"><path fill="#ef5b62" d="M13 41Q32 51 51 41Q54 45 51 49Q32 58 13 49Q10 45 13 41Z"/></svg>
+                </div></div>
+            </div></div>
+            <svg class="ridge" id="contactRidge" viewBox="0 0 2400 110" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+                <linearGradient id="ridgeSnow" gradientUnits="userSpaceOnUse" x1="0" y1="60" x2="0" y2="110"><stop stop-color="#b9d6ec"/><stop offset=".45" stop-color="#6d97bf"/><stop offset="1" stop-color="#0a2242"/></linearGradient>
+                <g transform="translate(1052 74) scale(0.8)"><path fill="#e6f4ff" d="M-26 0L-18 -22 -9 -4 -2 -46 8 -52 6 0Z"/><path fill="#8fb9dc" d="M8 -52L17 -38 20 0H6ZM-18 -22L-9 -4 -10 0H-17ZM20 0L25 -19 34 -14 37 0Z"/><path fill="#c4def2" d="M25 -19L34 -14 28 0H20Z"/></g><g transform="translate(738 76) scale(1)"><path fill="#e6f4ff" d="M-26 0L-18 -22 -9 -4 -2 -46 8 -52 6 0Z"/><path fill="#8fb9dc" d="M8 -52L17 -38 20 0H6ZM-18 -22L-9 -4 -10 0H-17ZM20 0L25 -19 34 -14 37 0Z"/><path fill="#c4def2" d="M25 -19L34 -14 28 0H20Z"/></g><g transform="translate(1604 74) scale(1.1)"><path fill="#e6f4ff" d="M-26 0L-18 -22 -9 -4 -2 -46 8 -52 6 0Z"/><path fill="#8fb9dc" d="M8 -52L17 -38 20 0H6ZM-18 -22L-9 -4 -10 0H-17ZM20 0L25 -19 34 -14 37 0Z"/><path fill="#c4def2" d="M25 -19L34 -14 28 0H20Z"/></g><g transform="translate(1668 80) scale(0.6)"><path fill="#e6f4ff" d="M-26 0L-18 -22 -9 -4 -2 -46 8 -52 6 0Z"/><path fill="#8fb9dc" d="M8 -52L17 -38 20 0H6ZM-18 -22L-9 -4 -10 0H-17ZM20 0L25 -19 34 -14 37 0Z"/><path fill="#c4def2" d="M25 -19L34 -14 28 0H20Z"/></g><g transform="translate(300 72) scale(0.9)"><path fill="#e6f4ff" d="M-26 0L-18 -22 -9 -4 -2 -46 8 -52 6 0Z"/><path fill="#8fb9dc" d="M8 -52L17 -38 20 0H6ZM-18 -22L-9 -4 -10 0H-17ZM20 0L25 -19 34 -14 37 0Z"/><path fill="#c4def2" d="M25 -19L34 -14 28 0H20Z"/></g><g transform="translate(2110 72) scale(0.9)"><path fill="#e6f4ff" d="M-26 0L-18 -22 -9 -4 -2 -46 8 -52 6 0Z"/><path fill="#8fb9dc" d="M8 -52L17 -38 20 0H6ZM-18 -22L-9 -4 -10 0H-17ZM20 0L25 -19 34 -14 37 0Z"/><path fill="#c4def2" d="M25 -19L34 -14 28 0H20Z"/></g>
+                <path fill="url(#ridgeSnow)" d="M0 110V66Q260 50 520 66T980 70Q1100 58 1230 62T1500 72T1860 64T2400 58V110Z"/>
+                <path fill="none" stroke="#f3faff" stroke-width="2" opacity=".7" d="M0 66Q260 50 520 66T980 70Q1100 58 1230 62T1500 72T1860 64T2400 58"/>
+            </svg>
+            <div class="flurry" aria-hidden="true"></div>
         </div>
     </section>
 
@@ -453,7 +548,7 @@
         </div>
     </footer>
 
-    <script src="script.js?v=8"></script>
+    <script src="script.js?v=9"></script>
     <script src="expedition.js?v=13"></script>
     <script src="demos.js?v=5"></script>
 </body>
