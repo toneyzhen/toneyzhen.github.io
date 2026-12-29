@@ -1695,6 +1695,157 @@ footer::before {
     margin: -14px auto 22px;
 }
 
+/* 2027 goals: a torn-paper collage. Sizes are % of the board and cqw, so the whole thing scales as one picture. */
+.board {
+    --tear-a: polygon(0.0% 1.2%, 5.9% 2.3%, 13.9% 1.9%, 20.2% 0.6%, 26.2% 2.2%, 33.1% 1.0%, 40.6% 0.9%, 47.5% 0.5%, 53.9% 0.8%, 59.4% 1.2%, 67.2% 0.3%, 73.5% 2.2%, 79.2% 1.3%, 86.4% 1.2%, 93.9% 1.1%, 99.2% 0.0%, 99.5% 6.7%, 97.9% 13.3%, 99.6% 20.0%, 98.1% 26.7%, 97.4% 33.3%, 98.2% 40.0%, 97.7% 46.7%, 99.7% 53.3%, 98.4% 60.0%, 98.4% 66.7%, 99.8% 73.3%, 98.9% 80.0%, 99.2% 86.7%, 99.7% 93.3%, 100.0% 99.0%, 93.3% 99.8%, 86.7% 97.6%, 80.0% 99.6%, 73.3% 98.6%, 66.7% 98.2%, 60.0% 99.9%, 53.3% 97.6%, 46.7% 97.6%, 40.0% 98.5%, 33.3% 98.6%, 26.7% 97.8%, 20.0% 98.4%, 13.3% 99.4%, 6.7% 97.6%, 0.5% 100.0%, 1.5% 93.3%, 1.4% 86.7%, 2.0% 80.0%, 1.0% 73.3%, 1.7% 66.7%, 0.5% 60.0%, 1.8% 53.3%, 0.4% 46.7%, 0.9% 40.0%, 1.4% 33.3%, 1.9% 26.7%, 2.4% 20.0%, 2.5% 13.3%, 1.2% 6.7%);
+    --tear-b: polygon(0.0% 1.5%, 6.8% 1.9%, 12.6% 2.1%, 19.4% 2.2%, 27.4% 1.4%, 33.2% 1.7%, 39.4% 1.7%, 47.2% 2.4%, 53.7% 1.9%, 60.7% 1.0%, 66.4% 2.6%, 72.6% 0.9%, 80.4% 2.5%, 87.1% 0.5%, 93.8% 0.6%, 98.6% 0.0%, 98.4% 6.7%, 97.4% 13.3%, 99.4% 20.0%, 99.1% 26.7%, 99.2% 33.3%, 99.2% 40.0%, 99.6% 46.7%, 99.0% 53.3%, 99.3% 60.0%, 99.3% 66.7%, 97.8% 73.3%, 99.7% 80.0%, 98.8% 86.7%, 99.9% 93.3%, 100.0% 99.9%, 93.3% 97.8%, 86.7% 98.0%, 80.0% 97.6%, 73.3% 99.7%, 66.7% 98.0%, 60.0% 99.2%, 53.3% 97.9%, 46.7% 98.5%, 40.0% 98.9%, 33.3% 98.4%, 26.7% 99.3%, 20.0% 98.6%, 13.3% 97.8%, 6.7% 98.3%, 2.0% 100.0%, 2.5% 93.3%, 0.3% 86.7%, 2.0% 80.0%, 2.5% 73.3%, 1.4% 66.7%, 0.9% 60.0%, 1.7% 53.3%, 0.3% 46.7%, 2.0% 40.0%, 1.9% 33.3%, 0.1% 26.7%, 1.4% 20.0%, 1.3% 13.3%, 1.9% 6.7%);
+    --tear-label: polygon(0.0% 0.8%, 10.3% 2.5%, 21.6% 1.6%, 33.5% 8.0%, 43.9% 5.0%, 55.5% 5.8%, 67.4% 3.4%, 77.9% 4.4%, 88.3% 4.2%, 91.3% 0.0%, 93.4% 11.1%, 98.2% 22.2%, 97.0% 33.3%, 98.3% 44.4%, 96.3% 55.6%, 95.9% 66.7%, 98.8% 77.8%, 96.1% 88.9%, 100.0% 91.1%, 88.9% 96.5%, 77.8% 94.2%, 66.7% 91.2%, 55.6% 96.5%, 44.4% 96.9%, 33.3% 96.1%, 22.2% 98.6%, 11.1% 99.4%, 1.3% 100.0%, 6.2% 88.9%, 7.0% 77.8%, 7.0% 66.7%, 1.3% 55.6%, 2.5% 44.4%, 8.2% 33.3%, 6.5% 22.2%, 3.5% 11.1%);
+    container-type: inline-size;
+    position: relative;
+    aspect-ratio: 1000 / 640;
+    width: 94%;
+    max-width: 920px;
+    margin: 44px auto 0;
+}
+
+.board ul {
+    list-style: none;
+}
+
+.scrap,
+.board-year {
+    position: absolute;
+    left: var(--x);
+    top: var(--y);
+    width: var(--w);
+    height: var(--h);
+    margin: 0;
+    transform: rotate(var(--tilt, 0deg));
+}
+
+.scrap {
+    filter: drop-shadow(0 5px 9px rgba(2, 8, 20, 0.5));
+    transition: transform 0.25s;
+}
+
+.scrap:hover {
+    z-index: 3;
+    transform: rotate(0deg) scale(1.03);
+}
+
+.camp  { --x: 0%;  --y: 43%; --w: 42%; --h: 56%; --tilt: -1deg; }
+.room  { --x: 57%; --y: 44%; --w: 43%; --h: 55%; --tilt: 1deg; }
+.grad  { --x: 1%;  --y: 1%;  --w: 31%; --h: 47%; --tilt: 1.5deg; }
+.job   { --x: 68%; --y: 1%;  --w: 31%; --h: 48%; --tilt: -1.5deg; }
+.happy { --x: 35%; --y: 27%; --w: 29%; --h: 70%; --tilt: -1.5deg; }
+.board-year { --x: 30%; --y: 0%; --w: 40%; --h: 28%; z-index: 4; pointer-events: none; }
+
+/* white paper showing around the torn edge of the picture */
+.paper {
+    height: 100%;
+    padding: 0.7cqw;
+    background: #f4f8fc;
+    clip-path: var(--tear-a);
+}
+
+.pic {
+    height: 100%;
+    clip-path: var(--tear-b);
+}
+
+.scrap:nth-child(even) .paper { clip-path: var(--tear-b); }
+.scrap:nth-child(even) .pic { clip-path: var(--tear-a); }
+
+.pic > * {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.grad img { object-position: 50% 14%; }
+.job img { object-position: 28% 50%; }
+.room img { object-position: 60% 100%; }
+/* zoomed in a little, so there's less empty sky */
+.happy img {
+    height: 114%;
+    object-position: 12% 100%;
+    transform: translateY(-12.3%);
+}
+
+.scrap-label,
+.board-year b,
+.board-year span {
+    background: #f4f8fc;
+    clip-path: var(--tear-label);
+    color: #0f2c4e;
+    font-family: Georgia, 'Times New Roman', serif;
+    font-weight: 700;
+    line-height: 1;
+}
+
+.scrap-label {
+    position: absolute;
+    left: 50%;
+    bottom: 4%;
+    padding: 0.42em 0.6em 0.5em;
+    font-size: 3.4cqw;
+    white-space: nowrap;
+    transform: translateX(-50%) rotate(-2deg);
+}
+
+.camp .scrap-label { left: 34%; background: #bfe3f7; }
+.room .scrap-label { left: 60%; background: #14406b; color: #f4f8fc; }
+.job .scrap-label { background: #14406b; color: #f4f8fc; }
+.grad .scrap-label { bottom: 6%; }
+.happy .scrap-label { background: #c93a45; color: #ffffff; font-size: 4cqw; }
+
+.board-year {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.board-year span {
+    display: grid;
+    place-items: center;
+    width: 26%;
+    height: 88%;
+    margin: 0 -0.6%;
+    font-family: 'Times New Roman', Times, serif; /* Georgia's digits hang below the line */
+    font-size: 15cqw;
+}
+
+.board-year b {
+    position: absolute;
+    left: 50%;
+    top: 80%;
+    padding: 0.26em 0.6em 0.34em;
+    font-size: 6.8cqw;
+    transform: translateX(-50%) rotate(-2deg);
+}
+
+.board-year span:nth-child(1) { transform: rotate(-4deg); }
+.board-year span:nth-child(2) { background: #c93a45; color: #f4f8fc; transform: translateY(3%) rotate(3deg); }
+.board-year span:nth-child(3) { background: #8fd0f2; transform: rotate(-2deg); }
+.board-year span:nth-child(4) { background: #14406b; color: #f4f8fc; transform: translateY(2%) rotate(4deg); }
+
+@media (max-width: 600px) {
+    .board { aspect-ratio: 100 / 200; }
+    .board-year { --x: 5%; --y: 0%; --w: 90%; --h: 14.2%; }
+    .board-year span { font-size: 25cqw; }
+    .board-year b { top: 84%; font-size: 12cqw; }
+    .grad  { --x: 0%;  --y: 18.5%; --w: 51%; --h: 25.5%; }
+    .job   { --x: 48%; --y: 17.5%; --w: 52%; --h: 25.5%; }
+    .camp  { --x: 0%;  --y: 43%;   --w: 60%; --h: 25.5%; }
+    .happy { --x: 54%; --y: 41%;   --w: 46%; --h: 28.5%; }
+    .room  { --x: 4%;  --y: 66.8%; --w: 92%; --h: 33.2%; }
+    .paper { padding: 1.4cqw; }
+    .scrap-label { font-size: 5.6cqw; }
+    .happy .scrap-label { font-size: 6.4cqw; }
+    .camp .scrap-label { left: 44%; }
+}
+
 .log-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
