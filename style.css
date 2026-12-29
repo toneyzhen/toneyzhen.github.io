@@ -457,6 +457,16 @@ h2::after {
     font-size: 12px;
 }
 
+.project-content .project-limit {
+    font-size: 14px;
+}
+
+.project-limit strong,
+.experience-story strong {
+    color: var(--heading);
+    font-weight: 600;
+}
+
 .project-metrics strong {
     display: block;
     color: #5eead4;

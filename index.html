@@ -19,7 +19,7 @@
     <link rel="icon" href="favicon.ico" sizes="any">
     <link rel="icon" href="favicon.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="apple-touch-icon.png">
-    <link rel="stylesheet" href="style.css?v=20">
+    <link rel="stylesheet" href="style.css?v=21">
 </head>
 <body>
     <div class="snowflakes" id="snowflakes" aria-hidden="true"></div>
@@ -116,7 +116,7 @@
                             <span class="experience-location">Irvine, CA</span>
                         </div>
                     </div>
-                    <p class="experience-story">I joined the Pan Research Group as one of only two undergrads, writing LAMMPS simulation scripts and analyzing their output. Then I moved on to the cool stuff. I trained a PyTorch model on 300+ labeled images to spot grain boundaries in microscope images, and built another to turn ordinary TEM images into high-resolution ones. Nobody tells you how much of machine learning is collecting, labeling and cleaning data, and that was the most painful part. But getting the grain boundary model to 79% accuracy, my first at that scale, was completely worth it. I left knowing how much more a team gets done with clear structure and good communication, and that's the kind of team I want to build with.</p>
+                    <p class="experience-story">I joined the Pan Research Group as <strong>one of only two undergrads</strong>, writing LAMMPS simulation scripts and analyzing their output. Then I moved on to the cool stuff. I trained a PyTorch model on <strong>300+ labeled images</strong> to spot grain boundaries in microscope images, and built another to turn ordinary TEM images into high-resolution ones. Nobody tells you how much of machine learning is collecting, labeling and cleaning data, and that was the most painful part. But getting the grain boundary model to <strong>79% accuracy</strong>, my first at that scale, was completely worth it. I left knowing how much more a team gets done with clear structure and good communication, and that's the kind of team I want to build with.</p>
                 </div>
 
                 <div class="experience-card">
@@ -130,7 +130,7 @@
                             <span class="experience-location">Remote</span>
                         </div>
                     </div>
-                    <p class="experience-story">This one was mostly data and spreadsheets, and the funny part was how I went about it. I would spend hours building a program to automate a task that would've been quicker to do by hand. When I needed information on dozens of locations, I could have searched each one up. Instead, I wrote a script that gathered everything from several online services. It never felt like wasted time, though. Every script taught me something new, and honestly, that's the fun part.</p>
+                    <p class="experience-story">This one was mostly data and spreadsheets, and the funny part was how I went about it. I would spend hours building a program to automate a task that would've been quicker to do by hand. When I needed information on dozens of locations, I could have searched each one up. Instead, I <strong>wrote a script that gathered everything from several online services</strong>. It never felt like wasted time, though. Every script taught me something new, and honestly, that's the fun part.</p>
                 </div>
             </div>
         </div>
@@ -150,6 +150,7 @@
                             <li><strong>0.975</strong> macro-F1</li>
                             <li><strong>14,000+</strong> labeled plot images</li>
                         </ul>
+                        <p class="project-limit"><strong>Weakest spot:</strong> IQ imbalance, at 0.867 F1. The other six problems score 0.979 or higher.</p>
                         <div class="project-actions">
                             <details class="project-details">
                                 <summary>How I built it</summary>
@@ -171,13 +172,14 @@
 
                 <article class="project-card">
                     <div class="project-content">
-                        <h3>AV Hallucination Study</h3>
-                        <p class="project-kind">AI safety · vision-language models</p>
+                        <h3>Memory Made These Models Worse</h3>
+                        <p class="project-kind">AV Hallucination Study · AI safety · vision-language models</p>
                         <p>Do vision-language models correct their own mistakes in driving scenes, such as missing a pedestrian who later becomes clearly visible?</p>
                         <ul class="project-metrics" aria-label="Results">
                             <li><strong>22–25 points</strong> accuracy lost with memory</li>
                             <li><strong>145</strong> driving sequences</li>
                         </ul>
+                        <p class="project-limit"><strong>Limits:</strong> only two small (7B) models were tested, so larger ones may behave differently.</p>
                         <div class="project-actions">
                             <details class="project-details">
                                 <summary>How I built it</summary>
