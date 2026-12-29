@@ -1,10 +1,10 @@
 {
-  "updated": "2026-12-27T19:59+00:00",
+  "updated": "2026-12-29T00:17+00:00",
   "recent": {
-    "name": "Homewrecked",
-    "artist": "ADÉLA",
-    "art": "https://i.scdn.co/image/ab67616d00001e027defa29b13dc40d5a95bc9a0",
-    "playedAt": 1798400136
+    "name": "Waiting For Love",
+    "artist": "Avicii",
+    "art": "https://i.scdn.co/image/ab67616d00001e025393c5d3cac806092a9bc468",
+    "playedAt": 1798503283
   },
   "topArtists": [
     {
@@ -41,8 +41,8 @@
       "artist": "ADÉLA"
     },
     {
-      "name": "Happier Than Ever",
-      "artist": "Billie Eilish"
+      "name": "Ain't In LA",
+      "artist": "ADÉLA"
     }
   ]
 }
