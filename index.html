@@ -19,7 +19,7 @@
     <link rel="icon" href="favicon.ico" sizes="any">
     <link rel="icon" href="favicon.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="apple-touch-icon.png">
-    <link rel="stylesheet" href="style.css?v=30">
+    <link rel="stylesheet" href="style.css?v=31">
 </head>
 <body>
     <div class="snowflakes" id="snowflakes" aria-hidden="true"></div>
@@ -35,7 +35,6 @@
             <ul id="navMenu">
                 <li><a href="#experience">Experience</a></li>
                 <li><a href="#projects">Projects</a></li>
-                <li><a href="#skills">Skills</a></li>
                 <li><a href="#about">About</a></li>
                 <li><a href="#contact">Contact</a></li>
                 <li><a href="Toney_Resume.pdf" class="nav-resume-btn" id="resumeLink" target="_blank" rel="noopener">Resume</a></li>
@@ -159,6 +158,11 @@
                             <li><strong>14,000+</strong> labeled plot images</li>
                         </ul>
                         <p class="project-limit"><strong>Weakest spot:</strong> IQ imbalance, at 0.867 F1. The other six problems score 0.979 or higher.</p>
+                        <div class="project-tags">
+                            <span class="tag">Python</span>
+                            <span class="tag">PyTorch</span>
+                            <span class="tag">Scikit-learn</span>
+                        </div>
                         <div class="project-actions">
                             <details class="project-details">
                                 <summary>How I built it</summary>
@@ -167,11 +171,6 @@
                                     <li>Fine-tuned a multi-view ResNet-18 CNN to recognize seven signal problems, reaching 0.975 macro-F1 on unseen signal types</li>
                                     <li>Compared it with a random forest baseline, which reached 0.940</li>
                                 </ul>
-                                <div class="project-tags">
-                                    <span class="tag">Python</span>
-                                    <span class="tag">PyTorch</span>
-                                    <span class="tag">Scikit-learn</span>
-                                </div>
                             </details>
                         </div>
                     </div>
@@ -188,6 +187,12 @@
                             <li><strong>145</strong> driving sequences</li>
                         </ul>
                         <p class="project-limit"><strong>Limits:</strong> only two small (7B) models were tested, so larger ones may behave differently.</p>
+                        <div class="project-tags">
+                            <span class="tag">Python</span>
+                            <span class="tag">Hugging Face Transformers</span>
+                            <span class="tag">Qwen2.5-VL</span>
+                            <span class="tag">LLaVA</span>
+                        </div>
                         <div class="project-actions">
                             <details class="project-details">
                                 <summary>How I built it</summary>
@@ -197,12 +202,6 @@
                                     <li>Showed that clearing the memory helped, while prompting the models to reconsider did not</li>
                                     <li>Co-authored an IEEE-format course paper on the results</li>
                                 </ul>
-                                <div class="project-tags">
-                                    <span class="tag">Python</span>
-                                    <span class="tag">Hugging Face Transformers</span>
-                                    <span class="tag">Qwen2.5-VL</span>
-                                    <span class="tag">LLaVA</span>
-                                </div>
                             </details>
                             <a class="project-link" href="https://github.com/n-zad/av-vlm-belief-persistence" target="_blank" rel="noopener">Code and paper</a>
                         </div>
@@ -219,6 +218,16 @@
                             <li><strong>~8,000</strong> requests/min</li>
                             <li><strong>20,000+</strong> movies</li>
                         </ul>
+                        <div class="project-tags">
+                            <span class="tag">JavaScript</span>
+                            <span class="tag">jQuery</span>
+                            <span class="tag">Java</span>
+                            <span class="tag">Jakarta Servlet</span>
+                            <span class="tag">MySQL</span>
+                            <span class="tag">Docker</span>
+                            <span class="tag">Kubernetes</span>
+                            <span class="tag">AWS</span>
+                        </div>
                         <div class="project-actions">
                             <details class="project-details">
                                 <summary>How I built it</summary>
@@ -228,16 +237,6 @@
                                     <li>Deployed and scaled it on AWS with Docker, Kubernetes, Tomcat, MySQL replication and load balancing</li>
                                     <li>Sustained about 8,000 requests per minute in Apache JMeter load tests</li>
                                 </ul>
-                                <div class="project-tags">
-                                    <span class="tag">JavaScript</span>
-                                    <span class="tag">jQuery</span>
-                                    <span class="tag">Java</span>
-                                    <span class="tag">Jakarta Servlet</span>
-                                    <span class="tag">MySQL</span>
-                                    <span class="tag">Docker</span>
-                                    <span class="tag">Kubernetes</span>
-                                    <span class="tag">AWS</span>
-                                </div>
                             </details>
                         </div>
                     </div>
@@ -261,31 +260,6 @@
                     </li>
                 </ul>
             </details>
-        </div>
-        <div class="ice-shelf"></div>
-    </section>
-
-    <section id="skills">
-        <div class="container">
-            <h2>Skills & Expertise</h2>
-            <dl class="skills-list">
-                <div class="skill-row">
-                    <dt>Languages</dt>
-                    <dd><span class="tag">Python</span><span class="tag">Java</span><span class="tag">JavaScript</span><span class="tag">SQL</span><span class="tag">C</span><span class="tag">C++</span></dd>
-                </div>
-                <div class="skill-row">
-                    <dt>AI/ML</dt>
-                    <dd><span class="tag">PyTorch</span><span class="tag">torchvision</span><span class="tag">Scikit-learn</span><span class="tag">NumPy</span><span class="tag">Pandas</span><span class="tag">SciPy</span><span class="tag">Matplotlib</span><span class="tag">Computer Vision</span></dd>
-                </div>
-                <div class="skill-row">
-                    <dt>Web &amp; Databases</dt>
-                    <dd><span class="tag">React</span><span class="tag">Node.js</span><span class="tag">Django</span><span class="tag">Flask</span><span class="tag">Jakarta Servlet</span><span class="tag">Tomcat</span><span class="tag">MySQL</span></dd>
-                </div>
-                <div class="skill-row">
-                    <dt>Cloud &amp; Tools</dt>
-                    <dd><span class="tag">AWS</span><span class="tag">Docker</span><span class="tag">Kubernetes</span><span class="tag">Git</span><span class="tag">Apache JMeter</span><span class="tag">JUnit</span></dd>
-                </div>
-            </dl>
         </div>
         <div class="ice-shelf"></div>
     </section>
@@ -558,7 +532,7 @@
         </div>
     </footer>
 
-    <script src="script.js?v=9"></script>
+    <script src="script.js?v=10"></script>
     <script src="expedition.js?v=13"></script>
     <script src="demos.js?v=5"></script>
 </body>

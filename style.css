@@ -186,10 +186,6 @@ nav a[aria-current] {
     margin: 0 auto;
 }
 
-.penguin-hero {
-    animation: waddle 2s ease-in-out infinite;
-}
-
 .penguin-hero img {
     display: block;
     margin: 0 auto;
@@ -197,11 +193,6 @@ nav a[aria-current] {
     height: auto;
     object-fit: cover;
     clip-path: inset(5% 0 0 0); /* crop out top 5% of the image */
-}
-
-@keyframes waddle {
-    0%, 100% { transform: rotate(-5deg); }
-    50% { transform: rotate(5deg); }
 }
 
 .hero-content h1 {
@@ -452,7 +443,7 @@ h2::after {
 }
 
 .project-content .project-tags {
-    margin-bottom: 0;
+    margin: 2px 0 12px;
 }
 
 .project-content p {
@@ -617,49 +608,10 @@ h2::after {
     border: 1px solid var(--ice-border);
 }
 
-.skills-list {
-    max-width: 1000px;
-    margin: 0 auto;
-    background: var(--card-bg);
-    border: 2px solid var(--ice-border);
-    border-radius: 15px;
-    padding: 6px 25px;
-}
-
-.skill-row {
-    display: grid;
-    grid-template-columns: 160px 1fr;
-    gap: 8px 20px;
-    align-items: baseline;
-    padding: 14px 0;
-}
-
-.skill-row + .skill-row {
-    border-top: 1px solid var(--divider);
-}
-
-.skill-row dt {
-    color: var(--accent);
-    font-weight: 600;
-}
-
-.skill-row dd {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-}
-
-@media (max-width: 600px) {
-    .skill-row {
-        grid-template-columns: 1fr;
-    }
-}
-
-/* The page ends under the same stars and aurora it starts with */
 /* The page ends under the same stars and aurora it starts with */
 #contact {
-    /* With the footer (147px), this fills the window, so the Contact link can bring the section right up to the header */
-    min-height: min(960px, calc(100vh - var(--header-h, 64px) - 131px));
+    /* With the footer (~86px), this fills the window, so the Contact link can bring the section right up to the header */
+    min-height: min(960px, calc(100vh - var(--header-h, 64px) - 70px));
     display: flex;
     flex-direction: column;
     padding-bottom: 0;
@@ -1085,14 +1037,6 @@ footer {
     padding: 30px 0;
 }
 
-footer::before {
-    content: "🐧🐧🐧";
-    content: "🐧🐧🐧" / "";
-    display: block;
-    font-size: 32px;
-    margin-bottom: 10px;
-}
-
 .ice-shelf {
     position: absolute;
     bottom: 0;
@@ -1259,20 +1203,11 @@ footer::before {
     margin-top: 6px;
 }
 
-.penguin-avatar {
-    animation: float 3s ease-in-out infinite;
-}
-
 .penguin-avatar img {
     display: block;
     width: 100%;
     height: 100%;
     object-fit: cover;
-}
-
-@keyframes float {
-    0%, 100% { transform: translateY(0px); }
-    50% { transform: translateY(-8px); }
 }
 
 /* A timeline: each entry draws its piece of the line and its dot */
@@ -1476,112 +1411,6 @@ footer::before {
         margin: 10px 0;
     }
 }
-/* ---------- Scroll penguin ---------- */
-.scroll-track {
-    position: fixed;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    height: 4px;
-    background: rgba(125, 211, 252, 0.12);
-    z-index: 90;
-    pointer-events: none;
-}
-
-.scroll-track-fill {
-    height: 100%;
-    background: linear-gradient(90deg, #b3e5fc 0%, #4fc3f7 60%, #0277bd 100%);
-    transform-origin: left center;
-    transform: scaleX(0);
-}
-
-.scroll-penguin {
-    position: fixed;
-    left: 0;
-    bottom: 3px;
-    width: 36px;
-    height: 40px;
-    padding: 0;
-    border: none;
-    background: none;
-    cursor: grab;
-    z-index: 91;
-    will-change: transform;
-    touch-action: none;
-    user-select: none;
-    -webkit-user-select: none;
-    -webkit-tap-highlight-color: transparent;
-}
-
-/* bigger invisible grab area, easier to catch on touch screens */
-.scroll-penguin::before {
-    content: "";
-    position: absolute;
-    inset: -12px -10px -3px;
-}
-
-.scroll-penguin.dragging {
-    cursor: grabbing;
-}
-
-.scroll-penguin:focus-visible {
-    outline: 2px solid var(--accent);
-    outline-offset: 2px;
-    border-radius: 6px;
-}
-
-.scroll-penguin-facing {
-    width: 100%;
-    height: 100%;
-    transition: transform 0.2s;
-}
-
-.scroll-penguin.facing-left .scroll-penguin-facing {
-    transform: scaleX(-1);
-}
-
-.scroll-penguin svg {
-    display: block;
-    width: 100%;
-    height: 100%;
-    transform-origin: 50% 100%;
-    filter: drop-shadow(0 0 4px rgba(186, 230, 253, 0.55));
-}
-
-.scroll-penguin.walking svg {
-    animation: penguin-waddle 0.3s ease-in-out infinite alternate;
-}
-
-.scroll-penguin.arrived svg {
-    animation: penguin-hop 0.6s ease-out 2;
-}
-
-@keyframes penguin-waddle {
-    from { transform: rotate(-9deg); }
-    to   { transform: rotate(9deg); }
-}
-
-@keyframes penguin-hop {
-    0%, 100% { transform: translateY(0) scaleY(1); }
-    20%      { transform: translateY(0) scaleY(0.85); }
-    50%      { transform: translateY(-14px) scaleY(1.05); }
-    80%      { transform: translateY(0) scaleY(0.92); }
-}
-
-@media (max-width: 768px) {
-    .scroll-penguin {
-        width: 28px;
-        height: 32px;
-    }
-}
-
-@media (prefers-reduced-motion: reduce) {
-    .scroll-penguin.walking svg,
-    .scroll-penguin.arrived svg {
-        animation: none;
-    }
-}
-
 /* ---------- Night sky: stars and aurora over the hero ---------- */
 .hero-content {
     position: relative;
@@ -2820,8 +2649,6 @@ a.log-meta:hover {
 
 /* ---------- Reduced motion: the older decorative animations ---------- */
 @media (prefers-reduced-motion: reduce) {
-    .penguin-hero,
-    .penguin-avatar,
     .hero-content h1,
     .intro-text p,
     .status-dot::after {
