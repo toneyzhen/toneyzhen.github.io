@@ -2695,8 +2695,11 @@ a.log-meta:hover {
 }
 
 .demo-walk .off {
-    visibility: hidden;
-    opacity: 0;
+    opacity: 0.16;
+}
+
+.demo-walk .off .off {
+    opacity: 1; /* already faint from its parent */
 }
 
 .demo-bubble {
@@ -2739,10 +2742,10 @@ a.log-meta:hover {
 @media (prefers-reduced-motion: no-preference) {
     .demo-walk-mock > *,
     .demo-walk .demo-stat {
-        transition: opacity 0.35s, visibility 0.35s;
+        transition: opacity 0.35s;
     }
 
-    /* Fade in only. Fading out left old text on top of the new view for a moment. */
+    /* Fade in only. Fading out left old text bright on top of the new view for a moment. */
     .demo-walk .off,
     .demo-walk .off *,
     .demo-stack > [hidden] * {

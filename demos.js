@@ -128,7 +128,9 @@
         }
         return el;
     }
-    const reveal = (i, pairs) => pairs.forEach(([node, from]) => node.classList.toggle('off', from > i));
+    // Parts of later steps show faintly, and screen readers skip them until their step.
+    const setOff = (node, off) => { node.classList.toggle('off', off); node.setAttribute('aria-hidden', String(off)); };
+    const reveal = (i, pairs) => pairs.forEach(([node, from]) => setOff(node, from > i));
     const row = (key, ...value) => h('div', { class: 'demo-walk-row' }, h('span', { class: 'demo-walk-key' }, key), h('span', {}, ...value));
     const stat = (value, label, tone = '') => h('div', { class: `demo-stat ${tone}` }, h('strong', {}, value), h('span', {}, label));
     const pill = () => h('b', { class: 'demo-pill' });
@@ -321,7 +323,7 @@
         const paint = (cells, seen, upTo) => cells.forEach((p, k) => {
             const yes = seen && k > 1;
             setPill(p, yes ? 'Yes' : 'No', yes ? 'good' : k > 1 ? 'bad' : '');
-            p.classList.toggle('off', k >= upTo);
+            setOff(p, k >= upTo);
         });
         const said = h('p', { class: 'demo-bubble' });
         const pastRow = strip('memory', past);
