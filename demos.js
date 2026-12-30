@@ -425,31 +425,34 @@
         tabbed(box, 'ToneyHQ screenshots', HQ_SHOTS.map(([name, file, alt, caption], i) => {
             const src = `images/toneyhq-${file}.webp`;
             const img = i ? h('img', { src, alt, width: 1650, height: 1020, loading: 'lazy', decoding: 'async' }) : first;
-            return [name, h('figure', {}, h('a', { href: src, target: '_blank', rel: 'noopener', title: 'Open full size' }, img), h('figcaption', { class: 'demo-caption' }, caption))];
+            return [name, h('figure', {}, img, h('figcaption', { class: 'demo-caption' }, caption))];
         }));
-        box.append(h('p', { class: 'demo-caption' }, 'Real screens with made-up data. Click one to see it full size.'));
+        box.append(h('p', { class: 'demo-caption' }, 'Real screens with sample data.'));
     }
 
     if (typeof module !== 'undefined') module.exports = { rfRank, fabSearch };
+    // The case studies use the same plots and recorded answers as the cards.
+    if (document.querySelectorAll('#lab').length) {
+        window.caseData = { rfPlots, VLM_CASES };
+        return;
+    }
     const BUILD = { rf, vlm, fabflix, toneyhq };
     const boxes = document.querySelectorAll('[data-demo]');
     const waiting = new Set(boxes);
     const build = (box) => { if (waiting.delete(box)) BUILD[box.dataset.demo](box); };
     if (!('IntersectionObserver' in window)) return boxes.forEach(build);
-    // Build the demos one by one in quiet moments after the page loads. Built while a menu link glides past, they
-    // made the page taller mid-glide, so it stopped at the wrong section. One inside a closed toggle waits until it's near.
-    const whenIdle = window.requestIdleCallback || ((f) => setTimeout(f, 200));
-    const buildNext = () => {
-        const box = [...waiting].find((b) => !b.closest('details'));
-        if (!box) return;
-        build(box);
-        whenIdle(buildNext);
-    };
-    window.addEventListener('load', () => whenIdle(buildNext));
+    // Only initialize demos near the viewport, including on direct section links.
     const io = new IntersectionObserver((entries) => entries.forEach((e) => {
         if (!e.isIntersecting) return;
         io.unobserve(e.target);
         build(e.target);
     }), { rootMargin: '400px 0px' });
-    boxes.forEach((b) => io.observe(b));
+    boxes.forEach(box => {
+        io.observe(box);
+        const disclosure = box.closest('details');
+        if (disclosure?.open) build(box);
+        else disclosure?.addEventListener('toggle', () => {
+            if (disclosure.open) build(box);
+        });
+    });
 })();
