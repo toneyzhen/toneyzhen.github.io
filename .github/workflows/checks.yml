@@ -15,3 +15,4 @@ jobs:
       - run: python3 -m unittest discover -s scripts -p "test_*.py"
       - run: node scripts/test_demos.cjs
       - run: node scripts/test_token_card.cjs
+      - run: node scripts/test_site.cjs

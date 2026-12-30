@@ -6,10 +6,10 @@
     <title>Draw a digit | Toney Zhen</title>
     <meta name="description" content="Draw a number and watch a small neural network classify it in your browser.">
     <link rel="icon" href="images/tz.svg" type="image/svg+xml">
-    <link rel="stylesheet" href="style.css?v=50">
+    <link rel="stylesheet" href="style.css?v=51">
     <link rel="stylesheet" href="case.css">
-    <link rel="stylesheet" href="arctic.css?v=4">
-    <script src="arctic.js?v=2"></script>
+    <link rel="stylesheet" href="arctic.css?v=5">
+    <script src="arctic.js?v=9"></script>
     <link rel="stylesheet" href="lab.css">
     <link rel="stylesheet" href="interactions.css?v=2">
 </head>
@@ -31,7 +31,7 @@
         <p>Draw one digit from 0 to 9, or try a sample. Watch a small neural network turn 64 pixel values into a prediction as you draw. Your drawing stays in this browser.</p>
         <div class="lab digit-lab">
             <div>
-                <h2 id="prediction" role="status">Loading model&hellip;</h2>
+                <div role="status"><h2 id="prediction">Loading model&hellip;</h2></div>
                 <canvas id="pad" width="256" height="256" aria-label="Draw a digit here or choose a sample below"></canvas>
                 <button id="clear">Clear drawing</button>
             </div>
