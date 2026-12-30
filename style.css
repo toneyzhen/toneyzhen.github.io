@@ -610,8 +610,9 @@ h2::after {
 
 /* The page ends under the same stars and aurora it starts with */
 #contact {
-    /* With the footer (~86px), this fills the window, so the Contact link can bring the section right up to the header */
-    min-height: min(960px, calc(100vh - var(--header-h, 64px) - 70px));
+    /* Leave less open sky on tall screens while keeping the mountain scene intact. */
+    min-height: min(916px, calc(100vh - var(--header-h, 64px) - 114px));
+    padding-top: 36px;
     display: flex;
     flex-direction: column;
     padding-bottom: 0;
@@ -636,12 +637,16 @@ h2::after {
     position: relative;
 }
 
+#contact h2 {
+    margin-bottom: 18px;
+}
+
 #copyEmail:not([hidden]) {
     display: flex;
     align-items: center;
     justify-content: center;
     gap: 8px;
-    margin: 0 auto 12px;
+    margin: 0 auto;
     min-height: 44px;
     padding: 0 18px;
     border: 1px solid currentColor;
