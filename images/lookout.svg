@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-46 -50 142 102">
+ <path fill="#ffad54" d="M-22 38q-24 8-13 12h49q12-4-8-12Z"/>
+ <g class="body">
+ <path fill="#081935" stroke="#85d7f3" stroke-width="2" d="M-29-4Q-37-39-6-46Q20-52 28-22Q31-4 39 22Q46 49 6 46H-14Q-45 46-29-4Z"/>
+ <path fill="#f1fdff" d="M-29-4Q-35-30-19-33Q-6-34-7-18Q-9-7-2 4Q13 29-5 45H-16Q-44 42-29-4Z"/>
+ <circle class="eye" cx="-20" cy="-20" r="3" fill="#0a1830"/>
+ <path fill="#ffac44" d="M-29-16-44-10-29-6Z"/>
+ <path fill="#183761" d="M9 2Q30 9 30 35Q5 26 9 2Z"/>
+ <path class="scarf" fill="#e7444e" d="M20-4Q42-8 60 0T93-7L90 6Q72 20 54 12T22 10Z"/>
+ <path d="M-32-2Q-5 7 29-5" fill="none" stroke="#ff6061" stroke-width="11" stroke-linecap="round"/>
+
+ </g>
+<style>
+@media (prefers-reduced-motion: no-preference) {
+    .eye { transform-origin: -20px -20px; animation: blink 6.7s infinite; }
+    .body { transform-origin: 0 45px; animation: breathe 3.6s ease-in-out infinite alternate; }
+    .scarf { transform-origin: 20px 0; animation: flutter 1.65s ease-in-out infinite alternate; }
+    @keyframes blink { 0%, 60%, 64%, 100% { transform: scaleY(1) } 62% { transform: scaleY(.08) } }
+    @keyframes breathe { to { transform: scale(1.013,.974) } }
+    @keyframes flutter {
+        to { transform: rotate(-3deg); d: path("M20-4Q42 3 60-4T93 0L90 12Q72 4 54 10T22 10Z"); }
+    }
+}
+</style>
+</svg>

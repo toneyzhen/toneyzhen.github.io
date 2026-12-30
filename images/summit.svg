@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 620">
+<defs>
+ <linearGradient id="ridge" x2=".2" y2="1"><stop stop-color="#2978ac"/><stop offset="1" stop-color="#061a39"/></linearGradient>
+ <linearGradient id="lake" x2="0" y2="1"><stop stop-color="#58b6d2"/><stop offset=".25" stop-color="#215881"/><stop offset="1" stop-color="#061325"/></linearGradient>
+ <linearGradient id="ice" x2=".7" y2=".5"><stop stop-color="#f2ffff"/><stop offset="1" stop-color="#72b9eb"/></linearGradient>
+ <linearGradient id="shine" x2="0" y2="1"><stop stop-color="#cefffb"/><stop offset="1" stop-color="#75f2ff" stop-opacity="0"/></linearGradient>
+ <g id="peak">
+  <path fill="url(#ridge)" d="M0 200 66 146 99 101 117 96 170 0 206 58 226 71 255 122 284 136 370 200Z"/>
+  <path fill="#0d2850" d="m170 0 36 58 20 13 29 51 29 14 86 64H199l-33-110 16 2-9-34Z"/>
+  <path fill="url(#ice)" d="m170 0-53 96-18 5-33 45 46-34 11 3 28-40-9 33 22-30-12 69 26-77-9-24Z"/>
+  <path fill="#6b9bd5" d="m170 0 36 58 20 13 29 51-41-42-11-2 6 19-32-57 6 33-14-27Z"/>
+  <path fill="#4585b4" d="m134 119-26 55-51 26 38-32zm51-20 33 83-21-25z"/>
+ </g>
+</defs>
+<g opacity=".62"><use href="#peak" transform="translate(355 279) scale(.68)"/><use href="#peak" transform="translate(219 245) scale(.84)"/></g>
+<use href="#peak" transform="translate(60 222) scale(1.05 .95)"/>
+<use href="#peak" transform="translate(429 194) scale(1.18 1.1)"/>
+<use href="#peak" transform="translate(880 266) scale(-.8 .72)"/>
+<path fill="url(#lake)" d="M0 410H800V620H0Z"/>
+<path opacity=".65" fill="url(#shine)" d="M466 410h37l-17 4 41 3-57 3 28 3-66 4 82 2-23 4 51 4-93 4 58 4-17 4 62 3-99 5 58 4-68 6 96 4-143 8 113-18-89-8 45-5-53-7 60-9-72-5 67-5-31-5 39-3Z"/>
+<path fill="#10315a" d="M0 328 118 300 235 381 288 391 362 409 0 435Zm800 7-65 16-81 39-100 20 246 22Z"/>
+<path fill="#091c39" d="M800 364 750 375 689 406 602 420 800 446ZM0 350 260 410 346 441 0 492Z"/>
+<path stroke="#90e8fc" opacity=".52" d="M265 425h80m-16 10h55m-12 18h35m164-29h42m-85 6h21m-252 35h54m-110 9h46"/>
+</svg>
