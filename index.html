@@ -21,7 +21,7 @@
     <link rel="apple-touch-icon" href="apple-touch-icon.png">
     <link rel="preload" href="fonts/inter.woff2?v=2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="fonts/space-grotesk.woff2?v=2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="style.css?v=49">
+    <link rel="stylesheet" href="style.css?v=50">
     <link rel="stylesheet" href="arctic.css?v=4">
     <link rel="stylesheet" href="interactions.css?v=2" media="print" onload="this.media='all'">
     <noscript><link rel="stylesheet" href="interactions.css?v=2"></noscript>
@@ -29,8 +29,8 @@
     <script src="arctic.js?v=9" defer fetchpriority="low"></script>
     <link rel="stylesheet" href="landscape.css">
     <script src="landscape.js?v=2" defer fetchpriority="low"></script>
-    <script src="script.js?v=20" defer></script>
-    <link rel="stylesheet" href="portfolio.css?v=3">
+    <script src="script.js?v=21" defer></script>
+    <link rel="stylesheet" href="portfolio.css?v=4">
     <script defer src="portfolio.js?v=2"></script>
 </head>
 <body>
@@ -232,7 +232,6 @@
 <defs>
 <linearGradient id="ucisky" x2="0" y2="1"><stop stop-color="#08203e"/><stop offset="1" stop-color="#398697"/></linearGradient>
 <linearGradient id="ucimetal" x2="1" y2=".6"><stop stop-color="#e2faff"/><stop offset="1" stop-color="#629ac0"/></linearGradient>
-<pattern id="ucigrid" width="18" height="18" patternUnits="userSpaceOnUse"><path d="M18 0H0V18" fill="none" stroke="#9edfff" opacity=".18"/></pattern>
 </defs>
 <rect width="360" height="290" fill="url(#ucisky)"/>
 <circle cx="286" cy="44" r="18" fill="#fff4ce"/>
@@ -583,7 +582,8 @@
             </div></div>
             <svg class="ridge" id="contactRidge" viewBox="0 0 2400 110" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
                 <linearGradient id="ridgeSnow" gradientUnits="userSpaceOnUse" x1="0" y1="60" x2="0" y2="110"><stop stop-color="#b9d6ec"/><stop offset=".45" stop-color="#6d97bf"/><stop offset="1" stop-color="#0a2242"/></linearGradient>
-                <g transform="translate(1052 74) scale(0.8)"><path fill="#e6f4ff" d="M-26 0L-18 -22 -9 -4 -2 -46 8 -52 6 0Z"/><path fill="#8fb9dc" d="M8 -52L17 -38 20 0H6ZM-18 -22L-9 -4 -10 0H-17ZM20 0L25 -19 34 -14 37 0Z"/><path fill="#c4def2" d="M25 -19L34 -14 28 0H20Z"/></g><g transform="translate(738 76) scale(1)"><path fill="#e6f4ff" d="M-26 0L-18 -22 -9 -4 -2 -46 8 -52 6 0Z"/><path fill="#8fb9dc" d="M8 -52L17 -38 20 0H6ZM-18 -22L-9 -4 -10 0H-17ZM20 0L25 -19 34 -14 37 0Z"/><path fill="#c4def2" d="M25 -19L34 -14 28 0H20Z"/></g><g transform="translate(1604 74) scale(1.1)"><path fill="#e6f4ff" d="M-26 0L-18 -22 -9 -4 -2 -46 8 -52 6 0Z"/><path fill="#8fb9dc" d="M8 -52L17 -38 20 0H6ZM-18 -22L-9 -4 -10 0H-17ZM20 0L25 -19 34 -14 37 0Z"/><path fill="#c4def2" d="M25 -19L34 -14 28 0H20Z"/></g><g transform="translate(1668 80) scale(0.6)"><path fill="#e6f4ff" d="M-26 0L-18 -22 -9 -4 -2 -46 8 -52 6 0Z"/><path fill="#8fb9dc" d="M8 -52L17 -38 20 0H6ZM-18 -22L-9 -4 -10 0H-17ZM20 0L25 -19 34 -14 37 0Z"/><path fill="#c4def2" d="M25 -19L34 -14 28 0H20Z"/></g><g transform="translate(300 72) scale(0.9)"><path fill="#e6f4ff" d="M-26 0L-18 -22 -9 -4 -2 -46 8 -52 6 0Z"/><path fill="#8fb9dc" d="M8 -52L17 -38 20 0H6ZM-18 -22L-9 -4 -10 0H-17ZM20 0L25 -19 34 -14 37 0Z"/><path fill="#c4def2" d="M25 -19L34 -14 28 0H20Z"/></g><g transform="translate(2110 72) scale(0.9)"><path fill="#e6f4ff" d="M-26 0L-18 -22 -9 -4 -2 -46 8 -52 6 0Z"/><path fill="#8fb9dc" d="M8 -52L17 -38 20 0H6ZM-18 -22L-9 -4 -10 0H-17ZM20 0L25 -19 34 -14 37 0Z"/><path fill="#c4def2" d="M25 -19L34 -14 28 0H20Z"/></g>
+                <defs><g id="crag"><path fill="#e6f4ff" d="M-26 0L-18 -22 -9 -4 -2 -46 8 -52 6 0Z"/><path fill="#8fb9dc" d="M8 -52L17 -38 20 0H6ZM-18 -22L-9 -4 -10 0H-17ZM20 0L25 -19 34 -14 37 0Z"/><path fill="#c4def2" d="M25 -19L34 -14 28 0H20Z"/></g></defs>
+                <use href="#crag" transform="translate(1052 74) scale(0.8)"/><use href="#crag" transform="translate(738 76)"/><use href="#crag" transform="translate(1604 74) scale(1.1)"/><use href="#crag" transform="translate(1668 80) scale(0.6)"/><use href="#crag" transform="translate(300 72) scale(0.9)"/><use href="#crag" transform="translate(2110 72) scale(0.9)"/>
                 <path fill="url(#ridgeSnow)" d="M0 110V66Q260 50 520 66T980 70Q1100 58 1230 62T1500 72T1860 64T2400 58V110Z"/>
                 <path fill="none" stroke="#f3faff" stroke-width="2" opacity=".7" d="M0 66Q260 50 520 66T980 70Q1100 58 1230 62T1500 72T1860 64T2400 58"/>
             </svg>
