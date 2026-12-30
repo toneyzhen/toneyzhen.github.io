@@ -4,9 +4,8 @@
     const header = document.querySelector('header');
     if (!header) return;
     const sync = () => document.documentElement.style.setProperty('--header-h', header.offsetHeight + 'px');
-    sync();
     if ('ResizeObserver' in window) new ResizeObserver(sync).observe(header);
-    else window.addEventListener('resize', sync);
+    else { sync(); window.addEventListener('resize', sync); }
 })();
 
 // Mobile nav toggle
@@ -39,7 +38,7 @@ if (navToggle && navMenu) {
     let target = null;
     document.addEventListener('click', (e) => {
         const link = e.target.closest('a[href^="#"]');
-        target = link && document.querySelector(link.hash);
+        target = !e.defaultPrevented && link && document.querySelector(link.hash);
     });
     ['wheel', 'touchstart', 'pointerdown', 'keydown'].forEach((type) => {
         window.addEventListener(type, () => { target = null; }, { passive: true });
@@ -55,7 +54,7 @@ if (navToggle && navMenu) {
 // Create falling snowflakes
 function createSnowflakes() {
     const container = document.getElementById('snowflakes');
-    const snowflakeCount = 15;
+    const snowflakeCount = 10;
     
     for (let i = 0; i < snowflakeCount; i++) {
         const snowflake = document.createElement('div');
@@ -64,14 +63,14 @@ function createSnowflakes() {
         snowflake.style.left = Math.random() * 100 + '%';
         snowflake.style.animationDuration = (Math.random() * 3 + 5) + 's';
         snowflake.style.animationDelay = Math.random() * 5 + 's';
-        snowflake.style.fontSize = (Math.random() * 10 + 15) + 'px';
+        snowflake.style.fontSize = (Math.random() * 6 + 7) + 'px';
         snowflake.style.opacity = Math.random() * 0.5 + 0.3;
         container.appendChild(snowflake);
     }
 }
 
 // Snowflakes are pure decoration, so skip them for visitors who ask for less motion
-if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+if (!navigator.connection?.saveData && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
     createSnowflakes();
 
     // Pause animations that are out of sight. Snow shows only over the hero and footer; the sections cover it.
@@ -134,7 +133,7 @@ if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
     window.addEventListener('scroll', onScroll, { passive: true });
     window.addEventListener('resize', () => requestAnimationFrame(measure));
     if ('ResizeObserver' in window) new ResizeObserver(measure).observe(document.body);
-    measure();
+    else requestAnimationFrame(measure);
 })();
 
 // Resume: open in a pop-up on the page on every device. PDF.js draws the pages, since phone
@@ -279,10 +278,49 @@ if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
         try {
             await navigator.clipboard.writeText(email);
             status.textContent = 'Email copied!';
+            button.classList.add('copied');
             clearTimeout(reset);
-            reset = setTimeout(() => { status.textContent = 'Copy email'; }, 2500);
+            reset = setTimeout(() => { button.classList.remove('copied'); status.textContent = 'Copy email'; }, 2500);
         } catch {
             window.prompt('Copy this email address', email);
         }
     });
 })();
+
+
+// Load the two interactive sections independently. Direct links can skip the hero.
+(() => {
+    const projects = () => import('./demos.js?v=9');
+    const personal = () => import('./expedition.js?v=18');
+    const near = (selector, start) => {
+        if (!window.IntersectionObserver) return start();
+        const observer = new IntersectionObserver(entries => {
+            if (!entries.some(entry => entry.isIntersecting)) return;
+            observer.disconnect();
+            start();
+        }, {rootMargin: '360px 0px'});
+        document.querySelectorAll(selector).forEach(node => observer.observe(node));
+    };
+    near('[data-demo]', projects);
+    near('#project-vlm, #sideWork, .log-strips, #about', personal);
+    if (location.hash) {
+        projects();
+        personal();
+    }
+    document.querySelector('#navMenu').addEventListener('click', e => {
+        if (e.target.hash === '#projects') projects();
+        if (e.target.hash === '#about') personal();
+    });
+})();
+
+// Animate each illustration once as it comes into view.
+if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const artwork = new IntersectionObserver(entries => {
+        for (const entry of entries) {
+            if (!entry.isIntersecting) continue;
+            entry.target.classList.add('running');
+            artwork.unobserve(entry.target);
+        }
+    }, { threshold: 0.35 });
+    document.querySelectorAll('.work-art').forEach(figure => artwork.observe(figure));
+}
