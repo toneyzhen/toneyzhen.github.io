@@ -180,8 +180,10 @@
         book3d.style.transition = 'none';
         setBookTransform();
         fillBook(books[i]);
-        const dialog = $('bookDialog');
-        if (!dialog.open) dialog.showModal();
+        $('bookshelf').hidden = true;
+        $('bookDetail').hidden = false;
+        $('roomInfo').scrollTop = 0;
+        $('backToShelf').focus({preventScroll:true});
         void book3d.offsetWidth;
         book3d.style.transition = '';
         rotY = 25;
@@ -212,7 +214,14 @@
     });
     $('bookPrev').addEventListener('click', () => showBook(bookIndex - 1));
     $('bookNext').addEventListener('click', () => showBook(bookIndex + 1));
-    $('bookDialog').addEventListener('keydown', (e) => {
+    $('backToShelf').onclick = () => {
+        $('bookDetail').hidden = true;
+        $('bookshelf').hidden = false;
+        $('roomInfo').scrollTop = 0;
+        $('shelf').querySelectorAll('button')[bookIndex]?.focus({preventScroll:true});
+    };
+    $('bookDetail').addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') $('backToShelf').click();
         if (e.key === 'ArrowLeft') showBook(bookIndex - 1);
         else if (e.key === 'ArrowRight') showBook(bookIndex + 1);
     });
@@ -282,274 +291,22 @@
         const countries = places.filter((p) => p.type === 'country');
         const countryCount = countries.length + (states.length ? 1 : 0);
         const meta = `${states.length} states · ${countryCount} countries`;
-        $('globeMeta').textContent = meta;
         $('globePanelMeta').textContent = meta;
 
-        const list = $('placeList');
-        list.replaceChildren();
-        if (states.length) {
-            list.appendChild(el('strong', null, 'US: '));
-            list.appendChild(document.createTextNode(states.map((p) => p.name).join(', ')));
-        }
-        if (countries.length) {
-            if (states.length) list.appendChild(el('br'));
-            list.appendChild(el('strong', null, 'Abroad: '));
-            list.appendChild(document.createTextNode(countries.map((p) => p.name).join(', ')));
-        }
-
-        const chips = $('globeChips');
-        [['United States', states], ['Abroad', countries]].forEach(([label, group]) => {
-            if (!group.length) return;
-            const wrap = el('div', 'chip-group');
-            wrap.appendChild(el('h4', null, label));
-            const row = el('div', 'chips');
-            group.forEach((p) => {
-                const chip = el('button', 'chip', p.name);
-                chip.type = 'button';
-                chip.dataset.place = p.name;
-                chip.setAttribute('aria-pressed', 'false');
-                chip.addEventListener('click', () => selectPlace(p.name));
-                row.appendChild(chip);
-            });
-            wrap.appendChild(row);
-            chips.appendChild(wrap);
-        });
-
-        whenNear($('globeCard'), startPreview);
-    }
-
-    // Small spinning globe drawn on a 2D canvas, so the 3D library only loads on click
-    function startPreview() {
-        const canvas = $('globeCanvas');
-        const ctx = canvas.getContext('2d');
-        let lon0 = -98;
-        const lat0 = 28;
-        let running = false;
-        let visible = true;
-        let queued = false;
-
-        function size() {
-            const dpr = Math.min(window.devicePixelRatio || 1, 2);
-            canvas.width = canvas.clientWidth * dpr;
-            canvas.height = canvas.clientHeight * dpr;
-            ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-        }
-
-        // The map is turned into ready-to-draw numbers once, when it loads, instead of every
-        // frame: each point keeps the sine and cosine of its longitude and latitude, detail
-        // smaller than a pixel at this size is dropped, and each shape remembers roughly where
-        // it is so shapes on the far side can be skipped. Turning the globe is then just
-        // multiplication, which keeps the spin cheap on phones.
-        const RAD = Math.PI / 180;
-        const MIN_STEP = 0.3; // degrees; about a third of a pixel on the preview
-        let shapes = null;
-
-        function prepare(features) {
-            const out = [];
-            for (const f of features) {
-                const g = f.geometry;
-                if (!g) continue;
-                const polys = g.type === 'Polygon' ? [g.coordinates] : g.coordinates;
-                for (const rings of polys) {
-                    let sx = 0, sy = 0, sz = 0;
-                    const packed = rings.map((ring) => {
-                        const pts = [];
-                        let lastLon = Infinity, lastLat = Infinity;
-                        ring.forEach(([lon, lat], i) => {
-                            if (i > 0 && i < ring.length - 1 && Math.abs(lon - lastLon) + Math.abs(lat - lastLat) < MIN_STEP) return;
-                            lastLon = lon;
-                            lastLat = lat;
-                            const l = lon * RAD, ph = lat * RAD;
-                            const sl = Math.sin(l), cl = Math.cos(l), sp = Math.sin(ph), cp = Math.cos(ph);
-                            pts.push(sl, cl, sp, cp);
-                            sx += cp * cl; sy += cp * sl; sz += sp;
-                        });
-                        return new Float32Array(pts);
-                    });
-                    const len = Math.hypot(sx, sy, sz) || 1;
-                    const center = [sx / len, sy / len, sz / len];
-                    // the widest angle from the shape's middle to any of its points
-                    let minDot = 1;
-                    for (const pts of packed) {
-                        for (let i = 0; i < pts.length; i += 4) {
-                            const d = pts[i + 3] * pts[i + 1] * center[0] + pts[i + 3] * pts[i] * center[1] + pts[i + 2] * center[2];
-                            if (d < minDot) minDot = d;
-                        }
-                    }
-                    // skip test: hidden when the middle is more than 90 degrees plus that angle away.
-                    // Shapes wider than a hemisphere (reach 2) are always drawn.
-                    out.push({ rings: packed, center, reach: minDot < 0 ? 2 : Math.sqrt(1 - minDot * minDot) });
-                }
-            }
-            return out;
-        }
-
-        // Adds one shape to the current path. Shapes that share colors are drawn as one path
-        // with a single fill and stroke, which is far cheaper than one fill per country.
-        function traceShape(shape, cx, cy, r, sinL0, cosL0, sinLon0, cosLon0, view) {
-            // entirely on the far side: nothing to draw
-            const facing = shape.center[0] * view[0] + shape.center[1] * view[1] + shape.center[2] * view[2];
-            if (facing < -shape.reach) return false;
-            // a shape with no point facing us is left out, or its outline squashed onto the
-            // globe's edge could fill the whole disc (Antarctica seen from above)
-            let any = false;
-            for (const pts of shape.rings) {
-                for (let i = 0; i < pts.length && !any; i += 4) {
-                    if (sinL0 * pts[i + 2] + cosL0 * pts[i + 3] * (pts[i + 1] * cosLon0 + pts[i] * sinLon0) > 0) any = true;
-                }
-            }
-            if (!any) return false;
-            for (const pts of shape.rings) {
-                for (let i = 0; i < pts.length; i += 4) {
-                    const sl = pts[i], cl = pts[i + 1], sp = pts[i + 2], cp = pts[i + 3];
-                    const sinLam = sl * cosLon0 - cl * sinLon0;
-                    const cosLam = cl * cosLon0 + sl * sinLon0;
-                    let x = cp * sinLam;
-                    let y = cosL0 * sp - sinL0 * cp * cosLam;
-                    if (sinL0 * sp + cosL0 * cp * cosLam <= 0) {
-                        const d = Math.hypot(x, y) || 1;
-                        x /= d;
-                        y /= d;
-                    }
-                    if (i === 0) ctx.moveTo(cx + x * r, cy - y * r);
-                    else ctx.lineTo(cx + x * r, cy - y * r);
-                }
-                ctx.closePath();
-            }
-            return any;
-        }
-
-        // The glow and the ocean never change, so they're painted once per size and copied in
-        let backdrop = null;
-        function paintBackdrop(w, h, cx, cy, r) {
-            const dpr = canvas.width / w;
-            backdrop = document.createElement('canvas');
-            backdrop.width = canvas.width;
-            backdrop.height = canvas.height;
-            const b = backdrop.getContext('2d');
-            b.setTransform(dpr, 0, 0, dpr, 0, 0);
-            const glow = b.createRadialGradient(cx, cy, r * 0.9, cx, cy, r * 1.25);
-            glow.addColorStop(0, 'rgba(125, 211, 252, 0.25)');
-            glow.addColorStop(1, 'rgba(125, 211, 252, 0)');
-            b.fillStyle = glow;
-            b.fillRect(0, 0, w, h);
-            const ocean = b.createRadialGradient(cx - r * 0.3, cy - r * 0.3, r * 0.1, cx, cy, r);
-            ocean.addColorStop(0, '#12305a');
-            ocean.addColorStop(1, '#071429');
-            b.beginPath();
-            b.arc(cx, cy, r, 0, Math.PI * 2);
-            b.fillStyle = ocean;
-            b.fill();
-        }
-
-        function draw() {
-            const w = canvas.clientWidth;
-            const h = canvas.clientHeight;
-            const r = Math.min(w, h) / 2 - 14;
-            const cx = w / 2;
-            const cy = h / 2 - 6;
-            if (!backdrop || backdrop.width !== canvas.width || backdrop.height !== canvas.height) paintBackdrop(w, h, cx, cy, r);
-            ctx.save();
-            ctx.setTransform(1, 0, 0, 1, 0, 0);
-            ctx.clearRect(0, 0, canvas.width, canvas.height);
-            ctx.drawImage(backdrop, 0, 0);
-            ctx.restore();
-
-            if (shapes) {
-                ctx.save();
-                ctx.beginPath();
-                ctx.arc(cx, cy, r, 0, Math.PI * 2);
-                ctx.clip();
-                ctx.lineWidth = 0.6;
-                const sinL0 = Math.sin(lat0 * RAD), cosL0 = Math.cos(lat0 * RAD);
-                const sinLon0 = Math.sin(lon0 * RAD), cosLon0 = Math.cos(lon0 * RAD);
-                const view = [cosL0 * cosLon0, cosL0 * sinLon0, sinL0];
-                for (const group of shapes) {
-                    ctx.beginPath();
-                    let any = false;
-                    for (const shape of group.shapes) {
-                        if (traceShape(shape, cx, cy, r, sinL0, cosL0, sinLon0, cosLon0, view)) any = true;
-                    }
-                    if (!any) continue;
-                    ctx.fillStyle = group.fill;
-                    ctx.fill('evenodd');
-                    ctx.strokeStyle = group.stroke;
-                    ctx.stroke();
-                }
-                ctx.restore();
-            }
-
-            ctx.beginPath();
-            ctx.arc(cx, cy, r, 0, Math.PI * 2);
-            ctx.strokeStyle = 'rgba(125, 211, 252, 0.45)';
-            ctx.lineWidth = 1;
-            ctx.stroke();
-        }
-
-        // About 30 turns a second. Waiting on a timer lets the browser rest in between.
-        function queue() {
-            if (queued) return;
-            queued = true;
-            setTimeout(() => requestAnimationFrame(frame), 25);
-        }
-
-        function frame() {
-            queued = false;
-            if (!running) return;
-            lon0 -= 0.25;
-            draw();
-            queue();
-        }
-
-        function updateRunning() {
-            running = !reduceMotion && visible && !document.hidden && !$('globeDialog').open;
-            if (running) queue();
-        }
-
-        size();
-        draw();
-        new ResizeObserver(() => { size(); draw(); }).observe(canvas);
-        new IntersectionObserver((entries) => {
-            visible = entries[0].isIntersecting;
-            updateRunning();
-        }).observe(canvas);
-        document.addEventListener('visibilitychange', updateRunning);
-        $('globeDialog').addEventListener('close', updateRunning);
-        $('globeOpen').addEventListener('click', updateRunning);
-
-        const loadMap = () => loadGeo().then((g) => {
-            const visitedCountries = g.countries.filter(isVisited);
-            shapes = [
-                { fill: 'rgba(125, 211, 252, 0.16)', stroke: 'rgba(125, 211, 252, 0.35)', shapes: prepare(g.countries.filter((f) => !isVisited(f))) },
-                { fill: VISITED_FILL, stroke: 'rgba(125, 211, 252, 0.35)', shapes: prepare(visitedCountries) },
-                { fill: VISITED_FILL, stroke: 'rgba(4, 18, 31, 0.6)', shapes: prepare(g.states.filter(isVisited)) },
-            ];
-            draw();
-            updateRunning();
-        }).catch(() => {});
-        loadMap();
-        $('globeOpen').addEventListener('click', () => { if (!shapes) loadMap(); }); // the first try failed
     }
 
     let globe = null;
     let selected = null;
 
     function selectPlace(name) {
+        const place = places.find(p => p.name === name);
+        if (!place) return;
         selected = name;
-        const place = places.find((p) => p.name === name);
-        document.querySelectorAll('#globeChips .chip').forEach((chip) => {
-            chip.setAttribute('aria-pressed', String(chip.dataset.place === name));
-        });
-
         const panel = $('globeSelected');
         panel.replaceChildren();
-        panel.appendChild(el('strong', null, name));
+
         const bits = [place.type === 'state' ? 'US state' : 'Country', place.year].filter(Boolean).join(' · ');
-        panel.appendChild(el('span', null, bits));
-        if (place.note) {
-            panel.appendChild(el('br'));
-            panel.appendChild(el('span', null, place.note));
-        }
+        panel.appendChild(el('span', null, [name, place.note || bits].join(' · ')));
 
         if (globe) {
             globe.controls().autoRotate = false;
@@ -624,14 +381,22 @@
         return url;
     }
 
-    const globeDialog = $('globeDialog');
+    const globeCard = $('globeCard');
     const globeStage = $('globeStage');
     const globeLoading = $('globeLoading');
+    globeStage.addEventListener('keydown', event => {
+        if (!places.length || !['ArrowLeft', 'ArrowRight'].includes(event.key)) return;
+        event.preventDefault();
+        const step = event.key === 'ArrowRight' ? 1 : -1;
+        const current = places.findIndex(place => place.name === selected);
+        const start = current < 0 && step < 0 ? 0 : current;
+        selectPlace(places[(start + step + places.length) % places.length].name);
+    });
     let textureUrl = null; // the painted map, kept (a couple of MB) so reopening is quicker
 
     // One resize watcher for the page's lifetime; it sizes whichever globe is showing
     new ResizeObserver(() => {
-        if (globe && globeDialog.open) globe.width(globeStage.clientWidth).height(globeStage.clientHeight);
+        if (globe && !globeCard.hidden) globe.width(globeStage.clientWidth).height(globeStage.clientHeight);
     }).observe(globeStage);
 
     function showGlobeMessage(text) {
@@ -639,14 +404,14 @@
         globeStage.replaceChildren(globeLoading);
     }
 
+    let globeVisible = false;
     async function openGlobe() {
-        globeDialog.showModal();
         if (globe) return;
         showGlobeMessage('Loading the globe…');
 
         try {
             const [geo] = await Promise.all([loadGeo(), loadScript('vendor/globe.gl.min.js')]);
-            if (!globeDialog.open || globe) return; // closed while it was loading
+            if (!globeVisible || globeCard.hidden || globe) return; // closed while it was loading
             // Only the visited places are 3D shapes; everything else is painted onto the globe's image.
             const visited = geo.countries.concat(geo.states).filter(isVisited);
             const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -674,13 +439,15 @@
             globe.renderer().setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
 
             const controls = globe.controls();
+            controls.enableZoom = false;
             controls.autoRotate = !reduceMotion;
             controls.autoRotateSpeed = 0.5;
             controls.addEventListener('start', () => { controls.autoRotate = false; });
-            globe.pointOfView({ lat: 34, lng: -98, altitude: 2.3 });
+            globe.pointOfView({ lat: 34, lng: -98, altitude: 1.65 });
             globeLoading.remove();
+            if (selected) selectPlace(selected);
         } catch (err) {
-            showGlobeMessage("The 3D globe couldn't load in this browser. The places are listed beside it.");
+            showGlobeMessage("The 3D globe couldn't load in this browser. Please try again later.");
         }
     }
 
@@ -696,13 +463,17 @@
         showGlobeMessage('Loading the globe…');
     }
 
-    $('globeOpen').addEventListener('click', openGlobe);
-    globeDialog.addEventListener('close', releaseGlobe);
+    // Only run WebGL while the travel panel is visible.
+    new IntersectionObserver(([entry]) => {
+        globeVisible = entry.isIntersecting;
+        if (globeVisible) openGlobe();
+        else releaseGlobe();
+    }).observe(globeCard);
 
     fetch('data/places.json', { cache: 'no-cache' })
         .then((r) => r.json())
         .then(renderPlaces)
-        .catch(() => { $('globeMeta').textContent = ''; });
+        .catch(() => { $('globePanelMeta').textContent = 'Places unavailable'; });
 
     /* ------------------------------------------------------------------ */
     /* Listening: daily Spotify snapshot (data/spotify.json)               */
@@ -724,7 +495,7 @@
         $('npStatus').textContent = status;
         $('npTrack').textContent = track || '';
         $('npArtist').textContent = artist || '';
-        $('npArt').style.backgroundImage = art ? `url("${art.replace(/"/g, '%22')}")` : '';
+        $('npArt').style.backgroundImage = art && !navigator.connection?.saveData ? `url("${art.replace(/"/g, '%22')}")` : '';
     }
 
     function renderTopList(list, items, kind) {
@@ -776,10 +547,10 @@
     }
 
     // These three files are tiny, so they load right away and the page keeps its height while a menu link glides
-    fetch('data/spotify.json', { cache: 'no-cache' })
+    whenNear($('about'), () => fetch('data/spotify.json', { cache: 'no-cache' })
         .then((r) => (r.ok ? r.json() : null))
         .catch(() => null)
-        .then(renderListening);
+        .then(renderListening));
 
     /* ------------------------------------------------------------------ */
     /* Building with AI: past 30 days of tokens (data/tokens.json)         */
@@ -816,9 +587,11 @@
         if (!total) return;
         $('ghTotal').textContent = total.toLocaleString();
         $('ghCard').hidden = false;
+        if (location.hash === '#ghCard') $('ghCard').scrollIntoView({behavior:'instant'});
     }
 
     // Each card stays hidden if its data can't be loaded
+    if (!$('ghCard')) return;
     [['github', renderContributions], ['tokens', renderTokens]].forEach(([name, render]) => {
         fetch(`data/${name}.json`, { cache: 'no-cache' })
             .then((r) => (r.ok ? r.json() : Promise.reject(r.status)))

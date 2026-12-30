@@ -1,0 +1,4 @@
+body { background:radial-gradient(ellipse at 55% 0,#223655,transparent 70%),#080f20; min-height:100vh }
+main.container { padding-inline:16px; padding-block:clamp(96px,14vh,160px) 36px }
+h1 { font:700 clamp(32px,5vw,52px)/1.2 "Space Grotesk",sans-serif; text-align:center }
+header a, #standaloneCabin > a { color:var(--accent) }
