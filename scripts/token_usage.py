@@ -207,7 +207,8 @@ def same_data(a, b):
 
 
 def gh(*args, payload=None):
-    result = subprocess.run(["gh", *args], input=payload, capture_output=True, text=True)
+    flags = subprocess.CREATE_NO_WINDOW if os.name == "nt" else 0
+    result = subprocess.run(["gh", *args], input=payload, capture_output=True, text=True, creationflags=flags)
     return result.returncode, result.stdout, result.stderr
 
 
