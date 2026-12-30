@@ -36,7 +36,7 @@ html:has(dialog[open]) { overflow:hidden }
 .hq-body { padding:16px 22px; font-size:15px; line-height:1.5 }
 .hq-body .project-tags { margin:12px 0 18px }
 .hq-body .demo-caption { margin-top:8px }
-.lodge { display:grid; grid-template-columns:56% minmax(0,1fr); max-width:1140px; margin:26px auto; box-shadow:0 18px 48px #04091242 }
+.lodge { display:grid; grid-template-columns:56% minmax(0,1fr); max-width:1140px; margin:26px auto; scroll-margin-top:60px; box-shadow:0 18px 48px #04091242 }
 .scene { position:relative; align-self:center }
 .scene img:first-child { width:100%; height:auto; display:block }
 .little-pip { position:absolute; width:16%; left:53%; top:72% }
@@ -57,7 +57,6 @@ html:has(dialog[open]) { overflow:hidden }
 #spots [data-object=books]::before,#spots [data-object=music]::before { left:0; transform:none }
 #spots button:focus-visible::before { visibility:visible }
 @media(hover:hover) { #spots button:hover::before { visibility:visible } }
-.lodge { scroll-margin-top:60px }
 #roomTabs { position:relative; display:none }
 .room-info {
     align-self:center; height:clamp(354px,32vw,374px); min-width:0; overflow:auto;
@@ -98,10 +97,10 @@ html:has(dialog[open]) { overflow:hidden }
 #bookDetail .book-caption { gap:3px }
 
 
-#globeCard .globe-stage { height:218px; min-height:0; border-radius:0 }
+#globeCard .globe-stage { height:244px; min-height:0; border-radius:0 }
 #globeCard .globe-panel { display:grid; grid-template-columns:1fr auto; gap:6px 10px; padding:10px 18px; border:none; align-items:center }
 #globeCard h3 { font-size:20px }
-#globeCard .globe-selected { grid-column:1/-1; min-height:0; padding:0; border:none; background:none; font-size:13px }
+#globeCard .globe-selected { grid-column:1/-1; min-height:0; padding:0; border:none; background:none; font-size:13px; line-height:1.35 }
 @media(max-width:850px) {
     .lodge { display:block; max-width:540px }
     #roomTabs { display:flex; gap:8px; overflow:auto; padding:12px 14px 4px }
@@ -109,7 +108,6 @@ html:has(dialog[open]) { overflow:hidden }
     #roomTabs [aria-pressed=true] { color:#8ff7ff; border-color:#8ff7ff }
     .room-info { height:370px }
     .room-info .log-card { padding:14px }
-    #globeCard .globe-stage { height:198px }
     .briefs { grid-template-columns:1fr; gap:14px }
 }
 @media(max-width:600px) {
@@ -150,12 +148,10 @@ html:has(dialog[open]) { overflow:hidden }
 }
 
 #globeCard .log-meta { font-size:12px }
-#globeCard .globe-selected { line-height:1.35 }
 #bookDetail .book-notes { scrollbar-width:thin; scrollbar-color:#7cadaf #10233a }
 #bookDetail .book-notes p { line-height:1.4 }
 @media (max-width:360px) {
     #globeCard .globe-panel { padding:8px 12px }
-    #globeCard .globe-stage { height:182px }
     #globeCard h3 { font-size:17px }
 }
 
@@ -163,7 +159,6 @@ html:has(dialog[open]) { overflow:hidden }
 #home .quote i { text-wrap:balance; margin:0 }
 #home .quote i + i { display:block; margin-top:4px; font-style:normal; font-weight:600 }
 #home .quote-note { display:block; margin:2px 0 0 }
-#globeCard .globe-stage { height:244px }
 @media(max-width:600px) { #globeCard .globe-stage { height:220px } }
 
 @media(min-width:1024px) { #home .quote { width:min(60vw,650px); font-size:13px } }
@@ -228,3 +223,6 @@ html:has(dialog[open]) { overflow:hidden }
 .day #copyEmail:is(:hover,:focus-visible):not([hidden]) { background:#cff3ff }
 
 .day #contact h2 { color:#10334e }
+
+/* Skip off-screen layout/paint work for the bottom mountain scene until scrolled near. */
+#contact { content-visibility:auto; contain-intrinsic-size:auto 480px }

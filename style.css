@@ -21,7 +21,6 @@
     --accent: #83e5ed;
     --header-bg: rgba(6, 14, 30, 0.96);
     --menu-bg: rgba(6, 14, 30, 0.98);
-    --hero-fade: rgba(125, 211, 252, 0.1);
     --horizon: rgba(125, 211, 252, 0.7);
     --horizon-glow: rgba(125, 211, 252, 0.3);
     --section-bg: #0c1b32;
@@ -2582,14 +2581,6 @@ a.log-meta:hover {
     vertical-align: 2px;
 }
 
-/* Secondary link (code) beside a side project's name */
-.side-list a.side-code {
-    margin-left: 10px;
-    color: var(--muted);
-    font-size: 14px;
-    font-weight: 500;
-}
-
 /* ---------- Project demos (demos.js) ---------- */
 /* Wide screens: one project per row, text on the left and its demo on the right */
 @media (min-width: 900px) {
@@ -3111,7 +3102,7 @@ a.log-meta:hover {
 
 
 /* Light catches the top edge of each ice panel. */
-:is(.project-card, .log-card, .edu, .side-projects) {
+:is(.project-card, .log-card, .edu) {
     background: linear-gradient(145deg, #18345288, transparent 58%), var(--card-bg);
     border: 1px solid #345270;
     border-radius: 20px;
@@ -3119,7 +3110,7 @@ a.log-meta:hover {
     transition: border-color .25s, box-shadow .25s;
 }
 
-:is(.project-card, .log-card, .edu, .side-projects):is(:hover, :focus-within) {
+:is(.project-card, .log-card, .edu):is(:hover, :focus-within) {
     border-color: #65b5c9;
     box-shadow: inset 0 1px #c4f4ff21, 0 10px 32px #00112555;
 }
@@ -3138,7 +3129,6 @@ a.log-meta:hover {
 /* Featured work and interactive previews */
 .project-card { scroll-margin-top: calc(var(--header-h, 64px) + 16px); }
 #experience .edu { margin-top: 42px; }
-#experience .quote { margin: 32px auto 0; }
 .project-img.is-demo {
     background: radial-gradient(ellipse at 80% 0, #123150, transparent 72%), #071427;
     border-top: 1px solid #30526c;

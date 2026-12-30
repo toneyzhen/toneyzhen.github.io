@@ -43,17 +43,6 @@
         });
     });
 
-    function whenNear(element, callback) {
-        if (!('IntersectionObserver' in window)) return callback();
-        const io = new IntersectionObserver((entries) => {
-            if (entries.some((e) => e.isIntersecting)) {
-                io.disconnect();
-                callback();
-            }
-        }, { rootMargin: '400px' });
-        io.observe(element);
-    }
-
     // Load hidden cabin panels only when a visitor opens them.
     function whenShown(element, callback) {
         if (!element) return;
