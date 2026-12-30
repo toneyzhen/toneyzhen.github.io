@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Draw a digit | Toney Zhen</title>
+    <meta name="description" content="Draw a number and watch a small neural network classify it in your browser.">
+    <link rel="icon" href="images/tz.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="style.css?v=41">
+    <link rel="stylesheet" href="case.css">
+    <link rel="stylesheet" href="arctic.css?v=3">
+    <script src="arctic.js?v=2"></script>
+    <link rel="stylesheet" href="lab.css">
+    <link rel="stylesheet" href="interactions.css">
+</head>
+<body class="study">
+    <header>
+        <nav class="container">
+            <a class="logo" href="./">Toney Zhen</a>
+            <a href="./#projects">&larr; Projects</a>
+        <button class="sky-switch" type="button" aria-label="Switch to daylight" title="Switch to daylight" hidden>
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 14A9 9 0 0 1 10 3.2 9 9 0 1 0 20.8 14Z"/></svg>
+                </button>
+        </nav>
+    </header>
+    <main class="container">
+
+        <small>Interactive lab &nbsp; / &nbsp; Neural networks</small>
+        <h1>What does a network see?</h1>
+        <p>Draw one digit from 0 to 9, or try a sample. Watch a small neural network turn 64 pixel values into a prediction as you draw. Your drawing stays in this browser.</p>
+        <div class="lab digit-lab">
+            <div>
+                <h2 id="prediction" role="status">Loading model&hellip;</h2>
+                <canvas id="pad" width="256" height="256" aria-label="Draw a digit here or choose a sample below"></canvas>
+                <button id="clear">Clear drawing</button>
+            </div>
+            <div class="layers">
+                <h3>8 &times; 8 input</h3>
+                <div id="pixels" aria-hidden="true"></div>
+                <h3>40 hidden units</h3>
+                <div id="hiddenUnits" aria-hidden="true"></div>
+                <p>Brighter cells show stronger activations.</p>
+            </div>
+            <div><h3>Output scores</h3><div class="scores" id="scores"></div></div>
+            <div class="choices" id="examples" aria-label="Try a sample digit"><strong>Samples</strong></div>
+        </div>
+        <div class="findings">
+            <div><h2>Inside the model</h2>
+                <p>A single hidden layer combines the pixels into 40 weighted sums. A ReLU keeps the positive values. The final layer uses softmax to distribute the score across ten digits. The browser runs those calculations in JavaScript.</p>
+            </div>
+            <div><h2>Try to fool it</h2>
+                <p id="accuracy"></p>
+                <p>The test set comes from the same collection as the training data. A thin stroke, a tilted 7 or a 4 with a closed top can behave differently here. A high score can still be wrong.</p>
+            </div>
+        </div>
+        <div class="study-links">
+            <a class="case-link" href="https://scikit-learn.org/stable/modules/generated/sklearn.datasets.load_digits.html">UCI digits via scikit-learn &rarr;</a>
+            <a class="case-link" href="scripts/train_digits.py">Training script &rarr;</a>
+        </div>
+        <script src="digits.js" defer></script>
+    </main>
+</body>
+</html>
