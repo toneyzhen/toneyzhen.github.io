@@ -267,3 +267,22 @@ if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
         resizeTimer = setTimeout(() => { render().catch(() => {}); }, 250);
     });
 })();
+
+(() => {
+    const button = document.getElementById('copyEmail');
+    const link = document.querySelector('#contact a[href^="mailto:"]');
+    const email = link.pathname;
+    const status = button.querySelector('[role="status"]');
+    let reset;
+    button.hidden = false;
+    button.addEventListener('click', async () => {
+        try {
+            await navigator.clipboard.writeText(email);
+            status.textContent = 'Email copied!';
+            clearTimeout(reset);
+            reset = setTimeout(() => { status.textContent = 'Copy email'; }, 2500);
+        } catch {
+            window.prompt('Copy this email address', email);
+        }
+    });
+})();

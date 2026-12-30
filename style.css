@@ -636,6 +636,27 @@ h2::after {
     position: relative;
 }
 
+#copyEmail:not([hidden]) {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin: 0 auto 12px;
+    min-height: 44px;
+    padding: 0 18px;
+    border: 1px solid currentColor;
+    border-radius: 24px;
+    background: #112240;
+    color: #bdeaff;
+    font: inherit;
+    cursor: pointer;
+}
+
+#copyEmail:hover, #copyEmail:focus-visible {
+    background: #20446b;
+    color: white;
+}
+
 /* The scene, back to front: far range, three mountains that are the contact links, mist, snowfield, penguin, ridge */
 .contact-scene {
     position: relative;
@@ -1532,8 +1553,8 @@ footer {
     container-type: inline-size;
     position: relative;
     aspect-ratio: 1000 / 640;
-    width: 94%;
-    max-width: 920px;
+    width: 86%;
+    max-width: 740px;
     margin: 44px auto 0;
 }
 
@@ -2658,7 +2679,7 @@ a.log-meta:hover {
 
 /* ---------- GitHub and Building with AI: side by side, one per row on narrow screens ---------- */
 .log-strips {
-    grid-column: 1 / -1;
+    margin-top: 25px;
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
     gap: 25px;
