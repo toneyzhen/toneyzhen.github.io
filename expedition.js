@@ -54,6 +54,19 @@
         io.observe(element);
     }
 
+    // Load hidden cabin panels only when a visitor opens them.
+    function whenShown(element, callback) {
+        if (!element) return;
+        if (!('IntersectionObserver' in window)) return callback();
+        const io = new IntersectionObserver((entries) => {
+            if (entries.some((e) => e.isIntersecting)) {
+                io.disconnect();
+                callback();
+            }
+        });
+        io.observe(element);
+    }
+
     /* ------------------------------------------------------------------ */
     /* Bookshelf                                                           */
     /* ------------------------------------------------------------------ */
@@ -251,10 +264,10 @@
         scene.addEventListener('pointercancel', end);
     })();
 
-    fetch('data/books.json', { cache: 'no-cache' })
+    whenShown($('bookshelf'), () => fetch('data/books.json', { cache: 'no-cache' })
         .then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
         .then(renderShelf)
-        .catch(() => renderShelf({}));
+        .catch(() => renderShelf({})));
 
     /* ------------------------------------------------------------------ */
     /* Globe                                                               */
@@ -404,13 +417,24 @@
         globeStage.replaceChildren(globeLoading);
     }
 
+    let placesPromise = null;
+    function loadPlaces() {
+        if (!placesPromise) {
+            placesPromise = fetch('data/places.json', { cache: 'no-cache' })
+                .then((r) => r.json())
+                .then(renderPlaces)
+                .catch(() => { $('globePanelMeta').textContent = 'Places unavailable'; });
+        }
+        return placesPromise;
+    }
+
     let globeVisible = false;
     async function openGlobe() {
         if (globe) return;
         showGlobeMessage('Loading the globe…');
 
         try {
-            const [geo] = await Promise.all([loadGeo(), loadScript('vendor/globe.gl.min.js')]);
+            const [, geo] = await Promise.all([loadPlaces(), loadGeo(), loadScript('vendor/globe.gl.min.js')]);
             if (!globeVisible || globeCard.hidden || globe) return; // closed while it was loading
             // Only the visited places are 3D shapes; everything else is painted onto the globe's image.
             const visited = geo.countries.concat(geo.states).filter(isVisited);
@@ -469,11 +493,6 @@
         if (globeVisible) openGlobe();
         else releaseGlobe();
     }).observe(globeCard);
-
-    fetch('data/places.json', { cache: 'no-cache' })
-        .then((r) => r.json())
-        .then(renderPlaces)
-        .catch(() => { $('globePanelMeta').textContent = 'Places unavailable'; });
 
     /* ------------------------------------------------------------------ */
     /* Listening: daily Spotify snapshot (data/spotify.json)               */
@@ -546,8 +565,8 @@
         renderTopList($('topTracks'), data && data.topTracks, 'tracks');
     }
 
-    // These three files are tiny, so they load right away and the page keeps its height while a menu link glides
-    whenNear($('about'), () => fetch('data/spotify.json', { cache: 'no-cache' })
+    // Only fetch Spotify and its remote album artwork once the record player opens.
+    whenShown($('musicCard'), () => fetch('data/spotify.json', { cache: 'no-cache' })
         .then((r) => (r.ok ? r.json() : null))
         .catch(() => null)
         .then(renderListening));

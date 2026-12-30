@@ -290,8 +290,14 @@ if (!navigator.connection?.saveData && !window.matchMedia('(prefers-reduced-moti
 
 // Load the two interactive sections independently. Direct links can skip the hero.
 (() => {
-    const projects = () => import('./demos.js?v=9');
-    const personal = () => import('./expedition.js?v=18');
+    const projects = () => import('./demos.js?v=10');
+    let personalLoaded = false;
+    const personal = () => {
+        if (personalLoaded) return;
+        personalLoaded = true;
+        import('./expedition.js?v=19');
+        import('./cabin.js?v=6');
+    };
     const near = (selector, start) => {
         if (!window.IntersectionObserver) return start();
         const observer = new IntersectionObserver(entries => {
@@ -311,6 +317,7 @@ if (!navigator.connection?.saveData && !window.matchMedia('(prefers-reduced-moti
         if (e.target.hash === '#projects') projects();
         if (e.target.hash === '#about') personal();
     });
+    document.getElementById('commands')?.addEventListener('click', personal, { once: true });
 })();
 
 // Animate each illustration once as it comes into view.

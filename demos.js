@@ -424,7 +424,7 @@
         const first = box.querySelector('img');
         tabbed(box, 'ToneyHQ screenshots', HQ_SHOTS.map(([name, file, alt, caption], i) => {
             const src = `images/toneyhq-${file}.webp`;
-            const img = i ? h('img', { src, alt, width: 1650, height: 1020, loading: 'lazy', decoding: 'async' }) : first;
+            const img = i ? h('img', { src, alt, width: 1200, height: 742, loading: 'lazy', decoding: 'async' }) : first;
             return [name, h('figure', {}, img, h('figcaption', { class: 'demo-caption' }, caption))];
         }));
         box.append(h('p', { class: 'demo-caption' }, 'Real screens with sample data.'));
