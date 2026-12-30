@@ -95,7 +95,7 @@
     }
     function scheduleStar() {
         meteor = setTimeout(() => {
-            if (!world.classList.contains('wish')) document.getElementById('moon').click();
+            if (!world.classList.contains('wish')) document.getElementById('moon').onclick(); // not click(): that would also close an open menu
             scheduleStar();
         }, 24000 + Math.random() * 32000);
     }

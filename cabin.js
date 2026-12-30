@@ -8,7 +8,7 @@ if (standalone) {
     const template = document.createElement('template');
     template.innerHTML = await response.text();
     standalone.replaceChildren(template.content.querySelector('.lodge'));
-    import('./expedition.js?v=20');
+    import('./expedition.js?v=21');
 }
 
 const board = document.querySelector('.chess');

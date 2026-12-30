@@ -292,9 +292,7 @@
         const states = places.filter((p) => p.type === 'state');
         const countries = places.filter((p) => p.type === 'country');
         const countryCount = countries.length + (states.length ? 1 : 0);
-        const meta = `${states.length} states · ${countryCount} countries`;
-        $('globePanelMeta').textContent = meta;
-
+        $('globePanelMeta').textContent = `${states.length} states · ${countryCount} countries`;
     }
 
     let globe = null;
@@ -410,9 +408,12 @@
     function loadPlaces() {
         if (!placesPromise) {
             placesPromise = fetch('data/places.json', { cache: 'no-cache' })
-                .then((r) => r.json())
+                .then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
                 .then(renderPlaces)
-                .catch(() => { $('globePanelMeta').textContent = 'Places unavailable'; });
+                .catch(() => {
+                    placesPromise = null; // so reopening the globe tries again
+                    $('globePanelMeta').textContent = 'Places unavailable';
+                });
         }
         return placesPromise;
     }

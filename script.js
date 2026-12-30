@@ -186,13 +186,12 @@ if (!navigator.connection?.saveData && !window.matchMedia('(prefers-reduced-moti
             const canvas = document.createElement('canvas');
             canvas.width = Math.floor(viewport.width * dpr);
             canvas.height = Math.floor(viewport.height * dpr);
-            canvas.setAttribute('aria-hidden', 'true');
+            canvas.setAttribute('role', 'img');
+            canvas.setAttribute('aria-label', `Resume page ${n} of ${doc.numPages}`);
             await page.render({ canvas, canvasContext: canvas.getContext('2d'), viewport, transform: dpr === 1 ? null : [dpr, 0, 0, dpr, 0, 0] }).promise;
 
             const wrap = document.createElement('div');
             wrap.className = 'resume-page';
-            wrap.setAttribute('role', 'img');
-            wrap.setAttribute('aria-label', `Resume page ${n} of ${doc.numPages}`);
             wrap.appendChild(canvas);
 
             // keep the PDF's own links clickable
@@ -291,12 +290,9 @@ if (!navigator.connection?.saveData && !window.matchMedia('(prefers-reduced-moti
 // Load the two interactive sections independently. Direct links can skip the hero.
 (() => {
     const projects = () => import('./demos.js?v=10');
-    let personalLoaded = false;
     const personal = () => {
-        if (personalLoaded) return;
-        personalLoaded = true;
-        import('./expedition.js?v=20');
-        import('./cabin.js?v=7');
+        import('./expedition.js?v=21');
+        import('./cabin.js?v=8');
     };
     const near = (selector, start) => {
         if (!window.IntersectionObserver) return start();
@@ -309,15 +305,14 @@ if (!navigator.connection?.saveData && !window.matchMedia('(prefers-reduced-moti
     };
     near('[data-demo]', projects);
     near('#project-vlm, #sideWork, .log-strips, #about', personal);
-    if (location.hash) {
+    // Any jump to a section, from the menu, the search box or a shared link, needs both ready.
+    const jump = () => {
+        if (!location.hash) return;
         projects();
         personal();
-    }
-    document.querySelector('#navMenu').addEventListener('click', e => {
-        if (e.target.hash === '#projects') projects();
-        if (e.target.hash === '#about') personal();
-    });
-    document.getElementById('commands')?.addEventListener('click', personal, { once: true });
+    };
+    jump();
+    window.addEventListener('hashchange', jump);
 })();
 
 // Animate each illustration once as it comes into view.
