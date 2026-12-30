@@ -1,17 +1,13 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 120" preserveAspectRatio="none">
 <style>
  #day:target ~ .structure .windows { fill: #67a2bd; }
- #day:target ~ .structure .glow { opacity: 0; }
  @media (prefers-reduced-motion: no-preference) {
     .signal { animation: pulse 3s ease-in-out infinite; }
-    .smoke { animation: drift 7s ease-in-out infinite alternate; }
     @keyframes pulse { 0%,100% { opacity: .2 } 45% { opacity: 1 } }
-    @keyframes drift { to { transform: translate(5px,-5px) skewX(-8deg); opacity: .38 } }
  }
 </style>
 <g id="day"/>
 <defs>
- <radialGradient id="light"><stop stop-color="#ffce77" stop-opacity=".55"/><stop offset="1" stop-color="#ffce77" stop-opacity="0"/></radialGradient>
  <path id="fir" d="M0 0-9 22-5 21-16 38-9 36-19 53H19L9 36 16 38 5 21 9 22Z" fill="#19456b" stroke="#729bc3" stroke-width="1"/>
  <g id="forest">
    <use href="#fir" transform="translate(0 56) scale(.85)"/>
