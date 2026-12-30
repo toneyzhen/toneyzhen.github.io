@@ -25,10 +25,6 @@ nav.container { gap: clamp(12px, 2vw, 30px); }
 }
 .day .sky-switch svg:first-child, html:not(.day) .sky-switch svg:last-child { display: none; }
 .study nav a:nth-child(2) { margin-left: auto; }
-@media (max-width: 899px) {
-    .side-projects { --side-pad: 22px; }
-    .side-projects summary { column-gap: 8px; }
-}
 @media (max-width: 850px) {
     nav.container { gap: 8px; }
     nav ul { gap: 12px; font-size: 14px; }
@@ -42,9 +38,7 @@ nav.container { gap: clamp(12px, 2vw, 30px); }
 @media (max-width: 380px) {
     nav.container { padding-inline: 12px; gap: 4px; }
     .tools { gap: 0; }
-    .side-projects { --side-pad: 18px; }
     .project-content { padding-inline: 18px; }
-    .side-label { font-size: 16px; }
 }
 
 /* The two targets follow the illustration's 800 by 620 coordinate system. */
@@ -235,7 +229,7 @@ nav.container { gap: clamp(12px, 2vw, 30px); }
 
 .day .hero-content h1 span, .day .study small, .day .outcome strong, .day .case-link { color: #056976; }
 .day .intro-text .hero-status { background: #f6fcffbb; }
-.day :is(.project-card,.log-card,.side-projects,.edu,.edu-item,.pipeline details) {
+.day :is(.project-card,.log-card,.edu,.edu-item,.pipeline details) {
     background: var(--card-bg);
     border-color: #b2cfe1;
     box-shadow: 0 8px 24px #1649650c;
@@ -257,7 +251,7 @@ nav.container { gap: clamp(12px, 2vw, 30px); }
     --chip-text: #bae6fd;
     color: var(--text);
 }
-.day :is(.project-card, .log-card, .edu, .side-projects):hover { border-color: #5686a2; }
+.day :is(.project-card, .log-card, .edu):hover { border-color: #5686a2; }
 .day :is(#home,#projects,#experience,#about,header) :focus-visible { outline-color: #147092; }
 .day .project-img :focus-visible { outline-color: #86fadd; }
 .day .study .pipeline details { background: #f8fdff; }
@@ -265,9 +259,8 @@ nav.container { gap: clamp(12px, 2vw, 30px); }
 .day .study .next-study small { color: #056976; }
 
 .day .project-metrics strong { color: #046557; }
-.day .top-tabs button[aria-selected="true"], .day .log-button { color: white; }
+.day .top-tabs button[aria-selected="true"] { color: white; }
 .day .nav-resume-btn { color: #e5f7ff; }
-.day #about .globe-cta { color: #edfaff; background: #10283c; }
 .day .edu-leg > :first-child::after { filter: brightness(.6); }
 .day .shots .demo-tabs button[aria-pressed="false"]:hover { background: #deeff9; }
 @media (min-width: 769px) {

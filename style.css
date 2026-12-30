@@ -1,14 +1,14 @@
 @font-face {
     font-family: Inter;
-    src: url("fonts/inter.woff2") format("woff2");
-    font-weight: 100 900;
+    src: url("fonts/inter.woff2?v=2") format("woff2");
+    font-weight: 400 700;
     font-display: swap;
 }
 
 @font-face {
     font-family: 'Space Grotesk';
-    src: url("fonts/space-grotesk.woff2") format("woff2");
-    font-weight: 300 700;
+    src: url("fonts/space-grotesk.woff2?v=2") format("woff2");
+    font-weight: 500 700;
     font-display: swap;
 }
 
@@ -429,7 +429,7 @@ main section:not(.hero):not(.hero + section) {
 /* Section titles: the only near-white text on the page, with an accent bar underneath */
 h2 {
     font-size: 44px;
-    font-weight: 800;
+    font-weight: 700;
     letter-spacing: -0.01em;
     text-align: center;
     margin-bottom: 34px;
@@ -1612,13 +1612,6 @@ footer {
 .board-year span:nth-child(3) { background: #8fd0f2; transform: rotate(-2deg); }
 .board-year span:nth-child(4) { background: #14406b; color: #f4f8fc; transform: translateY(2%) rotate(4deg); }
 
-.log-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
-    gap: 25px;
-    align-items: stretch; /* the three cards share one height */
-}
-
 .log-card {
     background: var(--card-bg);
     border: 2px solid var(--ice-border);
@@ -1679,29 +1672,8 @@ a.log-meta:hover {
     letter-spacing: 0.08em;
 }
 
-.log-button {
-    display: inline-block;
-    padding: 9px 18px;
-    border-radius: 50px;
-    border: 2px solid var(--accent);
-    background: var(--accent);
-    color: #04121f;
-    font: inherit;
-    font-size: 14px;
-    font-weight: 600;
-    text-decoration: none;
-    cursor: pointer;
-    transition: transform 0.2s;
-}
-
-.log-button:hover {
-    transform: translateY(-2px);
-}
-
-.log-button:focus-visible,
 .log-dialog button:focus-visible,
-.shelf-book:focus-visible,
-.globe-preview:focus-visible {
+.shelf-book:focus-visible {
     outline: 2px solid var(--accent);
     outline-offset: 3px;
 }
@@ -1790,58 +1762,6 @@ a.log-meta:hover {
     border-radius: 3px;
     background: linear-gradient(180deg, #cfefff 0%, #7dd3fc 45%, #3b82b8 100%);
     box-shadow: 0 6px 14px rgba(125, 211, 252, 0.18);
-}
-
-/* Globe preview */
-.globe-preview {
-    position: relative;
-    display: block;
-    flex: 1;
-    width: 100%;
-    height: auto;
-    min-height: 230px;
-    padding: 0;
-    border: none;
-    background: none;
-    cursor: pointer;
-    border-radius: 12px;
-}
-
-.globe-preview canvas {
-    display: block;
-    width: 100%;
-    height: 100%;
-}
-
-.globe-cta {
-    position: absolute;
-    left: 50%;
-    bottom: 8px;
-    transform: translateX(-50%);
-    padding: 6px 14px;
-    border-radius: 50px;
-    background: rgba(6, 14, 30, 0.75);
-    border: 1px solid var(--ice-border);
-    color: var(--accent);
-    font-size: 13px;
-    font-weight: 600;
-    white-space: nowrap;
-    transition: border-color 0.2s;
-}
-
-.globe-preview:hover .globe-cta {
-    border-color: var(--accent);
-}
-
-.place-list {
-    color: var(--muted);
-    font-size: 14px;
-    line-height: 1.7;
-}
-
-.place-list strong {
-    color: var(--text);
-    font-weight: 600;
 }
 
 /* Listening */
@@ -2027,29 +1947,7 @@ a.log-meta:hover {
     from { opacity: 0; transform: translateY(16px) scale(0.98); }
 }
 
-.dialog-close {
-    position: absolute;
-    top: 10px;
-    right: 12px;
-    z-index: 5;
-    width: 38px;
-    height: 38px;
-    border-radius: 50%;
-    border: 1px solid var(--ice-border);
-    background: rgba(6, 14, 30, 0.8);
-    color: var(--text);
-    font-size: 24px;
-    line-height: 1;
-    cursor: pointer;
-}
-
 /* 3D book viewer */
-.book-dialog {
-    width: 640px;
-    padding: 36px 24px 26px;
-    overflow-y: auto;
-}
-
 .book-stage {
     display: flex;
     align-items: center;
@@ -2285,25 +2183,7 @@ a.log-meta:hover {
     white-space: pre-line;
 }
 
-.book-actions {
-    display: flex;
-    gap: 10px;
-    margin: 8px 0 4px;
-    flex-wrap: wrap;
-    justify-content: center;
-}
-
 /* 3D globe */
-.globe-dialog {
-    width: 1100px;
-    height: min(720px, calc(100vh - 32px));
-}
-
-.globe-dialog[open] {
-    display: grid;
-    grid-template-columns: 1fr 290px;
-}
-
 .globe-stage {
     position: relative;
     min-width: 0;
@@ -2359,42 +2239,6 @@ a.log-meta:hover {
     font-size: 14px;
 }
 
-.chip-group + .chip-group {
-    margin-top: 14px;
-}
-
-.chip-group h4 {
-    color: var(--faint);
-    font-size: 12px;
-    font-weight: 600;
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-    margin-bottom: 8px;
-}
-
-.chips {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px;
-}
-
-.chip {
-    padding: 5px 12px;
-    border-radius: 20px;
-    border: 1px solid var(--ice-border);
-    background: var(--chip-bg);
-    color: var(--chip-text);
-    font: inherit;
-    font-size: 13px;
-    cursor: pointer;
-}
-
-.chip[aria-pressed="true"] {
-    background: #2dd4bf;
-    border-color: #2dd4bf;
-    color: #04121f;
-}
-
 .globe-tooltip {
     padding: 4px 10px;
     border-radius: 8px;
@@ -2405,20 +2249,11 @@ a.log-meta:hover {
 }
 
 @media (max-width: 768px) {
-    .globe-dialog[open] {
-        grid-template-columns: 1fr;
-        grid-template-rows: 1fr auto;
-    }
-
     .globe-panel {
         border-left: none;
         border-top: 1px solid var(--divider);
         max-height: 40vh;
         padding: 18px 16px;
-    }
-
-    .book-dialog {
-        padding: 40px 12px 22px;
     }
 
     .book-stage {
@@ -2721,143 +2556,6 @@ a.log-meta:hover {
 .shelf-free:focus-visible {
     border-bottom-color: var(--accent);
     outline: none;
-}
-
-/* ---------- Side projects: a plain list behind a toggle ---------- */
-.side-projects {
-    --side-pad: 28px;
-    margin-top: 24px;
-}
-
-/* A full-width bar the size of the project row, previewing what's inside */
-.side-projects summary {
-    display: grid;
-    grid-template-columns: auto 1fr auto;
-    align-items: center;
-    gap: 6px 16px;
-    cursor: pointer;
-    list-style: none;
-    padding: 16px var(--side-pad);
-    border-radius: 19px;
-    background: transparent;
-    transition: border-color 0.2s, background 0.2s, box-shadow 0.2s;
-}
-
-.side-projects summary:hover,
-.side-projects[open] summary {
-    border-color: var(--accent);
-    background: var(--chip-bg);
-    box-shadow: 0 0 18px var(--horizon-glow);
-}
-
-.side-projects summary::-webkit-details-marker {
-    display: none;
-}
-
-.side-label {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    color: var(--accent);
-    font-size: 18px;
-    font-weight: 700;
-}
-
-.side-names {
-    color: var(--muted);
-    font-size: 15px;
-    min-width: 0;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-}
-
-.side-projects summary::after {
-    content: "Show ▾";
-    content: "Show ▾" / "";
-    color: var(--accent);
-    font-size: 14px;
-    font-weight: 600;
-    white-space: nowrap;
-}
-
-.side-projects[open] summary::after {
-    content: "Hide ▴";
-    content: "Hide ▴" / "";
-}
-
-.side-projects summary:focus-visible {
-    outline: 2px solid var(--accent);
-    outline-offset: 3px;
-}
-
-/* Phones: the names go on their own line under the label */
-@media (max-width: 600px) {
-    .side-projects summary {
-        grid-template-columns: 1fr auto;
-    }
-
-    .side-names {
-        grid-column: 1 / -1;
-        grid-row: 2;
-        white-space: normal;
-    }
-}
-
-.side-count {
-    padding: 1px 9px;
-    border-radius: 20px;
-    background: var(--chip-bg);
-    color: var(--chip-text);
-    font-size: 13px;
-    font-weight: 600;
-}
-
-.side-list {
-    padding: 0 var(--side-pad);
-    list-style: none;
-    display: flex;
-    flex-direction: column;
-    margin-top: 0;
-    border-top: 1px solid var(--divider);
-}
-
-.side-list li {
-    padding: 14px 0;
-    border-bottom: 1px solid var(--divider);
-}
-
-.side-list a {
-    color: var(--text);
-    font-size: 16px;
-    font-weight: 600;
-    text-decoration: none;
-    border-bottom: 1px solid transparent;
-    transition: color 0.2s, border-color 0.2s;
-}
-
-.side-list a::after {
-    content: " ↗";
-    content: " ↗" / "";
-    color: var(--accent);
-}
-
-.side-list a:hover,
-.side-list a:focus-visible {
-    color: var(--accent);
-    border-bottom-color: var(--accent);
-    outline: none;
-}
-
-.side-list p {
-    margin-top: 4px;
-    color: var(--muted);
-    font-size: 14px;
-    line-height: 1.55;
-}
-
-.side-list .project-tags {
-    margin: 10px 0 14px;
 }
 
 /* ToneyHQ screenshots */
@@ -3466,20 +3164,4 @@ a.log-meta:hover {
 .project-img.is-demo > .demo-tabs button[aria-pressed="false"]:hover { background: #16324c; }
 @media (min-width: 900px) {
     .project-img.is-demo { border-top: 0; border-left: 1px solid #30526c; }
-}
-
-/* The bookshelf and music share a column, with travel and goals alongside. */
-@media (min-width: 760px) {
-    .log-grid {
-        grid-template-columns: minmax(0, 4fr) minmax(0, 5fr);
-        gap: 18px;
-    }
-    .log-grid .board { width: 97%; margin: auto; }
-    .log-grid .globe-preview { min-height: 210px; }
-    .log-grid .globe-preview canvas { position: absolute; inset: 0; }
-    .log-grid .shelf { justify-content: center; }
-}
-@media (max-width: 759px) {
-    .log-grid { grid-template-columns: minmax(0, 1fr); gap: 18px; }
-    .log-grid .board { margin-top: 10px; }
 }
