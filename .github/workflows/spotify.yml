@@ -33,14 +33,4 @@ jobs:
         run: python3 scripts/fetch_spotify.py data/spotify.json
 
       - name: Commit if the data changed
-        run: |
-          git add data/spotify.json
-          if git diff --cached --quiet; then
-            echo "No changes to commit"
-            exit 0
-          fi
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -m "Update listening snapshot from Spotify"
-          git pull --rebase
-          git push
+        run: sh scripts/commit_data.sh data/spotify.json "Update listening snapshot from Spotify"
