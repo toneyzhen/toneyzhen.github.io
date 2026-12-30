@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>AI RF Troubleshooting Assistant | Toney Zhen</title>
+    <meta name="description" content="The wireless tester already produces numerical measurements. Could a model diagnose faults directly from the plots an engineer sees? My team and I are building a troubleshooting assistant to find out.">
+    <link rel="icon" href="images/tz.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="style.css?v=41">
+    <link rel="stylesheet" href="case.css">
+    <link rel="stylesheet" href="arctic.css?v=3">
+    <script src="arctic.js?v=2"></script>
+    <link rel="stylesheet" href="lab.css">
+    <script src="demos.js?v=6" defer></script>
+    <script src="lab.js" defer></script>
+    <link rel="stylesheet" href="interactions.css">
+</head>
+<body class="study">
+    <header>
+        <nav class="container">
+            <a class="logo" href="./">Toney Zhen</a>
+            <a href="./#project-rf">&larr; Projects</a>
+        <button class="sky-switch" type="button" aria-label="Switch to daylight" title="Switch to daylight" hidden>
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 14A9 9 0 0 1 10 3.2 9 9 0 1 0 20.8 14Z"/></svg>
+                </button>
+        </nav>
+    </header>
+    <main class="container">
+        <div class="overview">
+            <div>
+                <small>Case study &nbsp; / &nbsp; Computer vision</small>
+                <h1>Diagnosing wireless faults from four plots</h1>
+                <p>The wireless tester already produces numerical measurements. Could a model diagnose faults directly from the plots an engineer sees? My team and I are building a troubleshooting assistant to find out.</p>
+                <p class="outcome"><strong>0.975</strong> macro-F1 on unseen signal types</p>
+            </div>
+            <figure><img class="figure" src="images/rf-faults.svg" alt="Bar chart of test F1 by fault: additive noise, phase noise and low signal power 1.000, compression 0.995, LO leakage 0.982, symbol clock error 0.979, IQ imbalance 0.867" width="640" height="380" loading="eager" decoding="async"></figure>
+        </div>
+        <div id="lab" class="lab" data-case="rf" hidden></div>
+        <div class="contribution">
+            <h2>My role</h2>
+            <p>I built a collection pipeline and live dashboard for a LitePoint tester. Together we collected more than 14,000 labeled plot images. I fine-tuned a multi-view ResNet-18 to identify seven types of signal faults and compared it with a random forest.</p>
+        </div>
+        <h2>System architecture</h2>
+        <p>Open a step to see how it works.</p>
+        <div class="pipeline">
+            <details><summary><small>01 &nbsp; Capture</small>LitePoint tester</summary><p>The tester records a signal and produces measurements and plots for the same capture.</p></details>
+<details><summary><small>02 &nbsp; Represent</small>Four plot views</summary><p>The image model gets four views of each capture. The baseline gets numerical measurements from the tester.</p></details>
+<details><summary><small>03 &nbsp; Classify</small>ResNet-18</summary><p>I fine-tuned the network to combine evidence across views. Each fault gets its own score.</p></details>
+<details><summary><small>04 &nbsp; Evaluate</small>771 captures</summary><p>I evaluated the models on signal types held out from training and averaged F1 across the seven faults.</p></details>
+
+        </div>
+        <div class="findings">
+            <div><h2>What the average hides</h2><p>The image model reached 0.975 macro-F1, compared with 0.940 for the random forest. Six faults scored at least 0.979. IQ imbalance scored 0.867, and the random forest actually did slightly better on that fault.</p></div>
+            <div><h2>What I'd test next</h2><p>I'd test whether adding the numerical measurements to the image model improves IQ imbalance detection without losing accuracy on the other faults.</p></div>
+        </div>
+        <div class="study-links">
+            <a class="case-link" href="./#project-rf">Compare models and hide individual plots &rarr;</a>
+            
+        </div>
+        <a class="next-study" href="vlm.html"><small>Next case study</small>When memory makes a model less accurate &rarr;</a>
+    </main>
+</body>
+</html>

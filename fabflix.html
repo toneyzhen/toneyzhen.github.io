@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>FabFlix MovieMart | Toney Zhen</title>
+    <meta name="description" content="FabFlix MovieMart lets people search a catalog of more than 20,000 movies, add titles to a cart and check out. The engineering challenge was keeping the store responsive as traffic increased.">
+    <link rel="icon" href="images/tz.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="style.css?v=41">
+    <link rel="stylesheet" href="case.css">
+    <link rel="stylesheet" href="arctic.css?v=3">
+    <script src="arctic.js?v=2"></script>
+    <link rel="stylesheet" href="lab.css">
+    <script src="demos.js?v=6" defer></script>
+    <script src="lab.js?v=2" defer></script>
+    <link rel="stylesheet" href="interactions.css">
+</head>
+<body class="study">
+    <header>
+        <nav class="container">
+            <a class="logo" href="./">Toney Zhen</a>
+            <a href="./#project-fabflix">&larr; Projects</a>
+        <button class="sky-switch" type="button" aria-label="Switch to daylight" title="Switch to daylight" hidden>
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 14A9 9 0 0 1 10 3.2 9 9 0 1 0 20.8 14Z"/></svg>
+                </button>
+        </nav>
+    </header>
+    <main class="container">
+        <div class="overview">
+            <div>
+                <small>Case study &nbsp; / &nbsp; Full-stack engineering</small>
+                <h1>Scaling a movie store on AWS</h1>
+                <p>FabFlix MovieMart lets people search a catalog of more than 20,000 movies, add titles to a cart and check out. The engineering challenge was keeping the store responsive as traffic increased.</p>
+                <p class="outcome"><strong>~8,000</strong> requests per minute in a JMeter load test</p>
+            </div>
+            <figure><img src="images/fabflix.webp" alt="FabFlix MovieMart&#39;s movie search page" width="674" height="486" loading="eager" decoding="async"></figure>
+        </div>
+        <div id="lab" class="lab" data-case="fabflix" hidden></div>
+        <div class="contribution">
+            <h2>My role</h2>
+            <p>I built login, cart, checkout and full-text search with autocomplete. I also wrote XML parsers to validate and import catalog data, added database connection pooling and deployed the application on AWS with Docker and Kubernetes.</p>
+        </div>
+        <h2>System architecture</h2>
+        <p>Open a step to see how it works.</p>
+        <div class="pipeline">
+            <details><summary><small>01 &nbsp; Search</small>Browser</summary><p>Autocomplete helps narrow a title as the visitor types. The portfolio demo uses a small local sample.</p></details>
+<details><summary><small>02 &nbsp; Route</small>Load balancer</summary><p>The load balancer distributes incoming requests across application instances.</p></details>
+<details><summary><small>03 &nbsp; Serve</small>Java and Tomcat</summary><p>Java servlets handle requests. A connection pool lets the application reuse database connections.</p></details>
+<details><summary><small>04 &nbsp; Query</small>MySQL</summary><p>Full-text queries search the catalog. The deployment also used MySQL replication.</p></details>
+
+        </div>
+        <div class="findings">
+            <div><h2>What the load test measured</h2><p>The deployment sustained about 8,000 requests per minute in Apache JMeter. That describes throughput for the test workload. It doesn't tell us how long the slowest searches took or how many simultaneous shoppers the store could support.</p></div>
+            <div><h2>What I'd test next</h2><p>I'd measure 95th-percentile latency and error rates separately for search and checkout while varying the number of concurrent users.</p></div>
+        </div>
+        <div class="study-links">
+            <a class="case-link" href="./#project-fabflix">Try the sample movie search &rarr;</a>
+            
+        </div>
+        <a class="next-study" href="rf.html"><small>Next case study</small>Diagnosing wireless faults from four plots &rarr;</a>
+    </main>
+</body>
+</html>
