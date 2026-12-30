@@ -225,9 +225,7 @@ nav.container { gap: clamp(12px, 2vw, 30px); }
 .day #home, .day .study { background: #e0f3ff; }
 
 .day .summit::before, .day #home .stars { opacity: 0; }
-
-
-.day .hero-content h1 span, .day .study small, .day .outcome strong, .day .case-link { color: #056976; }
+.day .study small, .day .outcome strong, .day .case-link { color: #056976; }
 .day .intro-text .hero-status { background: #f6fcffbb; }
 .day :is(.project-card,.log-card,.edu,.edu-item,.pipeline details) {
     background: var(--card-bg);
@@ -236,7 +234,7 @@ nav.container { gap: clamp(12px, 2vw, 30px); }
 }
 .day .study :is(h1,.next-study,.pipeline summary) { color: var(--heading); }
 .day .study p { color: var(--text); }
-.day :is(.project-img, #about dialog) {
+.day .project-img {
     --text: #dce8f5;
     --heading: #f0f7ff;
     --muted: #b4c9dd;
@@ -259,10 +257,8 @@ nav.container { gap: clamp(12px, 2vw, 30px); }
 .day .study .next-study small { color: #056976; }
 
 .day .project-metrics strong { color: #046557; }
-.day .top-tabs button[aria-selected="true"] { color: white; }
 .day .nav-resume-btn { color: #e5f7ff; }
 .day .edu-leg > :first-child::after { filter: brightness(.6); }
-.day .shots .demo-tabs button[aria-pressed="false"]:hover { background: #deeff9; }
 @media (min-width: 769px) {
     .day .summit { mask-image: linear-gradient(to right, transparent 20%, black 46%, black 94%, transparent 106%), linear-gradient(black 70%, transparent); }
 }

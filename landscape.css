@@ -157,7 +157,7 @@
 .day #experience { --scene: url(images/station.svg#day); }
 .day #about { --scene: url(images/cabin.svg#day); }
 @media (prefers-reduced-motion: no-preference) {
-    #home .intro-text, #home h1, #home h1 span, #home .intro-text p {
+    #home .intro-text, #home h1, #home .intro-text p {
         transition: color .5s, background-color .5s;
     }
 }

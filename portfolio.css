@@ -29,7 +29,8 @@ html:has(dialog[open]) { overflow:hidden }
 #sideWork h3 { font:600 24px 'Space Grotesk'; margin-bottom:14px }
 .briefs { display:grid; grid-template-columns:1fr 1fr; gap:24px }
 .briefs>div { border-top:1px solid var(--divider); padding-top:14px }
-.briefs button,.briefs a { color:var(--accent); font:600 17px Inter,sans-serif; background:none; border:none; cursor:pointer }
+.briefs button,.briefs a { color:var(--accent); font:600 17px Inter,sans-serif; background:none; border:none; cursor:pointer; text-decoration:none; padding:4px 0 }
+.briefs button:hover,.briefs a:hover,.briefs button:focus-visible,.briefs a:focus-visible { text-decoration:underline; text-underline-offset:4px }
 .briefs a.side-code { font-size:13px; margin-left:10px }
 .briefs p { margin-top:6px; color:var(--muted); font-size:15px }
 #sideViewer { width:min(94vw,880px) }
@@ -39,7 +40,7 @@ html:has(dialog[open]) { overflow:hidden }
 .lodge { display:grid; grid-template-columns:56% minmax(0,1fr); max-width:1140px; margin:26px auto; scroll-margin-top:60px; box-shadow:0 18px 48px #04091242 }
 .scene { position:relative; align-self:center }
 .scene img:first-child { width:100%; height:auto; display:block }
-.little-pip { position:absolute; width:16%; left:53%; top:72% }
+.little-pip { position:absolute; width:16%; height:auto; left:53%; top:72% }
 #spots button { position:absolute; background:none; border:0; cursor:pointer; border-radius:12px }
 #spots button::after {
     content:''; display:block; margin:auto; width:10px; height:10px; border-radius:50%;
@@ -75,7 +76,7 @@ html:has(dialog[open]) { overflow:hidden }
 #laptop img { display:block; margin:12px auto 0; height:auto; width:min(100%,310px); border-radius:8px }
 #laptop h3 { margin:4px 0; font-size:23px }
 #laptop p { font-size:14px }
-.room-info .log-card { padding:18px 22px; box-shadow:none; border:none; background:none; gap:9px }
+#roomInfo .log-card { padding:18px 22px; box-shadow:none; border:none; background:none; gap:9px }
 .room-info .board { width:93%; margin:auto }
 .room-info .shelf { flex:none; height:186px }
 .room-info .shelf-foot { gap:4px }
@@ -92,22 +93,19 @@ html:has(dialog[open]) { overflow:hidden }
 #bookDetail { padding:10px 14px; text-align:center }
 .book-tools { display:flex; justify-content:space-between }
 .book-tools button { background:none; border:none; color:var(--accent); cursor:pointer; font:600 14px Inter,sans-serif; padding:7px }
-#bookDetail .book-scene { --w:88px; --h:132px; --d:18px; margin:6px 0 }
 #bookDetail .book-caption h3 { font-size:19px }
 #bookDetail .book-caption { gap:3px }
-
-
 #globeCard .globe-stage { height:244px; min-height:0; border-radius:0 }
-#globeCard .globe-panel { display:grid; grid-template-columns:1fr auto; gap:6px 10px; padding:10px 18px; border:none; align-items:center }
+#globeCard .globe-panel { display:grid; grid-template-columns:1fr auto; gap:6px 10px; padding:10px 18px; align-items:center }
 #globeCard h3 { font-size:20px }
-#globeCard .globe-selected { grid-column:1/-1; min-height:0; padding:0; border:none; background:none; font-size:13px; line-height:1.35 }
+#globeCard .globe-selected { grid-column:1/-1; font-size:13px; line-height:1.35 }
 @media(max-width:850px) {
     .lodge { display:block; max-width:540px }
-    #roomTabs { display:flex; gap:8px; overflow:auto; padding:12px 14px 4px }
+    #roomTabs { display:flex; gap:8px; overflow:auto; padding:12px 14px 8px; scrollbar-width:thin; scrollbar-color:#375570 transparent }
     #roomTabs button { min-height:40px; flex:none; padding:10px 12px; border-radius:18px; background:#142a42; color:white; border:1px solid #375570; cursor:pointer }
     #roomTabs [aria-pressed=true] { color:#8ff7ff; border-color:#8ff7ff }
     .room-info { height:370px }
-    .room-info .log-card { padding:14px }
+    #roomInfo .log-card { padding:14px }
     .briefs { grid-template-columns:1fr; gap:14px }
 }
 @media(max-width:600px) {
@@ -155,20 +153,14 @@ html:has(dialog[open]) { overflow:hidden }
     #globeCard h3 { font-size:17px }
 }
 
-#home .quote { order:3; text-align:left; margin:20px 0 0; padding-left:14px; border-left:2px solid var(--accent); line-height:1.5 }
-#home .quote i { text-wrap:balance; margin:0 }
-#home .quote i + i { display:block; margin-top:4px; font-style:normal; font-weight:600 }
-#home .quote-note { display:block; margin:2px 0 0 }
 @media(max-width:600px) { #globeCard .globe-stage { height:220px } }
-
-@media(min-width:1024px) { #home .quote { width:min(60vw,650px); font-size:13px } }
 
 .experience-grid { display:grid; gap:20px; max-width:1120px; margin:auto }
 .work-entry { display:grid; grid-template-columns:minmax(0,1fr) 31%; overflow:hidden; border-radius:20px; background:var(--card-bg); border:1px solid var(--ice-border) }
 .work-copy { padding:22px 28px; align-self:center }
 .work-org { display:flex; gap:12px; align-items:center; color:var(--muted); font-size:15px; font-weight:550 }
 .work-logo { display:grid; place-items:center; overflow:hidden; width:84px; height:38px; flex:none; background:#065387; border-radius:7px }
-.work-logo.uci img { width:144px; max-width:none; margin:0 0 -11px 1px; align-self:start; clip-path:inset(0 46.8% 49% 0); transform:translateY(7px) }
+.work-logo.uci img { width:144px; height:auto; max-width:none; margin:0 0 -11px 1px; align-self:start; clip-path:inset(0 46.8% 49% 0); transform:translateY(7px) }
 .work-logo.fgdc { background:white }
 .work-logo.fgdc img { width:78px; height:auto }
 .work-copy h3 { font:650 clamp(22px,2.2vw,29px)/1.18 'Space Grotesk',sans-serif; color:var(--heading); margin:12px 0 4px }

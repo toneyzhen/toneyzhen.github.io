@@ -19,8 +19,8 @@
     --muted: #a3b6cb;
     --faint: #8fa3bb;
     --accent: #83e5ed;
-    --header-bg: rgba(6, 14, 30, 0.96);
-    --menu-bg: rgba(6, 14, 30, 0.98);
+    --header-bg: #060e1e;
+    --menu-bg: #060e1e;
     --horizon: rgba(125, 211, 252, 0.7);
     --horizon-glow: rgba(125, 211, 252, 0.3);
     --section-bg: #0c1b32;
@@ -283,26 +283,40 @@ nav a[aria-current] {
 }
 
 .quote {
-    margin: 18px auto 40px;
+    order: 3;
+    margin-top: 20px;
+    padding-left: 14px;
+    border-left: 2px solid var(--accent);
     color: var(--muted);
     font-size: 14px;
-    text-align: center;
+    line-height: 1.5;
 }
 
 .quote i {
     display: block;
     max-width: 760px;
-    margin: 0 auto;
     text-wrap: balance;
+}
+
+.quote i + i {
+    margin-top: 4px;
+    font-style: normal;
+    font-weight: 600;
 }
 
 .quote-note {
     display: block;
     max-width: 520px;
-    margin: 14px auto 0;
+    margin-top: 2px;
     font-size: 13px;
-    line-height: 1.5;
     color: var(--faint);
+}
+
+@media (min-width: 1024px) {
+    .quote {
+        width: min(60vw, 650px);
+        font-size: 13px;
+    }
 }
 
 .intro-text .hero-status {
@@ -1252,10 +1266,6 @@ footer {
     line-height: 1.5;
 }
 
-.edu-detail + .edu-detail {
-    margin-top: 6px;
-}
-
 .penguin-avatar img {
     display: block;
     width: 100%;
@@ -1316,10 +1326,6 @@ footer {
 
     .edu-meta {
         justify-content: center;
-    }
-
-    .quote {
-        margin: 20px 0 32px;
     }
 
     .penguin-avatar {
@@ -1973,13 +1979,13 @@ a.log-meta:hover {
 }
 
 .book-scene {
-    --w: 200px;
-    --h: 300px;
-    --d: 40px;
+    --w: 88px;
+    --h: 132px;
+    --d: 18px;
     width: var(--w);
     height: var(--h);
     perspective: 1100px;
-    margin: 20px 0;
+    margin: 6px 0;
     cursor: grab;
     touch-action: none;
 }
@@ -2204,35 +2210,6 @@ a.log-meta:hover {
     color: var(--muted);
 }
 
-.globe-panel {
-    border-left: 1px solid var(--divider);
-    padding: 26px 22px;
-    display: flex;
-    flex-direction: column;
-    gap: 14px;
-    overflow-y: auto;
-}
-
-.globe-panel h3 {
-    color: var(--accent);
-    font-size: 22px;
-    padding-right: 40px;
-}
-
-.globe-selected {
-    min-height: 74px;
-    padding: 12px 14px;
-    border-radius: 12px;
-    background: var(--card-bg);
-    border: 1px solid var(--ice-border);
-}
-
-.globe-selected strong {
-    display: block;
-    color: var(--text);
-    font-size: 17px;
-}
-
 .globe-selected span {
     color: var(--muted);
     font-size: 14px;
@@ -2248,24 +2225,8 @@ a.log-meta:hover {
 }
 
 @media (max-width: 768px) {
-    .globe-panel {
-        border-left: none;
-        border-top: 1px solid var(--divider);
-        max-height: 40vh;
-        padding: 18px 16px;
-    }
-
     .book-stage {
         gap: 8px;
-    }
-
-    .book-scene {
-        --w: 160px;
-        --h: 240px;
-    }
-
-    .log-intro {
-        margin-top: -14px;
     }
 }
 
@@ -2527,7 +2488,6 @@ a.log-meta:hover {
         font-size: 14px;
         padding: 8px 14px;
     }
-
 }
 
 /* Bookshelf: a pointer to free books */
