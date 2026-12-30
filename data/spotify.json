@@ -1,10 +1,10 @@
 {
-  "updated": "2026-12-29T21:54+00:00",
+  "updated": "2026-12-30T21:38+00:00",
   "recent": {
-    "name": "505",
-    "artist": "Arctic Monkeys",
-    "art": "https://i.scdn.co/image/ab67616d00001e020c8ac83035e9588e8ad34b90",
-    "playedAt": 1798581075
+    "name": "i love you",
+    "artist": "Billie Eilish",
+    "art": "https://i.scdn.co/image/ab67616d00001e0250a3147b4edd7701a876c6ce",
+    "playedAt": 1798666291
   },
   "topArtists": [
     {
@@ -20,14 +20,10 @@
       "name": "Billie Eilish"
     },
     {
-      "name": "Gracie Abrams"
+      "name": "Lana Del Rey"
     }
   ],
   "topTracks": [
-    {
-      "name": "opposite",
-      "artist": "Sabrina Carpenter"
-    },
     {
       "name": "Hollywood",
       "artist": "Future"
@@ -35,6 +31,10 @@
     {
       "name": "Velvet",
       "artist": "Koven Wei, SUGAR"
+    },
+    {
+      "name": "opposite",
+      "artist": "Sabrina Carpenter"
     },
     {
       "name": "Nicole Kidman",
