@@ -1,0 +1,80 @@
+
+/* Pip's cabin and the links leading back from it */
+.cabin-link {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    width: fit-content;
+    min-height: 44px;
+    margin: -6px auto 24px;
+    padding: 8px 20px;
+    background: #2e2530;
+    border: 1px solid #dbab77;
+    border-radius: 24px;
+    color: #ffe1ae;
+    font-weight: 600;
+    text-decoration: none;
+}
+.cabin-link:hover { background: #553943; }
+#bookshelf, #musicCard, #globeCard, #ghCard { scroll-margin-top: calc(var(--header-h,64px) + 18px); }
+#copyEmail.copied { background: #124044; color: #aeffde; }
+#copyEmail.copied::before { content: "✓"; }
+#copyEmail.copied svg { display: none; }
+@media (prefers-reduced-motion: no-preference) {
+    .cabin-link span:last-child { transition: transform .25s; }
+    .cabin-link:hover span:last-child { transform: translate(3px,-3px); }
+    #lookout.tumble { animation: tumble .9s both; }
+    @keyframes tumble {
+        28% { transform: translateY(-12%) rotate(-10deg); }
+        52% { transform: translateX(6%) rotate(22deg); }
+        80% { transform: rotate(-5deg); }
+    }
+    #copyEmail.copied::before { animation: stamp .4s; }
+    @keyframes stamp { from { opacity: 0; transform: scale(2.5) rotate(-18deg); } }
+    #copyEmail.copied::after {
+        content: "✉";
+        position: absolute;
+        font-size: 22px;
+        pointer-events: none;
+        animation: delivery 1s both;
+    }
+    @keyframes delivery {
+        from { opacity: 0; transform: translateY(-14px); }
+        28% { opacity: 1; transform: translate(22px,-43px) rotate(14deg); }
+        to { opacity: 0; transform: translate(70px,-115px) rotate(-15deg) scale(.6); }
+    }
+    .contact-scene.play .flipper.right .tuck {
+        transform-origin: 48px 48px;
+        animation: goodbye .68s .28s;
+    }
+    @keyframes goodbye {
+        28%, 76% { rotate: -111deg; }
+        50% { rotate: -65deg; }
+    }
+    .side-projects[open] summary { position: relative; }
+    .side-projects[open] summary::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: radial-gradient(circle at 20% 25%, #b8f6ff 2px, transparent 3px) 0 0 / 53px 36px,
+            radial-gradient(circle at 65% 50%, #d2eaff 1px, transparent 2px) 0 0 / 31px 37px;
+        pointer-events: none;
+        animation: powder .65s both;
+    }
+    @keyframes powder { from { opacity: .75; } to { opacity: 0; transform: translate(0, 44px); } }
+    .pipeline details[open] p { animation: unfold .25s ease-out; }
+    @keyframes unfold { from { opacity: 0; transform: translateY(-6px); } }
+}
+@media (pointer:coarse) {
+    .tools button, .sky-switch, .top-tabs button, .demo-tabs button, .project-link, .lab-link {
+        min-height:44px;
+    }
+    .tools button, .sky-switch { min-width:44px; }
+    .top-tabs button { min-width:44px; }
+    .project-link, .lab-link { display:inline-flex; align-items:center; }
+    #home .stars::after { display:none; }
+}
+html[data-save] :is(.summit, .summit *, .stars, .contact-scene *, .status-dot)::before,
+html[data-save] :is(.summit, .summit *, .stars, .contact-scene *, .status-dot)::after,
+html[data-save] :is(.summit *, .stars, .contact-scene *) { animation: none; }

@@ -1,0 +1,176 @@
+/* Each layer shares the landscape's 800 × 620 coordinate system. */
+.landscape {
+    --dx: 0px;
+    --dy: 0px;
+    background: radial-gradient(ellipse 60% 53% at 59% 61%, #91f6ec, #2984ab 40%, transparent);
+}
+.landscape > :is(div, canvas) { position: absolute; inset: 0; }
+.polar-stars { position: absolute; inset: 0; width: 100%; height: 100%; }
+#curtains {
+    width: 100%;
+    height: 71%;
+    opacity: 0;
+    mask-image: linear-gradient(transparent, black 15%, black 79%, transparent);
+}
+.gpu-lights #curtains { opacity: 1; }
+.gpu-lights::before { opacity: .16; animation: none; }
+#moon {
+    background: #f6ffff;
+    box-shadow: 0 0 2cqw #d5ffff80, 0 0 10cqw #8efaffbb;
+    width: 9.5%;
+    min-width: 0;
+    min-height: 0;
+}
+#moon::after { content: ""; position: absolute; inset: -7px; }
+.day #moon { background: #ffe192; box-shadow: 0 0 6cqw #ffe196; }
+.day .polar-stars, .day #curtains { opacity: 0; }
+.day .landscape { filter: none; }
+.daylight {
+    opacity: 0;
+    background: radial-gradient(ellipse 64% 49% at 57% 60%, #fff, #d3efff 55%, #97d6fc);
+    mask-image: linear-gradient(transparent, black 22%, black 70%, transparent);
+}
+.day .daylight { opacity: 1; }
+.clouds {
+    opacity: 0;
+    background:
+        radial-gradient(ellipse 21% 4% at 78% 33%, #ffffffc9, transparent),
+        radial-gradient(ellipse 10% 6% at 83% 31%, #ffffffa6, transparent),
+        radial-gradient(ellipse 17% 3% at 35% 23%, #fffc, transparent),
+        radial-gradient(ellipse 9% 5% at 31% 21%, #ffffff94, transparent);
+}
+.day .clouds { opacity: .9; }
+.twilight {
+    opacity: 0;
+    background: radial-gradient(ellipse 40% 30% at 60% 51%, #ffdc84, transparent),
+        linear-gradient(180deg, #383668, #b4659d 25%, #ff9873 46%, #ffcb8a 60%, transparent 78%);
+    mask-image: linear-gradient(transparent, black 17%, black 72%, transparent);
+}
+.range {
+    background: url(images/summit.svg) center / contain no-repeat;
+    transform: translate(var(--dx), var(--dy)) scale(1.024);
+}
+.overlook {
+    background: url(images/overlook.svg) center / contain no-repeat;
+    transform: translate(calc(var(--dx) * 2), calc(var(--dy) * 1.6)) scale(1.045);
+}
+.day .range, .day .overlook { filter: brightness(1.28) saturate(.83); }
+.mist-bank {
+    position: absolute;
+    inset: 49% 0 34%;
+    background: radial-gradient(ellipse 23% 20% at 52% 59%, #dcffff55, transparent),
+        radial-gradient(ellipse 23% 26% at 80% 67%, #c6edff52, transparent);
+}
+.lake-light {
+    position: absolute;
+    inset: 66.2% 0 14%;
+    overflow: hidden;
+    clip-path: polygon(45% 0,69% 0,75% 8%,100% 19%,100% 100%,0 100%,0 68%,44% 24%,34% 12%);
+    background: linear-gradient(90deg, transparent 24%, #75e7ea40, #56efd76b 55%, #97b9ff55 68%, transparent 90%);
+    mask-image: linear-gradient(black, transparent 98%);
+}
+.lake-light::before, .lake-light::after {
+    content: "";
+    position: absolute;
+    inset: -12% -10%;
+    background:
+        radial-gradient(ellipse 8% 1% at 57% 18%, white, transparent),
+        radial-gradient(ellipse 7% 1% at 63% 25%, #acfff5, transparent),
+        radial-gradient(ellipse 6% 1% at 50% 29%, #88fdff, transparent),
+        radial-gradient(ellipse 14% 1.6% at 54% 40%, #afffff, transparent),
+        radial-gradient(ellipse 11% 1.5% at 39% 52%, #94e1ff, transparent),
+        radial-gradient(ellipse 12% 1.2% at 50% 65%, #98faff, transparent);
+}
+.day .lake-light { background: linear-gradient(90deg, transparent 32%, #fff8b888 60%, transparent 78%); }
+#fact { z-index: 1; }
+@media (prefers-reduced-motion: no-preference) {
+    .range, .overlook { transition: transform .7s ease-out, filter 1.4s; }
+    .polar-stars, #curtains, .clouds, .daylight { transition: opacity 1.5s; }
+    .polar-stars { transform: translate(calc(var(--dx) * .28), 0); transition: opacity 1.5s, transform 1s; }
+    .mist-bank, .day .clouds { animation: breeze 23s ease-in-out infinite alternate; }
+    .lake-light::before { animation: ripple 3.4s ease-in-out infinite alternate; }
+    .lake-light::after { animation: ripple 4.5s -2s ease-in-out infinite alternate-reverse; }
+    .changing-sky .twilight { animation: dusk 2.1s both; }
+    .changing-sky #moon { animation: orbit 2.1s both; }
+    .changing-sky .range { animation: alpenglow 2.1s; }
+    .changing-sky .lake-light { animation: reflection 2.1s; }
+    .day .changing-sky #moon, .day .changing-sky .twilight { animation-direction: reverse; }
+    @keyframes breeze { from { transform: translateX(-5%); } to { transform: translateX(8%); } }
+    @keyframes ripple {
+        from { transform: translate(-3%, -4%) scaleX(.94); opacity: .25; }
+        to { transform: translate(2%, 5%) scaleX(1.08); opacity: .94; }
+    }
+    @keyframes dusk {
+        0% { opacity: 0; background-color: #c6ebff; }
+        33%, 54% { opacity: 1; }
+        70% { opacity: .75; filter: hue-rotate(-38deg) brightness(.75); }
+        100% { opacity: 0; }
+    }
+    @keyframes orbit {
+        0% { transform: translate(-50%,-50%); background: #ffe192; }
+        43% { transform: translate(-100%,275%); background: #ffcb74; }
+        50% { transform: translate(-50%,310%); opacity: 0; }
+        57% { transform: translate(25%,270%); background: #fff; opacity: .35; }
+        100% { transform: translate(-50%,-50%); background: #f6ffff; }
+    }
+    @keyframes alpenglow { 45% { filter: sepia(.58) hue-rotate(325deg) saturate(1.7); } }
+    @keyframes reflection { 44% { background-color: #ffb36e99; } }
+}
+@media (prefers-reduced-motion: reduce) {
+    .day #home, #home, .summit, .landscape { transition: none; }
+}
+
+.summit.resting, .summit.resting::before, .resting *, .resting *::before, .resting *::after { animation-play-state: paused; }
+
+/* Keep the horizon continuous across the edge of the sky artwork. */
+.summit { isolation: isolate; }
+.summit::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(#91d3fa, #cdeeff 60%, #e0f3ff);
+    opacity: 0;
+}
+.day .summit::after { opacity: 1; }
+@media (prefers-reduced-motion: no-preference) {
+    .summit::after { transition: opacity 1.9s; }
+    .range::before, .range::after {
+        content: "";
+        position: absolute;
+        width: 13%;
+        height: 5%;
+        top: 30%;
+        left: 74%;
+        background: radial-gradient(ellipse at left, #ebffff70, transparent 70%);
+        clip-path: polygon(0 38%, 85% 6%, 38% 30%, 100% 37%, 34% 45%, 76% 78%, 19% 56%, 50% 96%, 0 54%);
+        animation: spindrift 7s infinite ease-out;
+    }
+    .range::after { top: 34%; left: 30%; animation-delay: -3s; }
+    @keyframes spindrift {
+        0%, 65%, 100% { opacity: 0; }
+        20% { opacity: .75; }
+        65%, 100% { transform: translate(40%,-34%) scaleX(1.3); }
+    }
+}
+.day #projects { --scene: url(images/lab.svg#day); }
+.day #experience { --scene: url(images/station.svg#day); }
+.day #about { --scene: url(images/cabin.svg#day); }
+@media (prefers-reduced-motion: no-preference) {
+    #home .intro-text, #home h1, #home h1 span, #home .intro-text p {
+        transition: color .5s, background-color .5s;
+    }
+}
+@media (min-width: 900px) {
+    .edu-leg { position: relative; }
+    .edu-leg::before {
+        content: "";
+        position: absolute;
+        left: 0;
+        bottom: 27px;
+        width: 84px;
+        height: 38px;
+        background: url(images/campus.svg) left center / 200% 100% no-repeat;
+    }
+    .edu-leg + .edu-leg::before { background-position: right center; }
+}

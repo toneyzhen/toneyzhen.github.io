@@ -1,0 +1,303 @@
+/* Navigation tools */
+.tools { display: flex; gap: 4px; }
+nav.container { gap: clamp(12px, 2vw, 30px); }
+.tools button, .sky-switch, #lookout, #moon, #skillsMap, #explorer button {
+    cursor: pointer;
+    border: none;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+}
+.tools button, .sky-switch {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+}
+.tools button:hover, .sky-switch:hover { background: var(--chip-bg); }
+.tools svg, .sky-switch svg {
+    display: block;
+    margin: auto;
+    width: 21px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+}
+.day .sky-switch svg:first-child, html:not(.day) .sky-switch svg:last-child { display: none; }
+.study nav a:nth-child(2) { margin-left: auto; }
+@media (max-width: 899px) {
+    .side-projects { --side-pad: 22px; }
+    .side-projects summary { column-gap: 8px; }
+}
+@media (max-width: 850px) {
+    nav.container { gap: 8px; }
+    nav ul { gap: 12px; font-size: 14px; }
+    .logo { font-size: 19px; gap: 6px; }
+    .logo::before { width: 32px; height: 32px; }
+}
+@media (max-width: 768px) {
+    .nav-toggle { order: 2; }
+    .tools { margin-left: auto; }
+}
+@media (max-width: 380px) {
+    nav.container { padding-inline: 12px; gap: 4px; }
+    .tools { gap: 0; }
+    .side-projects { --side-pad: 18px; }
+    .project-content { padding-inline: 18px; }
+    .side-label { font-size: 16px; }
+}
+
+/* The two targets follow the illustration's 800 by 620 coordinate system. */
+#lookout, #moon {
+    pointer-events: auto;
+    position: absolute;
+    min-height: 44px;
+    min-width: 44px;
+    border-radius: 50%;
+}
+#lookout {
+    left: 64%;
+    top: 57.9%;
+    width: 17.75%;
+    height: 16.45%;
+    background: url(images/lookout.svg?v=2) left center / contain no-repeat;
+    transform-origin: 34% 95%;
+}
+#moon { left: 60.375%; top: 27.26%; width: 10%; aspect-ratio: 1; transform: translate(-50%, -50%); }
+#fact:not(:empty) {
+    position: absolute;
+    bottom: 43%;
+    right: 12%;
+    width: min(56%, 220px);
+    padding: 10px 14px;
+    background: #f1fbff;
+    color: #0b2845;
+    border-radius: 15px 15px 15px 3px;
+    font-size: clamp(12px, 2.8cqw, 15px);
+    line-height: 1.4;
+    font-weight: 600;
+    box-shadow: 0 6px 20px #04193055;
+}
+.landscape.wish::after {
+    content: "✦";
+    color: white;
+    position: absolute;
+    top: 27%;
+    left: 40%;
+    width: 24%;
+    line-height: 3px;
+    background: linear-gradient(90deg, white, transparent);
+    transform: rotate(-30deg);
+}
+@media (prefers-reduced-motion: no-preference) {
+    #lookout:is(:hover,:focus-visible) { animation: hop .55s ease-out; }
+    @keyframes hop { 45% { transform: translateY(-13%) rotate(-7deg); } }
+    .landscape.wish::after { animation: wish 1.4s both; }
+    @keyframes wish {
+        from { transform: translate(120%,-48px) rotate(-26deg); opacity: 0; }
+        35% { opacity: 1; }
+        to { transform: translate(-90%,80px) rotate(-26deg); opacity: 0; }
+    }
+    .summit, .landscape, #home, header, #home .stars, .summit::before { transition: background-color .5s, opacity .5s, filter .5s; }
+}
+
+/* The trail continues through the lab, the field station and the cabin. */
+#projects, #experience, #about {
+    isolation: isolate;
+    border-top: 1px solid var(--ice-border);
+    box-shadow: none;
+}
+:is(#projects,#experience,#about)::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto;
+    height: 120px;
+    background: var(--scene) center bottom / max(100%, 920px) 100% no-repeat;
+    pointer-events: none;
+    z-index: -1;
+}
+#projects { --scene: url(images/lab.svg); }
+#experience { --scene: url(images/station.svg); }
+#about { --scene: url(images/cabin.svg); }
+@media (max-width: 759px) {
+    :is(#projects,#experience,#about)::before { background-size: 100% 54px; opacity: .62; }
+}
+#skillsMap {
+    display: block;
+    margin: -22px auto 16px;
+    font-size: 14px;
+    font-weight: 600;
+    min-height: 40px;
+    color: var(--accent);
+}
+#skillsMap[hidden] { display: none; }
+#skillsMap:hover { text-decoration: underline; }
+#education, #goals, #sideWork { scroll-margin-top: calc(var(--header-h, 64px) + 18px); }
+
+/* Command palette and project constellation */
+#explorer {
+    margin: auto;
+    background: #0a1b32;
+    color: #e5f4ff;
+    width: min(520px, 94vw);
+    max-height: 86dvh;
+    border: 1px solid #426887;
+    border-radius: 22px;
+    padding: clamp(16px, 4vw, 28px);
+}
+#explorer::backdrop { background: #020918bb; }
+#explorer h2 { padding-right: 38px; font-size: 25px; text-align: left; margin-bottom: 16px; color: #fff; }
+#explorer h2::after { display: none; }
+#explorer .explorer-close {
+    position: absolute;
+    z-index: 1;
+    right: 12px;
+    top: 12px;
+    width: 44px;
+    height: 44px;
+    font-size: 26px;
+    border-radius: 50%;
+}
+#explorer .explorer-close:hover { background: #1e405e; }
+#query {
+    width: 100%;
+    background: #132e49;
+    border: 1px solid #417187;
+    border-radius: 10px;
+    padding: 12px;
+    font: inherit;
+    color: white;
+    color-scheme: dark;
+}
+#query::placeholder { color: #bed4ea; }
+#results { max-height: 43dvh; overflow: auto; margin: 14px 0 0; }
+#results a, #explorer #results button {
+    text-decoration: none;
+    color: inherit;
+    text-align: left;
+    width: 100%;
+    display: block;
+    border-radius: 8px;
+    padding: 10px 12px;
+}
+#results :is(a, button):is(:hover,:focus-visible), #explorer #results button:is(:hover,:focus-visible) {
+    background: #1d4160;
+    outline-offset: -2px;
+}
+.constellation {
+    height: 245px;
+    position: relative;
+    border-radius: 16px;
+    background: radial-gradient(1px 1px at 52% 32%, #a7dafa, transparent) 0 0 / 43px 37px,
+        radial-gradient(ellipse at center, #15495e, #081325 80%);
+}
+.constellation svg { width: 100%; height: 100%; fill: none; stroke: #7de7ff99; stroke-width: .45; }
+#explorer .constellation button {
+    position: absolute;
+    transform: translate(-50%, -50%);
+    background: #10283d;
+    padding: 8px;
+    border-radius: 12px;
+    white-space: nowrap;
+    font-size: 14px;
+}
+.constellation button::before { content: "✦"; display: block; color: #86edd8; }
+.constellation button:nth-of-type(1) { left: 20%; top: 27%; }
+.constellation button:nth-of-type(2) { left: 66%; top: 15%; }
+.constellation button:nth-of-type(3) { left: 78%; top: 66%; }
+.constellation button:nth-of-type(4) { left: 36%; top: 86%; }
+#explorer button[aria-pressed="true"] { box-shadow: 0 0 18px #86edd87a; outline: 1px solid #86edd8; }
+#skillInfo { min-height: 110px; padding-top: 16px; }
+#skillInfo a { display: block; margin-top: 6px; color: #90eadd; }
+
+/* Daylight retains dark instruments and the night sky at the end of the page. */
+.day :is(header, #home, #projects, #experience, #about, .study main) {
+    --text: #163553;
+    --muted: #37546e;
+    --faint: #4b6278;
+    --accent: #035e82;
+    --heading: #0a2848;
+    --header-bg: #f5fcff;
+    --menu-bg: #f5fcff;
+    --section-bg: #dfedf7;
+    --section-alt-bg: #eef7fc;
+    --card-bg: #fbfdff;
+    --divider: #bed8e6;
+    --ice-border: #b4cede;
+    --chip-bg: #e1f2f8;
+    --chip-text: #145376;
+    color: var(--text);
+}
+.day #home, .day .study { background: #e0f3ff; }
+
+.day .summit::before, .day #home .stars { opacity: 0; }
+
+
+.day .hero-content h1 span, .day .study small, .day .outcome strong, .day .case-link { color: #056976; }
+.day .intro-text .hero-status { background: #f6fcffbb; }
+.day :is(.project-card,.log-card,.side-projects,.edu,.edu-item,.pipeline details) {
+    background: var(--card-bg);
+    border-color: #b2cfe1;
+    box-shadow: 0 8px 24px #1649650c;
+}
+.day .study :is(h1,.next-study,.pipeline summary) { color: var(--heading); }
+.day .study p { color: var(--text); }
+.day :is(.project-img, #about dialog) {
+    --text: #dce8f5;
+    --heading: #f0f7ff;
+    --muted: #b4c9dd;
+    --faint: #a5b8d1;
+    --accent: #83e5ed;
+    --section-bg: #0c1b32;
+    --section-alt-bg: #071425;
+    --card-bg: #10243e;
+    --ice-border: #274465;
+    --divider: #1c3557;
+    --chip-bg: #173652;
+    --chip-text: #bae6fd;
+    color: var(--text);
+}
+.day :is(.project-card, .log-card, .edu, .side-projects):hover { border-color: #5686a2; }
+.day :is(#home,#projects,#experience,#about,header) :focus-visible { outline-color: #147092; }
+.day .project-img :focus-visible { outline-color: #86fadd; }
+.day .study .pipeline details { background: #f8fdff; }
+.day .study .pipeline details[open] { border-color: #046b88; }
+.day .study .next-study small { color: #056976; }
+
+.day .project-metrics strong { color: #046557; }
+.day .top-tabs button[aria-selected="true"], .day .log-button { color: white; }
+.day .nav-resume-btn { color: #e5f7ff; }
+.day #about .globe-cta { color: #edfaff; background: #10283c; }
+.day .edu-leg > :first-child::after { filter: brightness(.6); }
+.day .shots .demo-tabs button[aria-pressed="false"]:hover { background: #deeff9; }
+@media (min-width: 769px) {
+    .day .summit { mask-image: linear-gradient(to right, transparent 20%, black 46%, black 94%, transparent 106%), linear-gradient(black 70%, transparent); }
+}
+@media (min-width: 1850px) {
+    .day .summit { mask-image: linear-gradient(to right, transparent 20%, black 46%, black 80%, transparent), linear-gradient(black 70%, transparent); }
+}
+@media (prefers-reduced-motion: reduce) {
+    .summit::before { animation: none; }
+}
+.project-tools {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0 24px;
+    flex-wrap: wrap;
+    margin: -20px auto 18px;
+}
+.project-tools #skillsMap { margin: 0; }
+.project-tools a, .lab-link {
+    color: var(--accent);
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+    padding: 10px 0;
+}
+.project-tools a:hover, .lab-link:hover { text-decoration: underline; text-underline-offset: 4px; }
+@media (max-width: 435px) {
+    .project-tools { column-gap: 14px; }
+    .project-tools #skillsMap { width: 100%; }
+    .project-tools a { font-size: 13px; }
+}
