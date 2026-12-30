@@ -1,10 +1,12 @@
 """Usage accounting checks: cache rules, repeated records, archives, and the 30-day window."""
+import base64
 import json
 import os
 import tempfile
 import unittest
 from pathlib import Path
 from datetime import date
+from unittest import mock
 
 import token_usage as usage
 
@@ -140,6 +142,28 @@ class TokenUsageTests(unittest.TestCase):
         second[0] = {"type": "session_meta", "payload": {"id": "session-b"}}
         self.write(self.codex, "b.jsonl", second)
         self.assertEqual(sum(r[1] for r in usage.read_codex_replies(self.codex)), 640)
+
+    def test_publish_uploads_only_changed_totals(self):
+        def content(data):
+            return base64.b64encode(json.dumps(data).encode()).decode()
+        live = {"updated": "2026-01-01", "totals": {"claude": 1}}
+        calls = []
+
+        def gh(*args, payload=None):
+            calls.append((args, payload))
+            return 0, json.dumps({"sha": "abc", "content": content(live)}), ""
+
+        with mock.patch.object(usage, "gh", gh), mock.patch("builtins.print"):
+            usage.publish({**live, "updated": "2026-01-02"}, "me/site", False)  # only the date moved
+            usage.publish({**live, "totals": {"claude": 2}}, "me/site", True)  # dry run
+            self.assertEqual(len(calls), 2)  # both only read
+            new = {"updated": "2026-01-02", "totals": {"claude": 2}}
+            usage.publish(new, "me/site", False)
+        args, payload = calls[-1]
+        body = json.loads(payload)
+        self.assertIn("PUT", args)
+        self.assertEqual(body["sha"], "abc")  # GitHub refuses an update without the current version
+        self.assertEqual(json.loads(base64.b64decode(body["content"])), new)
 
     @unittest.skipUnless(os.name == 'nt', 'Windows path-length regression')
     def test_long_windows_project_paths_are_read(self):

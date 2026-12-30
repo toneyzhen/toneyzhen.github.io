@@ -64,6 +64,21 @@ class KeepsImportedDetails(unittest.TestCase):
             with open(path, encoding="utf-8") as f:
                 self.assertEqual(json.load(f), saved)
 
+    def test_widget_answer_is_parsed(self):
+        # one book as Goodreads sends it: HTML inside a JavaScript string, with escaped quotes and slashes
+        js = r"""var widget_code = '<div class=\"gr_custom_header_1\"><a href=\"https://x/1?shelf=read\">read<\/a><\/div>
+<div class=\"gr_custom_each_container_1\"><a title=\"t\" rel=\"nofollow\" href=\"https://www.goodreads.com/review/show/7?utm=w\">
+<img alt=\"Ender\'s Game: A Novel (Ender, #1)\" src=\"https://i.gr.com/7._SX98_.jpg\" /><\/a>
+<div class=\"gr_custom_rating_1\"><span class=\"star_active\"></span><span class=\"star_active\"></span><\/div>
+<div class=\"gr_custom_author_1\">by <a>Orson Scott Card<\/a><\/div>
+<div class=\"gr_custom_review_1\">Smart &amp; tense\u2026<\/div><\/div>'; document.write(widget_code)"""
+        with mock.patch.object(fetch_goodreads, "fetch", lambda url: js), mock.patch("builtins.print"):
+            self.assertEqual(fetch_goodreads.fetch_shelf("1", "read"), [{
+                "title": "Ender's Game", "author": "Orson Scott Card", "cover": "https://i.gr.com/7.jpg", "rating": 2,
+                "pages": None, "readAt": None, "review": "Smart & tense\u2026", "url": "https://www.goodreads.com/review/show/7"}])
+            # an empty shelf is answered with a different one, whose books must not be used
+            self.assertEqual(fetch_goodreads.fetch_shelf("1", "currently-reading"), [])
+
     def test_sync_and_import_shorten_titles_the_same_way(self):
         import import_goodreads_csv
         self.assertIs(import_goodreads_csv.short_title, fetch_goodreads.short_title)
