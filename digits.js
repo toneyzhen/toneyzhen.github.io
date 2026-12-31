@@ -85,7 +85,7 @@
             btn.onclick=()=>{
                 clear();
                 sample.forEach((v,j)=>{
-                    ctx.fillStyle='rgba(160,240,255,'+v+')';
+                    ctx.fillStyle='rgba(181, 228, 234,'+v+')';
                     ctx.fillRect(j%8*32,Math.floor(j/8)*32,32,32);
                 });
                 predict(sample);
@@ -93,7 +93,7 @@
             };
             examples.append(btn);
         });
-        ctx.lineWidth=25;ctx.lineCap=ctx.lineJoin='round';ctx.strokeStyle='#aff4ff';
+        ctx.lineWidth=25;ctx.lineCap=ctx.lineJoin='round';ctx.strokeStyle='#c1e9ed';
         pad.onpointerdown=e=>{
             if(pointer!==undefined) return;
             if(pad.dataset.example) {clear();delete pad.dataset.example;}

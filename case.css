@@ -1,5 +1,5 @@
 .study {
-    background: radial-gradient(ellipse 75% 540px at 85% 0, #154463, transparent), #071426;
+    background: #08202b;
 }
 
 .study main { padding-block: clamp(40px, 6vw, 80px); }
@@ -7,7 +7,7 @@
 .study small {
     display: block;
     font: 600 12px/1.6 Inter, sans-serif;
-    color: #87e3df;
+    color: #9cc9ce;
     text-transform: uppercase;
     letter-spacing: .1em;
 }
@@ -26,25 +26,23 @@
     color: white;
 }
 
-.study p { line-height: 1.75; color: #c1d3e6; }
+.study p { line-height: 1.75; color: #c6d9e1; }
 .study .outcome { margin-top: 20px; font-size: 14px; }
 .outcome strong {
     display: block;
     font: bold 44px/1.2 'Space Grotesk', sans-serif;
-    color: #99f1dc;
+    color: #add8dd;
 }
 
 .study figure {
-    border-radius: 18px;
-    border: 1px solid #386080;
+    border-radius: 8px;
+    border: 1px solid #426776;
     padding: 12px;
-    background: #10223a;
-    box-shadow: 0 16px 60px #03091366;
+    background: #11313f;
 }
 
 .study figure img { display: block; width: 100%; height: auto; border-radius: 9px; }
 .study h2 { text-align: left; font-size: 26px; margin: 0 0 8px; line-height: 1.25; }
-.study h2::after { display: none; }
 .contribution {
     grid-template-columns: 1fr 4fr;
     align-items: start;
@@ -62,9 +60,9 @@
 }
 
 .pipeline details {
-    background: linear-gradient(135deg, #173653, #0c2039);
-    border: 1px solid #355874;
-    border-radius: 16px;
+    background: var(--card-bg);
+    border: 1px solid #356274;
+    border-radius: 6px;
     position: relative;
 }
 

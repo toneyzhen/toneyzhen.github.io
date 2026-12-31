@@ -1,33 +1,33 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 380" width="640" height="380" font-family="system-ui,'Segoe UI',Roboto,sans-serif">
-<rect width="640" height="380" fill="#0a1630"/>
-<text x="32" y="40" fill="#e6f1ff" font-size="20" font-weight="700">How well the model names each fault</text>
-<text x="32" y="63" fill="#a8b8d0" font-size="15">F1 on 771 test captures, from signal types it never trained on</text>
-<text x="185" y="108" fill="#cbd5e1" font-size="16" text-anchor="end">Additive noise</text>
-<rect x="200" y="92" width="350" height="22" rx="4" fill="#1b2d4d"/>
-<rect x="200" y="92" width="350" height="22" rx="4" fill="#2dd4bf"/>
-<text x="562" y="109" fill="#e6f1ff" font-size="16" font-weight="600">1.000</text>
-<text x="185" y="146" fill="#cbd5e1" font-size="16" text-anchor="end">Phase noise</text>
-<rect x="200" y="130" width="350" height="22" rx="4" fill="#1b2d4d"/>
-<rect x="200" y="130" width="350" height="22" rx="4" fill="#2dd4bf"/>
-<text x="562" y="147" fill="#e6f1ff" font-size="16" font-weight="600">1.000</text>
-<text x="185" y="184" fill="#cbd5e1" font-size="16" text-anchor="end">Low signal power</text>
-<rect x="200" y="168" width="350" height="22" rx="4" fill="#1b2d4d"/>
-<rect x="200" y="168" width="350" height="22" rx="4" fill="#2dd4bf"/>
-<text x="562" y="185" fill="#e6f1ff" font-size="16" font-weight="600">1.000</text>
-<text x="185" y="222" fill="#cbd5e1" font-size="16" text-anchor="end">Compression</text>
-<rect x="200" y="206" width="350" height="22" rx="4" fill="#1b2d4d"/>
-<rect x="200" y="206" width="348" height="22" rx="4" fill="#2dd4bf"/>
-<text x="562" y="223" fill="#e6f1ff" font-size="16" font-weight="600">0.995</text>
-<text x="185" y="260" fill="#cbd5e1" font-size="16" text-anchor="end">LO leakage</text>
-<rect x="200" y="244" width="350" height="22" rx="4" fill="#1b2d4d"/>
-<rect x="200" y="244" width="344" height="22" rx="4" fill="#2dd4bf"/>
-<text x="562" y="261" fill="#e6f1ff" font-size="16" font-weight="600">0.982</text>
-<text x="185" y="298" fill="#cbd5e1" font-size="16" text-anchor="end">Symbol clock error</text>
-<rect x="200" y="282" width="350" height="22" rx="4" fill="#1b2d4d"/>
-<rect x="200" y="282" width="343" height="22" rx="4" fill="#2dd4bf"/>
-<text x="562" y="299" fill="#e6f1ff" font-size="16" font-weight="600">0.979</text>
-<text x="185" y="336" fill="#cbd5e1" font-size="16" text-anchor="end">IQ imbalance</text>
-<rect x="200" y="320" width="350" height="22" rx="4" fill="#1b2d4d"/>
+<rect width="640" height="380" fill="#0b2835"/>
+<text x="32" y="40" fill="#edf5f8" font-size="20" font-weight="700">How well the model names each fault</text>
+<text x="32" y="63" fill="#aec2ca" font-size="15">F1 on 771 test captures, from signal types it never trained on</text>
+<text x="185" y="108" fill="#ced9de" font-size="16" text-anchor="end">Additive noise</text>
+<rect x="200" y="92" width="350" height="22" rx="4" fill="#1b3d4d"/>
+<rect x="200" y="92" width="350" height="22" rx="4" fill="#53a5ae"/>
+<text x="562" y="109" fill="#edf5f8" font-size="16" font-weight="600">1.000</text>
+<text x="185" y="146" fill="#ced9de" font-size="16" text-anchor="end">Phase noise</text>
+<rect x="200" y="130" width="350" height="22" rx="4" fill="#1b3d4d"/>
+<rect x="200" y="130" width="350" height="22" rx="4" fill="#53a5ae"/>
+<text x="562" y="147" fill="#edf5f8" font-size="16" font-weight="600">1.000</text>
+<text x="185" y="184" fill="#ced9de" font-size="16" text-anchor="end">Low signal power</text>
+<rect x="200" y="168" width="350" height="22" rx="4" fill="#1b3d4d"/>
+<rect x="200" y="168" width="350" height="22" rx="4" fill="#53a5ae"/>
+<text x="562" y="185" fill="#edf5f8" font-size="16" font-weight="600">1.000</text>
+<text x="185" y="222" fill="#ced9de" font-size="16" text-anchor="end">Compression</text>
+<rect x="200" y="206" width="350" height="22" rx="4" fill="#1b3d4d"/>
+<rect x="200" y="206" width="348" height="22" rx="4" fill="#53a5ae"/>
+<text x="562" y="223" fill="#edf5f8" font-size="16" font-weight="600">0.995</text>
+<text x="185" y="260" fill="#ced9de" font-size="16" text-anchor="end">LO leakage</text>
+<rect x="200" y="244" width="350" height="22" rx="4" fill="#1b3d4d"/>
+<rect x="200" y="244" width="344" height="22" rx="4" fill="#53a5ae"/>
+<text x="562" y="261" fill="#edf5f8" font-size="16" font-weight="600">0.982</text>
+<text x="185" y="298" fill="#ced9de" font-size="16" text-anchor="end">Symbol clock error</text>
+<rect x="200" y="282" width="350" height="22" rx="4" fill="#1b3d4d"/>
+<rect x="200" y="282" width="343" height="22" rx="4" fill="#53a5ae"/>
+<text x="562" y="299" fill="#edf5f8" font-size="16" font-weight="600">0.979</text>
+<text x="185" y="336" fill="#ced9de" font-size="16" text-anchor="end">IQ imbalance</text>
+<rect x="200" y="320" width="350" height="22" rx="4" fill="#1b3d4d"/>
 <rect x="200" y="320" width="303" height="22" rx="4" fill="#fbbf24"/>
-<text x="562" y="337" fill="#e6f1ff" font-size="16" font-weight="600">0.867</text>
+<text x="562" y="337" fill="#edf5f8" font-size="16" font-weight="600">0.867</text>
 </svg>

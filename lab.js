@@ -65,21 +65,21 @@
             <p>Make a call on each illustrated frame, then compare your last answer with recorded model replies from the study. The drawings illustrate the task and aren’t the original camera images.</p>
             <div class="drive">
                 <svg viewBox="0 0 480 236" role="img" aria-label="Illustrated road beside a parked car">
-                    <rect width="480" height="236" fill="#608da6"/>
+                    <rect width="480" height="236" fill="#6a8e9c"/>
                     <circle cx="365" cy="39" r="21" fill="#ffe7ac"/>
-                    <path fill="#2e526e" d="M0 110V26H65V69H92V48H152V85H191V64H246V100H316V82H410V53H480V110Z"/>
-                    <path stroke="#a2c5d4" stroke-width="12" stroke-dasharray="8 6" d="M10 44H58M105 62H146M430 70H474"/>
-                    <path fill="#9ab2ba" d="M0 107H480V236H0Z"/>
-                    <path fill="#213750" d="M192 107H272L480 236H0Z"/>
+                    <path fill="#2e5b6e" d="M0 110V26H65V69H92V48H152V85H191V64H246V100H316V82H410V53H480V110Z"/>
+                    <path stroke="#a9c3cd" stroke-width="12" stroke-dasharray="8 6" d="M10 44H58M105 62H146M430 70H474"/>
+                    <path fill="#9eafb6" d="M0 107H480V236H0Z"/>
+                    <path fill="#214250" d="M192 107H272L480 236H0Z"/>
                     <path stroke="#edda9e" stroke-width="4" stroke-dasharray="14 11" d="M230 112L202 236"/>
                     <g id="walker"><circle r="8" cy="-9" fill="#ffc986"/>
-                        <path d="M0 25L-10 48M1 25L10 48" stroke="#152941" stroke-width="7" stroke-linecap="round"/>
+                        <path d="M0 25L-10 48M1 25L10 48" stroke="#153441" stroke-width="7" stroke-linecap="round"/>
                         <path d="M-8 27L-6 1H6L10 27Z" fill="#ffbc37"/><path stroke="#ffbc37" stroke-width="5" d="M-4 5L-14 22M5 5L14 19"/></g>
-                    <g fill="#112137"><rect x="265" y="179" width="32" height="29" rx="6"/><rect x="403" y="179" width="32" height="29" rx="6"/></g>
-                    <path fill="#275a84" stroke="#8cb1ce" stroke-width="2" d="M253 187V131L282 75H414L446 131V187Z"/>
-                    <path fill="#102a45" d="M268 126L289 83H407L432 126Z"/>
+                    <g fill="#122f3c"><rect x="265" y="179" width="32" height="29" rx="6"/><rect x="403" y="179" width="32" height="29" rx="6"/></g>
+                    <path fill="#276984" stroke="#95b7c5" stroke-width="2" d="M253 187V131L282 75H414L446 131V187Z"/>
+                    <path fill="#103545" d="M268 126L289 83H407L432 126Z"/>
                     <path stroke="#fa6457" stroke-width="13" d="M263 146H300M398 146H436"/>
-                    <rect x="326" y="156" width="48" height="17" fill="#d2deed"/>
+                    <rect x="326" y="156" width="48" height="17" fill="#dae2e5"/>
                 </svg>
                 <div><strong id="progress" aria-live="polite"></strong><div class="choices"></div></div>
             </div><div id="reveal" aria-live="polite"></div>`;
