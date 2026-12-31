@@ -11,7 +11,7 @@
         if (!dialog.open) dialog.showModal();
         dialog.scrollTop = 0;
     }
-    for (const dialog of document.querySelectorAll('.viewer')) {
+    for (const dialog of document.querySelectorAll('.viewer, #explorer')) {
         dialog.addEventListener('click', e => {
             if (e.target !== dialog) return;
             const r = dialog.getBoundingClientRect();
@@ -55,13 +55,14 @@
         show(reader);
         reader.querySelector('button').focus({preventScroll:true});
     }
-    window.addEventListener('popstate', () => {
+    function restore() {
         if (history.state?.reader) {
             const url = new URL(history.state.reader, home);
             const title = pages[url.pathname.slice(home.pathname.length)];
             if (title && url.origin === home.origin) read(url, title, true);
         } else if (reader.open) reader.close();
-    });
+    }
+    window.addEventListener('popstate', restore);
     let returnTo;
     reader.onclose = () => {
         if (reader.open) return; // A rapid reopen can precede the queued close event.
@@ -73,6 +74,7 @@
         } else returnTo?.();
         returnTo = null;
     };
+    restore(); // a reload keeps the history entry, so keep its case study open too
     function activateDemo(hash) {
         const index = hash === '#project-vlm' ? 0 : 1;
         const box = get(hash.slice(1))?.querySelector('[data-demo]');

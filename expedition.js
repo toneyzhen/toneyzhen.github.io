@@ -201,6 +201,8 @@
         if (i < 0 || i >= books.length) return;
         bookIndex = i;
         fillBook(books[i]);
+        // A disabled button drops the focus, and the arrow and Escape keys with it
+        if (document.activeElement.disabled) $(i ? 'bookPrev' : 'bookNext').focus();
         rotY = 25;
         rotX = -4;
         setBookTransform();

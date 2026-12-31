@@ -118,6 +118,7 @@ document.addEventListener('click', e => {
     const link = e.target.closest('a[href^="#"]');
     if (!link || !cabinLinks[link.hash] || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
     e.preventDefault();
+    link.closest('dialog')?.close(); // before the focus moves: closing returns it to the search button
     choose(cabinLinks[link.hash]);
     revealRoom('auto');
 }, true);
