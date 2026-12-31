@@ -368,14 +368,14 @@ if (!navigator.connection?.saveData && !window.matchMedia('(prefers-reduced-moti
 
 // Load the two interactive sections independently. Direct links can skip the hero.
 (() => {
-    const projects = () => import('./demos.js?v=11').catch(() => {
+    const projects = () => import('./demos.js?v=12').catch(() => {
         document.getElementById('demoStatus').textContent = 'Interactive previews unavailable. The charts and case studies are still available.';
     });
     const personal = () => {
-        import('./expedition.js?v=23').catch(() => {
+        import('./expedition.js?v=24').catch(() => {
             document.getElementById('cabinStatus').textContent = 'Some cabin activities could not load. Refresh to try again.';
         });
-        import('./cabin.js?v=10').catch(() => {
+        import('./cabin.js?v=11').catch(() => {
             document.getElementById('cabinStatus').textContent = 'The cabin controls could not load. Refresh to try again.';
         });
     };
@@ -388,13 +388,45 @@ if (!navigator.connection?.saveData && !window.matchMedia('(prefers-reduced-moti
         }, {rootMargin: '360px 0px'});
         document.querySelectorAll(selector).forEach(node => observer.observe(node));
     };
-    near('[data-demo]', projects);
+    // Keep narrow cards compact until a visitor requests the demo.
+    const compact = matchMedia('(max-width: 899px)');
+    for (const box of document.querySelectorAll('.project-img[data-demo]')) {
+        const toggle = document.createElement('button');
+        toggle.type = 'button';
+        toggle.className = 'demo-toggle';
+        box.id = 'demo-' + box.dataset.demo;
+        toggle.setAttribute('aria-controls', box.id);
+        const title = box.closest('article').querySelector('h3').textContent;
+        let expanded = false;
+        function sync() {
+            toggle.hidden = !compact.matches;
+            box.hidden = compact.matches && !expanded;
+            const preview = box.classList.contains('unavailable') || document.getElementById('demoStatus').textContent;
+            toggle.textContent = (box.hidden ? 'Show ' : 'Hide ') + (preview ? 'static preview' : 'interactive demo');
+            toggle.setAttribute('aria-label', toggle.textContent + ' for ' + title);
+            toggle.setAttribute('aria-expanded', String(!box.hidden));
+            if (toggle.isConnected && !box.hidden) {
+                projects().then(() => {
+                    box.dispatchEvent(new Event('builddemo'));
+                    if (!box.classList.contains('is-demo') && !box.hasAttribute('aria-busy')) {
+                        toggle.textContent = 'Hide static preview';
+                        toggle.setAttribute('aria-label', toggle.textContent + ' for ' + title);
+                    }
+                });
+            }
+        }
+        sync();
+        box.before(toggle);
+        toggle.onclick = () => { expanded = !expanded; sync(); };
+        compact.addEventListener('change', sync);
+    }
+    near('.project-img[data-demo]', projects);
     document.querySelector('[data-view="sideViewer"]').addEventListener('click', projects, {once:true});
     near('#project-vlm, #sideWork, .log-strips, #about', personal);
     // Any jump to a section, from the menu, the search box or a shared link, needs both ready.
     const jump = () => {
         if (!location.hash) return;
-        projects();
+        if (!compact.matches) projects();
         personal();
     };
     jump();

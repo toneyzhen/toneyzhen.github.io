@@ -64,6 +64,7 @@
     });
     let returnTo;
     reader.onclose = () => {
+        if (reader.open) return; // A rapid reopen can precede the queued close event.
         reader.querySelector('iframe')?.remove();
         opener?.focus({preventScroll: true});
         if (history.state?.reader) {
@@ -76,6 +77,7 @@
         const index = hash === '#project-vlm' ? 0 : 1;
         const box = get(hash.slice(1))?.querySelector('[data-demo]');
         if (!box) return;
+        if (box.hidden) box.previousElementSibling.click();
         function select() {
             const tab = box.querySelector('.demo-tabs')?.children[index];
             if (!tab) return;

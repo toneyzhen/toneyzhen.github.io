@@ -56,7 +56,7 @@
     // The returned element's restart() plays it again from step 1, after the visitor picks a new scenario or tab.
     function walkthrough(title, parts, caps, draw) {
         const n = caps.length;
-        const range = h('input', { type: 'range', min: 1, max: n, value: n, 'aria-label': 'Step through how it works' });
+        const range = h('input', { type: 'range', min: 1, max: n, value: n, 'aria-label': 'Walkthrough steps for ' + title });
         const count = h('span', { class: 'demo-walk-n' });
         const cap = h('span', { 'aria-live': 'polite' });
         const mock = h('div', { class: 'demo-walk-mock' }, h('p', { class: 'demo-walk-bar' }, title), ...parts);
@@ -65,7 +65,7 @@
         const go = (i) => {
             range.value = i;
             draw(i);
-            count.textContent = `${i}/${n}`;
+            count.textContent = 'Step ' + i + ' of ' + n;
             cap.textContent = typeof caps[i - 1] === 'function' ? caps[i - 1]() : caps[i - 1];
             range.setAttribute('aria-valuetext', `Step ${i} of ${n}: ${cap.textContent}`);
         };
@@ -289,13 +289,18 @@
                     ['All four plots', RF_F1.all, 'F1 per fault on 771 test captures, from signal types it never trained on. Average: 0.975. Hide a plot to see which faults need it.'],
                     ...RF_F1.hidden,
                 ])],
-                ['Against a baseline', f1('Method', [
+                ['Compare models', f1('Method', [
                     ['Image models', RF_F1.all, 'Average F1 0.975, reading only the plots.'],
                     ['Random forest', RF_F1.forest, 'Average F1 0.940, using numbers the tester already computes. It is slightly better on IQ imbalance and worse on clock error and phase noise.'],
                 ])],
             ]))
             .catch(() => {
                 box.classList.add('unavailable');
+                const button = box.previousElementSibling;
+                if (button?.matches('.demo-toggle')) {
+                    button.textContent = box.hidden ? 'Show static preview' : 'Hide static preview';
+                    button.setAttribute('aria-label',button.textContent + ' for RF troubleshooting');
+                }
                 box.append(h('p', {role: 'status'}, 'Interactive captures unavailable. Showing recorded results.'));
             })
             .finally(() => box.removeAttribute('aria-busy'));
@@ -436,7 +441,11 @@
             const img = i ? h('img', { src, alt, width: 1200, height: 742, loading: 'lazy', decoding: 'async' }) : first;
             return [name, h('figure', {}, img, h('figcaption', { class: 'demo-caption' }, caption))];
         }));
-        box.append(h('p', { class: 'demo-caption' }, 'Real screens with sample data.'));
+        const full = h('a', {class:'full-shot', target:'_blank', rel:'noopener'}, 'View full-size screenshot');
+        function updateLink() { full.href = box.querySelector('figure:not([hidden]) img').src; }
+        box.querySelector('.demo-tabs').addEventListener('click', updateLink);
+        updateLink();
+        box.append(full, h('p', { class: 'demo-caption' }, 'Real screens with sample data.'));
     }
 
     if (typeof module !== 'undefined') module.exports = { rfRank, fabSearch };
@@ -447,7 +456,8 @@
     }
     const BUILD = { rf, vlm, fabflix, toneyhq };
     const boxes = document.querySelectorAll('[data-demo]');
-    // The module itself loads near Projects. Mount the three cards together so
-    // scrolling past them cannot insert full panels above a later destination.
-    boxes.forEach(box => BUILD[box.dataset.demo](box));
+    boxes.forEach(box => {
+        if (box.hidden) box.addEventListener('builddemo', () => BUILD[box.dataset.demo](box), {once:true});
+        else BUILD[box.dataset.demo](box);
+    });
 })();
