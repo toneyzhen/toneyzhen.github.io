@@ -291,8 +291,8 @@ if (!navigator.connection?.saveData && !window.matchMedia('(prefers-reduced-moti
 (() => {
     const projects = () => import('./demos.js?v=10');
     const personal = () => {
-        import('./expedition.js?v=21');
-        import('./cabin.js?v=8');
+        import('./expedition.js?v=22');
+        import('./cabin.js?v=9');
     };
     const near = (selector, start) => {
         if (!window.IntersectionObserver) return start();
