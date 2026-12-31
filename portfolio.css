@@ -29,7 +29,7 @@ html:has(dialog[open]) { overflow:hidden }
 #sideWork h3 { font:600 24px 'Space Grotesk'; margin-bottom:14px }
 .briefs { display:grid; grid-template-columns:1fr 1fr; gap:24px }
 .briefs>div { border-top:1px solid var(--divider); padding-top:14px }
-.briefs button,.briefs a { color:var(--accent); font:600 17px Inter,sans-serif; background:none; border:none; cursor:pointer; text-decoration:none; padding:4px 0 }
+.briefs button,.briefs a { display:inline-block; color:var(--accent); font:600 17px Inter,sans-serif; background:none; border:none; cursor:pointer; text-decoration:none; padding:4px 0 }
 .briefs button:hover,.briefs a:hover,.briefs button:focus-visible,.briefs a:focus-visible { text-decoration:underline; text-underline-offset:4px }
 .briefs a.side-code { font-size:13px; margin-left:10px }
 .briefs p { margin-top:6px; color:var(--muted); font-size:15px }
@@ -166,6 +166,7 @@ html:has(dialog[open]) { overflow:hidden }
 .work-date { color:var(--muted); font-size:14px }
 .work-results { list-style:none; display:flex; flex-wrap:wrap; gap:6px 18px; margin:14px 0 10px; color:var(--accent); font-size:15px; font-weight:700 }
 .work-points { padding-left:18px; font-size:15px; line-height:1.5; color:var(--text) }
+.work-date + .work-points { margin-top:12px }
 .work-points li::marker { color:var(--accent) }
 .work-points li+li { margin-top:5px }
 .work-copy .project-tags { margin:14px 0 0; list-style:none }
@@ -221,9 +222,9 @@ html:has(dialog[open]) { overflow:hidden }
 @media (pointer:coarse) {
     .briefs :is(a, button), .token-card a, .project-actions a, #roomTabs button, .moves button,
     .project-img.is-demo button, .demo-walk input[type=range], .viewer-bar a {
-        display:inline-flex; align-items:center; min-height:44px;
+        display:inline-flex; align-items:center; justify-content:center; min-height:44px;
     }
-    .briefs a.side-code, .moves button { min-width:44px; justify-content:center }
+    .briefs a.side-code, .moves button { min-width:44px }
     #navMenu { max-height:calc(100dvh - var(--header-h,65px)); overflow-y:auto }
 }
 

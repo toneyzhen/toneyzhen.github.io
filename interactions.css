@@ -40,7 +40,7 @@
     }
     .tools button, .sky-switch { min-width:44px; }
     .top-tabs button { min-width:44px; }
-    .project-link, .lab-link { display:inline-flex; align-items:center; }
+    .project-link, .lab-link { display:inline-flex; align-items:center; gap:.25em; }
     #home .stars::after { display:none; }
 }
 html[data-save] :is(.summit, .summit *, .stars, .contact-scene *, .status-dot)::before,

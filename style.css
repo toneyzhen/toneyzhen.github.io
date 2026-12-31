@@ -12,6 +12,8 @@
     font-display: swap;
 }
 
+button, input, select { font-family: inherit; }
+
 /* ---------- Colors: polar night ---------- */
 :root {
     --page-bg: linear-gradient(180deg, #040a17 0%, #0a1830 55%, #0d1d38 100%);
