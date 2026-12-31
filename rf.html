@@ -9,14 +9,14 @@
     <meta property="og:title" content="AI RF Troubleshooting Assistant | Toney Zhen">
     <meta property="og:image" content="https://toneyzhen.github.io/images/og-card.jpg?v=3">
     <link rel="icon" href="images/tz.svg" type="image/svg+xml">
-    <link rel="stylesheet" href="style.css?v=58">
-    <link rel="stylesheet" href="case.css">
+    <link rel="stylesheet" href="style.css?v=59">
+    <link rel="stylesheet" href="case.css?v=2">
     <link rel="stylesheet" href="arctic.css?v=10">
-    <script src="arctic.js?v=10"></script>
+    <script src="arctic.js?v=11"></script>
     <link rel="stylesheet" href="lab.css">
-    <script src="demos.js?v=12" defer></script>
+    <script src="demos.js?v=13" defer></script>
     <script src="lab.js?v=4" defer></script>
-    <link rel="stylesheet" href="interactions.css?v=4">
+    <link rel="stylesheet" href="interactions.css?v=5">
 </head>
 <body class="study">
     <header>
@@ -53,9 +53,13 @@
 <details><summary><small>04 &nbsp; Evaluate</small>771 captures</summary><p>I evaluated the models on signal types held out from training and averaged F1 across the seven faults.</p></details>
 
         </div>
+        <div class="decision">
+            <h2>Which plots earn their place?</h2>
+            <p>Macro-F1 gives each fault equal weight, combining precision and recall for each class. Hiding the spectrum plot cut that score from 0.975 to 0.883. LO leakage alone fell from 0.982 to 0.686. Hiding the constellation plot left the average almost unchanged at 0.977. If inference time were tight, I'd keep the spectrum view and test a three-view model before paying for a fourth pass.</p>
+        </div>
         <div class="findings">
-            <div><h2>What the average hides</h2><p>The image model reached 0.975 macro-F1, compared with 0.940 for the random forest. Six faults scored at least 0.979. IQ imbalance scored 0.867, and the random forest actually did slightly better on that fault.</p></div>
-            <div><h2>What I'd test next</h2><p>I'd test whether adding the numerical measurements to the image model improves IQ imbalance detection without losing accuracy on the other faults.</p></div>
+            <div><h2>What the average hides</h2><p>The image model reached 0.975 macro-F1, compared with 0.940 for the random forest. Six faults scored at least 0.979. IQ imbalance scored 0.867, and the random forest scored 0.903 on that fault.</p></div>
+            <div><h2>What I'd test next</h2><p>I'd retrain without the constellation view and measure latency and per-fault F1 on the same 771 held-out captures. Masking an input only tells me how the current model reacts. It can't tell me how a retrained model would perform.</p></div>
         </div>
         <div class="study-links">
             <a class="case-link" href="./#project-rf">Compare models and hide individual plots &rarr;</a>

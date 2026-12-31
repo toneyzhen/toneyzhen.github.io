@@ -366,7 +366,7 @@
         tabbed(box, 'AV hallucination demo', [
             ['How it works', walkVlm()],
             ['What fixes it?', swapBars('Model', ['No memory', 'With memory', 'Told to reconsider', 'Planted “no”', 'Planted “yes”'],
-                VLM_FIXES.map(([name, values, n]) => [name, values, `Of the ${n} clear frames it got right with no memory, the share it still gets right. Telling it to reconsider barely helps. Fake past answers steer it either way, so it is copying its history.`]),
+                VLM_FIXES.map(([name, values, n]) => [name, values, `Of the ${n} clear frames it got right with no memory, the share it still gets right. Telling it to reconsider barely helps. Changing only the supplied answers shifts the result, suggesting that earlier replies influence the model.`]),
                 (v) => `${Math.round(v * 100)}%`, (v) => v < 0.7)],
             ['All 145 sequences', h('div', {}, chart, h('p', { class: 'demo-caption' }, 'The street scenes in the first tab are drawings. The answers there, and this chart, are the models’ real output on nuScenes driving images.'))],
         ]);

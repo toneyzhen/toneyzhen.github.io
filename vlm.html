@@ -9,14 +9,14 @@
     <meta property="og:title" content="Memory Made These Models Worse | Toney Zhen">
     <meta property="og:image" content="https://toneyzhen.github.io/images/og-card.jpg?v=3">
     <link rel="icon" href="images/tz.svg" type="image/svg+xml">
-    <link rel="stylesheet" href="style.css?v=58">
-    <link rel="stylesheet" href="case.css">
+    <link rel="stylesheet" href="style.css?v=59">
+    <link rel="stylesheet" href="case.css?v=2">
     <link rel="stylesheet" href="arctic.css?v=10">
-    <script src="arctic.js?v=10"></script>
+    <script src="arctic.js?v=11"></script>
     <link rel="stylesheet" href="lab.css">
-    <script src="demos.js?v=12" defer></script>
+    <script src="demos.js?v=13" defer></script>
     <script src="lab.js?v=4" defer></script>
-    <link rel="stylesheet" href="interactions.css?v=4">
+    <link rel="stylesheet" href="interactions.css?v=5">
 </head>
 <body class="study">
     <header>
@@ -53,9 +53,13 @@
 <details><summary><small>04 &nbsp; Compare</small>Accuracy</summary><p>I compared how often each model reported the pedestrian under the two conditions.</p></details>
 
         </div>
+        <div class="decision">
+            <h2>Separating memory from visibility</h2>
+            <p>A missed pedestrian might simply be hard to see. To isolate the effect of history, I compared each model's answers on the same clear frame with and without the earlier conversation. I then looked at frames it got right alone. With history, Qwen kept only 9 of 43 correct answers and LLaVA kept 64 of 107.</p>
+        </div>
         <div class="findings">
             <div><h2>An early mistake can persist</h2><p>With history, Qwen2.5-VL dropped from 33% to 8% accuracy. LLaVA-OneVision fell from 74% to 52%. Asking the models to reconsider barely helped. Clearing the history did. These results cover two small models on a specific driving task.</p></div>
-            <div><h2>What I'd test next</h2><p>I'd repeat the comparison with larger models and vary how many earlier answers they receive to see when the effect starts.</p></div>
+            <div><h2>What I'd test next</h2><p>The history condition changes both the images and the answers the model sees. I'd keep the earlier images fixed and remove only the prior answers, then repeat with the answers alone. That would help distinguish visual context from the influence of a previous mistake.</p></div>
         </div>
         <div class="study-links">
             <a class="case-link" href="./#project-vlm">Replay a driving sequence &rarr;</a>

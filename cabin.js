@@ -10,7 +10,7 @@ if (standalone) {
     standalone.replaceChildren(template.content.querySelector('.lodge'));
     // The shared cabin sits below an h1 here and below an h2 on the homepage.
     standalone.querySelectorAll('h3').forEach(heading => heading.setAttribute('aria-level', '2'));
-    import('./expedition.js?v=24');
+    import('./expedition.js?v=25');
 }
 
 const board = document.querySelector('.chess');
@@ -47,7 +47,7 @@ moves.forEach(button => {
         const mate = move === 'g7';
         position(move);
         moves.forEach(b => b.setAttribute('aria-pressed', b === button));
-        answer.textContent = mate ? 'Mate! The king on f6 protects the queen.' :
+        answer.textContent = mate ? 'Mate! The queen on g7 covers g8 and h7. The white king on f6 protects the queen, so the black king cannot capture her.' :
             'Check! The king can escape to ' + (move === 'h6' ? 'g8' : 'h7') + '. Try again.';
     };
 });

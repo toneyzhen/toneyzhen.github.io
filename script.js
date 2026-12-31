@@ -330,12 +330,14 @@ if (!navigator.connection?.saveData && !window.matchMedia('(prefers-reduced-moti
         }
     });
 
-    link.addEventListener('click', (e) => {
+    function openResume(e) {
         if (e.ctrlKey || e.metaKey || e.shiftKey) return; // the visitor asked for a new tab or window
         e.preventDefault();
         if (navMenu.classList.contains('open')) setMenu(false);
         open();
-    });
+    }
+    link.addEventListener('click', openResume);
+    document.querySelector('.quick-resume').addEventListener('click', openResume);
 
     let resizeTimer = null;
     window.addEventListener('resize', () => {
@@ -368,14 +370,14 @@ if (!navigator.connection?.saveData && !window.matchMedia('(prefers-reduced-moti
 
 // Load the two interactive sections independently. Direct links can skip the hero.
 (() => {
-    const projects = () => import('./demos.js?v=12').catch(() => {
+    const projects = () => import('./demos.js?v=13').catch(() => {
         document.getElementById('demoStatus').textContent = 'Interactive previews unavailable. The charts and case studies are still available.';
     });
     const personal = () => {
-        import('./expedition.js?v=24').catch(() => {
+        import('./expedition.js?v=25').catch(() => {
             document.getElementById('cabinStatus').textContent = 'Some cabin activities could not load. Refresh to try again.';
         });
-        import('./cabin.js?v=11').catch(() => {
+        import('./cabin.js?v=12').catch(() => {
             document.getElementById('cabinStatus').textContent = 'The cabin controls could not load. Refresh to try again.';
         });
     };

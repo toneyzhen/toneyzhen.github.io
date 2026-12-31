@@ -9,14 +9,14 @@
     <meta property="og:title" content="FabFlix MovieMart | Toney Zhen">
     <meta property="og:image" content="https://toneyzhen.github.io/images/og-card.jpg?v=3">
     <link rel="icon" href="images/tz.svg" type="image/svg+xml">
-    <link rel="stylesheet" href="style.css?v=58">
-    <link rel="stylesheet" href="case.css">
+    <link rel="stylesheet" href="style.css?v=59">
+    <link rel="stylesheet" href="case.css?v=2">
     <link rel="stylesheet" href="arctic.css?v=10">
-    <script src="arctic.js?v=10"></script>
+    <script src="arctic.js?v=11"></script>
     <link rel="stylesheet" href="lab.css">
-    <script src="demos.js?v=12" defer></script>
+    <script src="demos.js?v=13" defer></script>
     <script src="lab.js?v=4" defer></script>
-    <link rel="stylesheet" href="interactions.css?v=4">
+    <link rel="stylesheet" href="interactions.css?v=5">
 </head>
 <body class="study">
     <header>
@@ -53,9 +53,13 @@
 <details><summary><small>04 &nbsp; Query</small>MySQL</summary><p>Full-text queries search the catalog. The deployment also used MySQL replication.</p></details>
 
         </div>
+        <div class="decision">
+            <h2>Where scaling can move the queue</h2>
+            <p>Adding Tomcat instances lets more requests run at once. Each instance also has a connection pool, so adding servers can increase demand on MySQL. I'd size the pools against a shared database connection budget and track how long requests wait for a connection before scaling the application tier again.</p>
+        </div>
         <div class="findings">
-            <div><h2>What the load test measured</h2><p>The deployment sustained about 8,000 requests per minute in Apache JMeter. That describes throughput for the test workload. It doesn't tell us how long the slowest searches took or how many simultaneous shoppers the store could support.</p></div>
-            <div><h2>What I'd test next</h2><p>I'd measure 95th-percentile latency and error rates separately for search and checkout while varying the number of concurrent users.</p></div>
+            <div><h2>What 8,000 requests per minute means</h2><p>The deployment sustained about 8,000 requests per minute in Apache JMeter. That describes throughput for the test workload. It doesn't tell us how long the slowest searches took or how many simultaneous shoppers the store could support.</p></div>
+            <div><h2>What I'd test next</h2><p>I'd replay the same search and checkout mix while changing one variable at a time: first the number of app instances, then the pool size. I'd compare connection wait time, error rate and 95th-percentile latency for each endpoint to see where the queue forms.</p></div>
         </div>
         <div class="study-links">
             <a class="case-link" href="./#project-fabflix">Try the sample movie search &rarr;</a>

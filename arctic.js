@@ -99,8 +99,8 @@
             ['Contact', '#contact', 'get in touch hire'],
             ['View resume', () => byId('resumeLink').click(), 'cv download pdf'],
             ['Skills by project', () => openPanel(true), 'tech stack technologies'],
-            ['RF troubleshooting', 'rf.html', 'AI RF troubleshooting assistant wireless signal faults machine learning computer vision Python PyTorch scikit-learn CNN ResNet deep learning'],
-            ['Driving scene study', 'vlm.html', 'memory made these models worse AV hallucination study machine learning research VLM vision language models Qwen LLaVA Python'],
+            ['RF troubleshooting', 'rf.html', 'AI RF troubleshooting assistant wireless signal fault detection faults machine learning computer vision Python PyTorch scikit-learn CNN ResNet deep learning'],
+            ['Driving scene study', 'vlm.html', 'when AI misses pedestrians memory made these models worse AV hallucination study machine learning research VLM vision language models Qwen LLaVA Python'],
             ['FabFlix MovieMart', 'fabflix.html', 'AWS Docker Kubernetes Java MySQL full stack movie store'],
             ['Draw a digit', 'digits.html', 'neural network classifier machine learning'],
             ['RF capture replay', 'rf.html#lab', 'explore captures'],
@@ -173,6 +173,7 @@
             if (!link) return;
             dialog.close();
         });
+        byId('commands').classList.toggle('mac', /Mac|iPhone|iPad/.test(navigator.platform));
         byId('commands').hidden = byId('skillsMap').hidden = false;
         byId('commands').onclick = () => openPanel(false);
         byId('skillsMap').onclick = () => openPanel(true);

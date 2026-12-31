@@ -106,3 +106,13 @@
     .study nav { font-size: 14px; }
     .study .logo { font-size: 18px; }
 }
+
+.decision { padding:4px 0 4px 22px; border-left:3px solid var(--accent); margin:0 0 36px }
+.decision p { max-width:78ch }
+.study h1, .study h2 { text-wrap:balance }
+.pipeline summary { overflow-wrap:anywhere }
+@media(max-width:600px) {
+    .decision { padding-left:15px; margin-bottom:28px }
+    .study h2 { font-size:23px }
+    .study-links a { min-height:44px; display:inline-flex; align-items:center }
+}

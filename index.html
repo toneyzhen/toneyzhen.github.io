@@ -21,28 +21,29 @@
     <link rel="apple-touch-icon" href="apple-touch-icon.png">
     <link rel="preload" href="fonts/inter.woff2?v=2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="fonts/space-grotesk.woff2?v=2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="style.css?v=58">
+    <link rel="stylesheet" href="style.css?v=59">
     <link rel="stylesheet" href="arctic.css?v=10">
-    <link rel="stylesheet" href="interactions.css?v=4" media="print" onload="this.media='all'">
+    <link rel="stylesheet" href="interactions.css?v=5" media="print" onload="this.media='all'">
     <noscript><style>
         @media(max-width:768px) {
             header { position:static }
             header nav.container { flex-flow:column; align-items:center }
             #navToggle, .tools { display:none }
+            header:has(.quick-resume) #navMenu li:last-child { display:block }
             #navMenu { display:flex; position:static; flex-flow:row wrap; justify-content:center; width:100%; gap:0 14px }
             #navMenu li { border:0 }
             #navMenu a { padding-block:10px }
         }
         #roomTabs, #spots, #skillsMap { display:none }
     </style></noscript>
-    <noscript><link rel="stylesheet" href="interactions.css?v=4"></noscript>
+    <noscript><link rel="stylesheet" href="interactions.css?v=5"></noscript>
     <script>if (navigator.connection?.saveData) document.documentElement.dataset.save = ""; try { document.documentElement.classList.toggle('day', localStorage.getItem('tz-sky') === 'day'); } catch {}</script>
-    <script src="arctic.js?v=10" defer fetchpriority="low"></script>
+    <script src="arctic.js?v=11" defer fetchpriority="low"></script>
     <link rel="stylesheet" href="landscape.css?v=4">
     <script src="landscape.js?v=5" defer fetchpriority="low"></script>
-    <script src="script.js?v=25" defer></script>
-    <link rel="stylesheet" href="portfolio.css?v=9">
-    <script defer src="portfolio.js?v=4"></script>
+    <script src="script.js?v=26" defer></script>
+    <link rel="stylesheet" href="portfolio.css?v=11">
+    <script defer src="portfolio.js?v=5"></script>
 </head>
 <body>
     <div class="snowflakes" id="snowflakes" aria-hidden="true"></div>
@@ -64,6 +65,7 @@
                 <li><a href="Toney_Resume.pdf" class="nav-resume-btn" id="resumeLink" target="_blank" rel="noopener">Resume</a></li>
             </ul>
             <div class="tools">
+                <a class="quick-resume nav-resume-btn" href="Toney_Resume.pdf" target="_blank" rel="noopener">Resume</a>
                 <button class="sky-switch" type="button" aria-label="Switch to daylight" title="Switch to daylight" hidden>
                     <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
                     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 14A9 9 0 0 1 10 3.2 9 9 0 1 0 20.8 14Z"/></svg>
@@ -104,7 +106,7 @@
                 <div class="intro-text">
                     <h1><img src="images/thumbsup.webp" alt="" width="240" height="320" fetchpriority="high"> Toney Zhen</h1>
                     <p class="hero-status"><span class="status-dot" aria-hidden="true"></span>Open to full-time AI/ML engineering roles · Graduating May 2027</p>
-                    <p>I'm an AI/ML engineer from Whittier, California, and I love building software that solves real problems.</p>
+                    <p>I'm an AI/ML engineer from Whittier, California, currently pursuing my master's in Artificial Intelligence at San José State University.</p>
                     <p>Lately, I've been using computer vision to diagnose wireless signal faults and studying how vision-language models respond to their own mistakes in driving scenes.</p>
                     <p>I'm always excited for what's next, especially alongside people who are just as curious.&nbsp;❄️</p>
                     <div class="quote">
@@ -128,14 +130,14 @@
             <div class="projects-grid">
                 <article class="project-card" id="project-rf">
                     <div class="project-content">
-                        <h3>AI RF Troubleshooting Assistant</h3>
+                        <h3>Wireless Signal Fault Detection</h3>
                         <p class="project-kind">Ongoing master's project · computer vision</p>
-                        <p>I fine-tuned a ResNet-18 to identify seven wireless signal faults from test plots for our team's diagnostic assistant.</p>
+                        <p>I fine-tuned ResNet-18 to identify seven radio frequency (RF) faults from the plots engineers use to diagnose wireless signals.</p>
                         <ul class="project-metrics" aria-label="Results">
-                            <li><strong>0.975</strong> macro-F1</li>
+                            <li><strong>0.975</strong> macro-F1 vs. 0.940 baseline</li>
                             <li><strong>14,000+</strong> labeled plot images</li>
                         </ul>
-                        <p class="project-limit"><strong>Main limitation:</strong> IQ imbalance, at 0.867 F1. The other six problems score 0.979 or higher.</p>
+                        <p class="project-limit"><strong>Hardest fault:</strong> IQ imbalance scored 0.867 F1. The other six scored at least 0.979.</p>
                         <div class="project-tags">
                             <span class="tag">Python</span>
                             <span class="tag">PyTorch</span>
@@ -143,7 +145,7 @@
                         </div>
                         <div class="project-actions">
                             <a class="case-link" aria-label="Read case study on RF troubleshooting" href="rf.html">Read case study <span aria-hidden="true">&rarr;</span></a>
-                            <a class="lab-link" href="rf.html#lab">Explore captures</a>
+                            <a class="lab-link" href="rf.html#lab">Test fault thresholds</a>
                         </div>
                     </div>
                     <div class="project-img" data-demo="rf"><img class="figure" src="images/rf-faults.svg" alt="Bar chart of test F1 by fault: additive noise, phase noise and low signal power 1.000, compression 0.995, LO leakage 0.982, symbol clock error 0.979, IQ imbalance 0.867" width="640" height="380" loading="lazy" decoding="async"></div>
@@ -151,7 +153,7 @@
 
                 <article class="project-card" id="project-vlm">
                     <div class="project-content">
-                        <h3>When Memory Misleads Vision-Language Models</h3>
+                        <h3>When AI Misses Pedestrians</h3>
                         <p class="project-kind">AV Hallucination Study · AI safety · vision-language models</p>
                         <p>I tested whether two vision-language models could spot a pedestrian after missing them in earlier frames.</p>
                         <ul class="project-metrics" aria-label="Results">
@@ -237,8 +239,8 @@
                         <div class="work-org"><span class="work-logo uci"><img src="images/uci.webp" alt="" width="241" height="58" loading="lazy" decoding="async"></span>Pan Research Group · UC Irvine</div>
                         <h3>AI/ML Research Assistant</h3>
                         <p class="work-date">Oct 2023 – Jan 2025 · Irvine, CA</p>
-                        <ul class="work-results"><li>79% accuracy</li><li>300+ labeled images</li><li>1 of 2 undergraduate researchers</li></ul>
-                        <ul class="work-points"><li>I trained a PyTorch model to detect grain boundaries in microscope images, replacing a slow manual step.</li><li>I ran LAMMPS simulations and used NumPy and SciPy to predict higher-resolution images from electron micrographs.</li></ul>
+                        <ul class="work-results"><li>79% accuracy on grain boundary detection</li><li>300+ labeled images</li></ul>
+                        <ul class="work-points"><li>I trained a PyTorch model on labeled electron micrographs to automate the manual task of locating boundaries between crystal grains.</li><li>I ran materials simulations in LAMMPS and used NumPy and SciPy to predict how the same sample would look under higher-resolution microscopy.</li><li>As one of two undergraduate researchers, I reviewed results weekly with faculty and graduate students to refine the models.</li></ul>
                         <ul class="project-tags" aria-label="Skills"><li class="tag">PyTorch</li><li class="tag">NumPy</li><li class="tag">SciPy</li><li class="tag">Matplotlib</li><li class="tag">LAMMPS</li></ul>
                     </div>
                     <figure class="work-art">
@@ -281,9 +283,8 @@
                         <div class="work-org"><span class="work-logo fgdc"><img src="images/fgdc.webp" alt="" width="223" height="101" loading="lazy" decoding="async"></span>Federal Geographic Data Committee</div>
                         <h3>Applied Science Research Intern</h3>
                         <p class="work-date">Sep 2023 – May 2024 · Remote</p>
-                        <ul class="work-results"><li>Hours saved on manual work</li><li>Dozens of locations</li></ul>
-                        <ul class="work-points"><li>I wrote scripts to automate spreadsheet updates and keep records consistent.</li><li>I gathered geographic data from multiple online services and organized it by location.</li></ul>
-                        <ul class="project-tags" aria-label="Skills"><li class="tag">Scripting</li><li class="tag">Spreadsheet automation</li><li class="tag">Geographic data</li></ul>
+                        <ul class="work-points"><li>I combined geographic records from multiple online services into spreadsheets covering dozens of locations.</li><li>I wrote scripts to update the records by location, saving hours of repetitive spreadsheet work and keeping entries consistent across updates.</li></ul>
+                        <ul class="project-tags" aria-label="Skills"><li class="tag">Spreadsheet automation</li><li class="tag">Geographic data</li></ul>
                     </div>
                     <figure class="work-art">
                         <svg viewBox="0 0 360 290" aria-hidden="true">
@@ -424,6 +425,7 @@
                             <h3>My travels</h3>
                             <p class="log-meta" id="globePanelMeta"></p>
                             <select id="placePicker" aria-label="Choose a place to visit" disabled><option value="">Choose a place</option></select>
+                            <button type="button" id="resetGlobe">Reset view</button>
                             <div class="globe-selected" id="globeSelected" aria-live="polite">
                                 <p class="log-hint">Drag to spin. Select a highlighted place to see where I’ve been.</p>
                             </div>
@@ -440,6 +442,7 @@
                         </div>
                         <div class="shelf-ledge" aria-hidden="true"></div>
                         <p class="log-hint shelf-foot">
+                            <select hidden id="bookPicker" aria-label="Choose a book by title"><option value="">Browse all titles</option></select>
                             <span id="shelfHint">Select a book to see my notes.</span>
                             <a class="shelf-free" href="https://archive.org/details/texts" target="_blank" rel="noopener">Read books free on the Internet Archive</a>
                         </p>

@@ -79,7 +79,7 @@ nav {
     white-space: nowrap; /* never wrap the name; the links tighten instead */
     font-size: 22px;
     font-weight: bold;
-    color: var(--accent);
+    color: var(--heading);
     text-decoration: none;
     display: flex;
     align-items: center;
@@ -90,8 +90,6 @@ h1, h2, h3, .logo {
     font-family: 'Space Grotesk', Inter, sans-serif;
     letter-spacing: -.035em;
 }
-
-.logo { color: var(--heading); }
 
 .logo::before {
     content: "";
@@ -107,7 +105,7 @@ nav li:not(:last-child) a {
 }
 
 nav li:not(:last-child) a:is(:hover, [aria-current]) {
-    background-size: 100% 2px;
+    background-size: 100% 3px;
 }
 
 nav ul {
@@ -626,8 +624,8 @@ h2::after {
 .tag {
     background: var(--chip-bg);
     color: var(--chip-text);
-    padding: 5px 12px;
-    border-radius: 20px;
+    padding: 4px 10px;
+    border-radius: 8px;
     font-size: 12px;
     font-weight: 500;
     border: 1px solid var(--ice-border);
@@ -1094,7 +1092,7 @@ h2::after {
     }
 
     .contact-value {
-        font-size: 12px;
+        font-size: 13px;
     }
 }
 
@@ -2251,7 +2249,6 @@ a.log-meta:hover {
     background:#fff; color:#071525; padding:12px 20px; border-radius:8px;
 }
 main :is(a, button, input, summary, [tabindex="0"]) { scroll-margin-top:calc(var(--header-h, 64px) + 12px) }
-:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px }
 #main:focus, section[tabindex="-1"]:focus { outline:none }
 #main { scroll-margin-top: var(--header-h,64px) }
 .resume-text { max-width:65ch; width:100%; overflow-wrap:anywhere; color:#e3ebee; line-height:1.55 }
@@ -2617,7 +2614,6 @@ main :is(a, button, input, summary, [tabindex="0"]) { scroll-margin-top:calc(var
     height: auto;
     min-width: 0;
     padding: 20px;
-    background: var(--section-alt-bg);
 }
 
 @media (max-width: 600px) {
@@ -2903,8 +2899,8 @@ main :is(a, button, input, summary, [tabindex="0"]) { scroll-margin-top:calc(var
 }
 
 .demo-plots figcaption {
-    color: var(--muted);
-    font-size: 12px;
+    color: var(--text);
+    font-size: 13px;
     line-height: 1.25;
     text-align: center;
 }

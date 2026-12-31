@@ -1,5 +1,4 @@
 
-#bookshelf, #musicCard, #globeCard, #ghCard { scroll-margin-top: calc(var(--header-h,64px) + 18px); }
 #copyEmail.copied { background: #123c44; color: #c0e8ed; }
 #copyEmail.copied::before { content: "✓"; }
 #copyEmail.copied svg { display: none; }

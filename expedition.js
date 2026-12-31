@@ -82,7 +82,15 @@
         }
 
         $('shelfEmpty').remove();
+        const picker = $('bookPicker');
+        picker.hidden = false;
+        picker.onchange = () => {
+            if (!picker.value) return;
+            openBook(Number(picker.value));
+            picker.value = '';
+        };
         books.forEach((book, i) => {
+            picker.add(new Option(book.title + ' by ' + book.author, String(i)));
             const spine = el('button', 'shelf-book' + (book.reading ? ' reading' : ''));
             spine.type = 'button';
             spine.style.setProperty('--spine', spineColor(book));
@@ -289,6 +297,10 @@
         const picker = $('placePicker');
         picker.disabled = !places.length;
         for (const place of places) picker.add(new Option(place.name, place.name));
+        $('resetGlobe').onclick = () => {
+            picker.value = '';
+            picker.dispatchEvent(new Event('change'));
+        };
         picker.onchange = () => {
             if (picker.value) return selectPlace(picker.value);
             selected = null;
@@ -618,7 +630,6 @@
         if (!total) return;
         $('ghTotal').textContent = total.toLocaleString();
         $('ghCard').hidden = false;
-        if (location.hash === '#ghCard') $('ghCard').scrollIntoView({behavior:'instant'});
     }
 
     // Each card stays hidden if its data can't be loaded
