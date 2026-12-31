@@ -16,3 +16,11 @@ jobs:
       - run: node scripts/test_demos.cjs
       - run: node scripts/test_token_card.cjs
       - run: node scripts/test_site.cjs
+
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+      - run: npm install --no-save puppeteer-core@26
+      - run: node scripts/test_navigation.cjs

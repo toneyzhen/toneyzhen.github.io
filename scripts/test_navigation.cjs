@@ -1,4 +1,4 @@
-// Optional browser regression suite. Requires puppeteer-core and Chrome.
+// Browser regression suite. Needs Chrome and: npm install --no-save puppeteer-core@26
 // Run node scripts/test_navigation.cjs with CHROME_PATH set for nonstandard installations.
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
@@ -70,15 +70,14 @@ async function run() {
         await p.keyboard.press('Tab');
         await p.keyboard.press('Escape');
         await focused('#navToggle');
-        await p.click('#navToggle');
-        await p.click('#resumeLink');
+        await p.click('.quick-resume');
         await p.waitForSelector('.resume-text h3');
         assert.ok(await p.evaluate(() => document.querySelector('.resume-close').getBoundingClientRect().bottom <
             document.querySelector('#resumeMode').getBoundingClientRect().top));
         await p.click('#resumeMode');
         await p.waitForSelector('.resume-page canvas');
         await p.click('.resume-close');
-        await focused('#navToggle');
+        await focused('.quick-resume');
 
         await visit('#projects');
         await loaded();
@@ -91,6 +90,17 @@ async function run() {
         await focused('#project-rf .case-link');
         await p.waitForSelector('#reader iframe', {hidden:true});
         assert.equal(p.url(),url+'#projects');
+        // Reloading keeps the open study, and closing it afterwards doesn't bring it back.
+        await open('rf');
+        await p.reload();
+        await p.waitForSelector('#reader[open]:not([aria-busy]) iframe');
+        await p.click('#reader .viewer-bar button');
+        await p.waitForFunction(() => !history.state?.reader);
+        await open('vlm');
+        await p.click('#reader .viewer-bar button');
+        await p.waitForFunction(() => !history.state?.reader);
+        await p.evaluate(() => new Promise(done => setTimeout(done, 300)));
+        assert.equal(await p.$eval('#reader', el => el.open), false);
         for (const [id,label] of [['rf','Hide a plot'],['fabflix','Try the search'],['vlm','How it works']]) {
             console.log('Checking return from', id);
             await open(id);
@@ -127,10 +137,32 @@ async function run() {
         assert.ok(await p.$eval('#puzzle', el => !el.hidden));
         await p.click('.chess [title="g7"]');
         assert.match(await p.$eval('#answer', el => el.innerText), /Mate!/);
+        // The cabin is loaded now, so its own link handler has to move the focus.
+        await p.click('#commands');
+        await p.type('#query','record player');
+        await p.keyboard.press('Enter');
+        await focused('#roomInfo');
+        assert.ok(await p.$eval('#musicCard', el => !el.hidden));
+        await p.click('#commands');
+        await p.mouse.click(3, 840);
+        await p.waitForSelector('#explorer:not([open])');
         await p.click('#roomTabs [data-object=globe]');
         await p.waitForSelector('#placePicker:enabled');
         await p.select('#placePicker','California');
         assert.match(await p.$eval('#globeSelected', el => el.innerText), /California/);
+        await p.click('#resetGlobe');
+        assert.equal(await p.$eval('#placePicker', el => el.value), '');
+        assert.match(await p.$eval('#globeSelected', el => el.innerText), /Drag to spin/);
+        await p.click('#roomTabs [data-object=books]');
+        await p.waitForSelector('#bookPicker option[value="0"]');
+        await p.select('#bookPicker', '0');
+        assert.ok(await p.$eval('#bookTitle', el => el.innerText.trim().length > 0 && el.offsetWidth > 0));
+        // Reaching the last book disables Next; the keyboard has to keep working.
+        await p.focus('#bookNext');
+        while (await p.$eval('#bookNext', el => !el.disabled)) await p.keyboard.press('Enter');
+        await focused('#bookPrev');
+        await p.keyboard.press('Escape');
+        await p.waitForFunction(() => document.getElementById('bookDetail').hidden);
         await p.setJavaScriptEnabled(false);
         await visit('');
         assert.ok(await p.$eval('#navMenu',el=>el.offsetHeight>0));
