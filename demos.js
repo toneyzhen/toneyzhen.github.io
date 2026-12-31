@@ -46,18 +46,19 @@
         mount(box, tabs.bar, stack(views.map(([, node]) => node)));
         tabs.set(0);
         built = true;
+        box.dispatchEvent(new Event('demoready', {bubbles: true}));
         return tabs.bar;
     }
 
     // "How it works": a small mock of the project that changes step by step, with a slider and a caption per step.
-    // It plays once, from step 1 to the end, while it crosses the middle of the screen. With reduced motion it waits on the result.
+    // Start on the result. Replay and step controls work without automatic motion.
     // draw(i) updates the mock for step i (1-based). A caption can be a function, for mocks whose scenario the visitor picks.
     // The returned element's restart() plays it again from step 1, after the visitor picks a new scenario or tab.
     function walkthrough(title, parts, caps, draw) {
         const n = caps.length;
         const range = h('input', { type: 'range', min: 1, max: n, value: n, 'aria-label': 'Step through how it works' });
         const count = h('span', { class: 'demo-walk-n' });
-        const cap = h('span');
+        const cap = h('span', { 'aria-live': 'polite' });
         const mock = h('div', { class: 'demo-walk-mock' }, h('p', { class: 'demo-walk-bar' }, title), ...parts);
         const line = h('p', { class: 'demo-caption' }, count, cap);
         const el = h('div', { class: 'demo-walk' }, mock, range, line);
@@ -71,7 +72,7 @@
         const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
         const at = () => Number(range.value);
         let timer = 0;
-        let paused = calm;
+        let paused = true;
         const button = h('button', { type: 'button', class: 'replay' });
         const label = () => { button.textContent = timer ? 'Pause' : at() === n ? 'Replay' : 'Play'; };
         const stop = () => { clearTimeout(timer); timer = 0; label(); };
@@ -87,6 +88,7 @@
         // Keep the tallest height of any step in any scenario, so nothing moves while it plays or when the scenario changes.
         el.each = (measure) => measure();
         const reserve = () => {
+            cap.setAttribute('aria-live', 'off');
             const from = at();
             const parts = [mock, line];
             const tallest = [0, 0];
@@ -99,6 +101,7 @@
             });
             parts.forEach((p, k) => { p.style.minHeight = `${tallest[k]}px`; });
             go(from);
+            cap.setAttribute('aria-live', 'polite');
         };
         const play = () => { stop(); paused = false; next(); };
         button.onclick = () => {
@@ -109,7 +112,7 @@
         range.addEventListener('input', () => { paused = true; go(at()); stop(); });
         el.restart = () => { go(calm ? n : 1); if (!calm) play(); };
         count.before(button);
-        go(calm ? n : 1);
+        go(n);
         label();
         // Measure when it first appears and whenever its width changes, such as when a phone is turned.
         if ('ResizeObserver' in window) {
@@ -128,7 +131,7 @@
         }
         return el;
     }
-    // Parts of later steps show faintly, and screen readers skip them until their step.
+    // Reserve space for later steps without exposing unreadable content.
     const setOff = (node, off) => { node.classList.toggle('off', off); node.setAttribute('aria-hidden', String(off)); };
     const reveal = (i, pairs) => pairs.forEach(([node, from]) => setOff(node, from > i));
     const row = (key, ...value) => h('div', { class: 'demo-walk-row' }, h('span', { class: 'demo-walk-key' }, key), h('span', {}, ...value));
@@ -194,8 +197,9 @@
 
     // One small chart per plot type, drawn from the capture's own trace.
     function rfPlots(c) {
-        const box = (label, kids) => {
-            const svg = s('svg', { viewBox: '0 0 100 64', class: 'demo-trace', 'aria-hidden': 'true' });
+        const extent = values => Math.min(...values).toFixed(1) + ' to ' + Math.max(...values).toFixed(1);
+        const box = (label, summary, kids) => {
+            const svg = s('svg', { viewBox: '0 0 100 64', class: 'demo-trace', role: 'img', 'aria-label': summary });
             svg.append(...kids);
             return h('figure', {}, svg, h('figcaption', {}, label));
         };
@@ -203,10 +207,10 @@
             points: values.map((v, i) => `${(3 + (i * 94) / (values.length - 1)).toFixed(1)},${(61 - ((Math.min(hi, Math.max(lo, v)) - lo) / (hi - lo)) * 58).toFixed(1)}`).join(' '),
         });
         return [
-            box('Spectrum', [line(c.spectrum, -100, -40)]),
-            box('Constellation', [s('path', { d: c.points.map(([x, y]) => `M${(50 + x * 21).toFixed(1)} ${(32 - y * 21).toFixed(1)}h0`).join('') })]),
-            box('Error by symbol', [line(c.evmSymbol, -45, -15)]),
-            box('Error by subcarrier', [line(c.evmTone, -45, -15)]),
+            box('Spectrum', 'Range ' + extent(c.spectrum), [line(c.spectrum, -100, -40)]),
+            box('Constellation', c.points.length + ' points, horizontal range ' + extent(c.points.map(p => p[0])) + ', vertical range ' + extent(c.points.map(p => p[1])), [s('path', { d: c.points.map(([x, y]) => `M${(50 + x * 21).toFixed(1)} ${(32 - y * 21).toFixed(1)}h0`).join('') })]),
+            box('Error by symbol', 'Range ' + extent(c.evmSymbol), [line(c.evmSymbol, -45, -15)]),
+            box('Error by subcarrier', 'Range ' + extent(c.evmTone), [line(c.evmTone, -45, -15)]),
         ];
     }
 
@@ -276,6 +280,7 @@
 
     function rf(box) {
         const f1 = (label, options) => swapBars(label, FAULTS.map(([name]) => name), options, (v) => v.toFixed(3), (v, k) => RF_F1.all[k] - v > 0.05);
+        box.setAttribute('aria-busy', 'true');
         fetch('data/rf-cases.json')
             .then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
             .then((data) => tabbed(box, 'RF assistant demo', [
@@ -289,7 +294,11 @@
                     ['Random forest', RF_F1.forest, 'Average F1 0.940, using numbers the tester already computes. It is slightly better on IQ imbalance and worse on clock error and phase noise.'],
                 ])],
             ]))
-            .catch((err) => console.warn('RF demo:', err)); // the static chart stays
+            .catch(() => {
+                box.classList.add('unavailable');
+                box.append(h('p', {role: 'status'}, 'Interactive captures unavailable. Showing recorded results.'));
+            })
+            .finally(() => box.removeAttribute('aria-busy'));
     }
 
     // --- AV Hallucination Study: real replies from results/*.jsonl; the person is in clear view from frame 3 of 6 ---
@@ -438,21 +447,7 @@
     }
     const BUILD = { rf, vlm, fabflix, toneyhq };
     const boxes = document.querySelectorAll('[data-demo]');
-    const waiting = new Set(boxes);
-    const build = (box) => { if (waiting.delete(box)) BUILD[box.dataset.demo](box); };
-    if (!('IntersectionObserver' in window)) return boxes.forEach(build);
-    // Only initialize demos near the viewport, including on direct section links.
-    const io = new IntersectionObserver((entries) => entries.forEach((e) => {
-        if (!e.isIntersecting) return;
-        io.unobserve(e.target);
-        build(e.target);
-    }), { rootMargin: '400px 0px' });
-    boxes.forEach(box => {
-        io.observe(box);
-        const disclosure = box.closest('details');
-        if (disclosure?.open) build(box);
-        else disclosure?.addEventListener('toggle', () => {
-            if (disclosure.open) build(box);
-        });
-    });
+    // The module itself loads near Projects. Mount the three cards together so
+    // scrolling past them cannot insert full panels above a later destination.
+    boxes.forEach(box => BUILD[box.dataset.demo](box));
 })();

@@ -23,14 +23,25 @@
     });
 
     // Keep real links for sharing, opening a tab and standalone navigation.
-    function read(url, title) {
+    // One same-address history entry for the reader. Moving between studies
+    // replaces its contents, and Back returns to the original card.
+    let opener;
+    function read(url, title, restoring = false) {
+        if (!reader.open) {
+            opener = document.activeElement;
+            if (!restoring) history.pushState({reader: url.pathname + url.hash}, '');
+        } else {
+            history.replaceState({reader: url.pathname + url.hash}, '');
+        }
         reader.querySelector('strong').textContent = title;
         reader.querySelector('a').href = url.href;
         reader.querySelector('iframe')?.remove();
         const frame = document.createElement('iframe');
+        reader.setAttribute('aria-busy', 'true');
         frame.title = title;
         frame.src = url.href;
         frame.onload = () => {
+            reader.removeAttribute('aria-busy');
             const doc = frame.contentDocument;
             if (!doc) return;
             doc.querySelector('header')?.remove();
@@ -42,8 +53,48 @@
         };
         reader.append(frame);
         show(reader);
+        reader.querySelector('button').focus({preventScroll:true});
     }
-    reader.onclose = () => reader.querySelector('iframe')?.remove();
+    window.addEventListener('popstate', () => {
+        if (history.state?.reader) {
+            const url = new URL(history.state.reader, home);
+            const title = pages[url.pathname.slice(home.pathname.length)];
+            if (title && url.origin === home.origin) read(url, title, true);
+        } else if (reader.open) reader.close();
+    });
+    let returnTo;
+    reader.onclose = () => {
+        reader.querySelector('iframe')?.remove();
+        opener?.focus({preventScroll: true});
+        if (history.state?.reader) {
+            if (returnTo) window.addEventListener('popstate', returnTo, {once: true});
+            history.back();
+        } else returnTo?.();
+        returnTo = null;
+    };
+    function activateDemo(hash) {
+        const index = hash === '#project-vlm' ? 0 : 1;
+        const box = get(hash.slice(1))?.querySelector('[data-demo]');
+        if (!box) return;
+        function select() {
+            const tab = box.querySelector('.demo-tabs')?.children[index];
+            if (!tab) return;
+            box.dispatchEvent(new Event('demoactivate', {bubbles:true}));
+            tab.click();
+            tab.focus({preventScroll: true});
+            box.scrollIntoView({block:'start', behavior:'instant'});
+        }
+        if (box.classList.contains('is-demo')) select();
+        else box.addEventListener('demoready', select, {once: true});
+    }
+    // A standalone case study can return to its demo in the same tab.
+    try {
+        const intent = sessionStorage.getItem('returnDemo');
+        sessionStorage.removeItem('returnDemo');
+        if (intent && intent === location.hash) {
+            activateDemo(intent);
+        }
+    } catch { /* storage is optional */ }
     function route(e) {
         const link = e.target.closest('a');
         if (!link || !link.href || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.altKey || e.shiftKey || link.target || link.hasAttribute('download')) return;
@@ -60,9 +111,8 @@
             read(url, pages[key]);
         } else if (embedded && !key) {
             e.preventDefault();
+            returnTo = () => requestAnimationFrame(() => activateDemo(url.hash));
             reader.close();
-            const demo = get(url.hash.slice(1))?.querySelector('[data-demo]');
-            demo?.scrollIntoView({block:'center'});
         }
     }
     document.addEventListener('click', route);

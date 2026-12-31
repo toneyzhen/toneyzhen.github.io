@@ -218,3 +218,12 @@ html:has(dialog[open]) { overflow:hidden }
 
 /* Skip off-screen layout/paint work for the bottom mountain scene until scrolled near. */
 #contact { content-visibility:auto; contain-intrinsic-size:auto 480px }
+
+@media (pointer:coarse) {
+    .briefs :is(a, button), .token-card a, .project-actions a, #roomTabs button, .moves button,
+    .project-img.is-demo button, .demo-walk input[type=range], .viewer-bar a {
+        display:inline-flex; align-items:center; min-height:44px;
+    }
+    .briefs a.side-code, .moves button { min-width:44px; justify-content:center }
+    #navMenu { max-height:calc(100dvh - var(--header-h,65px)); overflow-y:auto }
+}

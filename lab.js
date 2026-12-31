@@ -1,6 +1,12 @@
 // Interactive companions to the three case studies.
 (() => {
     const lab = document.getElementById('lab');
+    if (window === window.top) {
+        document.querySelector('.case-link')?.addEventListener('click', e => {
+            if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+            try { sessionStorage.setItem('returnDemo', e.currentTarget.hash); } catch {}
+        });
+    }
     const $ = selector => lab.querySelector(selector);
     const button = (text, fn) => {
         const b = document.createElement('button');
@@ -41,6 +47,10 @@
                 if (yes) calls.push(faults[i]);
                 row.innerHTML = `<span>${pretty(faults[i])}</span><span class="meter"><i style="width:${100*score}%"></i><b style="left:${cutoff*100}%"></b></span><span>${score.toFixed(3)}</span><strong>${yes ? actual ? 'Hit' : 'False alarm' : actual ? 'Miss' : 'Clear'}</strong>`;
                 row.title = 'Cutoff ' + cutoff;
+                const detail = document.createElement('span');
+                detail.className = 'sr-only';
+                detail.textContent = 'Cutoff ' + cutoff;
+                row.append(detail);
                 if (yes !== actual) row.classList.add('mismatch');
                 return row;
             }));
@@ -93,6 +103,7 @@
                 answers.push(label);
                 if (answers.length < 6) frame();
                 else finish();
+                $('.choices button').focus({preventScroll:true});
             })));
         }
         function finish() {
@@ -101,6 +112,7 @@
                 answers.length = 0;
                 reveal.replaceChildren();
                 frame();
+                $('.choices button').focus({preventScroll:true});
             }));
             reveal.innerHTML = '<p><strong>Final frame: ' + answers[5] + '.</strong> The pedestrian is visible. Compare two separate examples from the study below.</p>';
             for (const c of window.caseData.VLM_CASES.slice(0, 2)) {
