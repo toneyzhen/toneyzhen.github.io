@@ -104,7 +104,7 @@ nav.container { gap: clamp(12px, 2vw, 30px); }
 :is(#projects,#experience,#about)::before {
     content: "";
     position: absolute;
-    inset: 0 0 auto;
+    inset: var(--section-space) 0 auto;
     height: 120px;
     background: var(--scene) center bottom / max(100%, 920px) 100% no-repeat;
     pointer-events: none;
