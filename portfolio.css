@@ -1,27 +1,27 @@
 html { scrollbar-gutter:stable }
 html:has(dialog[open]) { overflow:hidden }
 .viewer, .lodge {
-    --text:#dce8f5; --heading:#f0f7ff; --muted:#b4c9dd; --faint:#a5b8d1;
-    --accent:#83e5ed; --section-alt-bg:#071425; --card-bg:#10233a; --divider:#304962;
-    background:#0a192d; color:var(--text); border:1px solid #38526c;
-    border-radius:22px; overflow:hidden;
+    --text:#e3ebee; --heading:#f4f9fb; --muted:#bacfd7; --faint:#abc1cb;
+    --accent:#9bcfd5; --section-alt-bg:#08202a; --card-bg:#11313f; --divider:#305362;
+    background:#0b2632; color:var(--text); border:1px solid #385d6c;
+    border-radius:8px; overflow:hidden;
 }
 .viewer {
     margin:auto; padding:0; width:min(94vw,760px); max-height:92dvh;
     overflow:auto; overscroll-behavior:contain;
 }
-.viewer::backdrop { background:#020816c9; backdrop-filter:blur(6px) }
+.viewer::backdrop { background:#03141cc9; backdrop-filter:blur(6px) }
 .viewer-bar {
     position:sticky; top:0; z-index:20; display:flex; align-items:center;
-    gap:12px; padding:6px 10px 6px 20px; background:#10233a; border-bottom:1px solid #304962;
+    gap:12px; padding:6px 10px 6px 20px; background:#11313f; border-bottom:1px solid #305362;
 }
 .viewer-bar strong { margin-right:auto; line-height:1.25 }
 .viewer-bar a { color:var(--accent); white-space:nowrap; font-size:14px }
 .viewer-bar button,.moves button {
-    border:1px solid #46637e; border-radius:50%; background:#192f49; color:white;
+    border:1px solid #4e6a76; border-radius:50%; background:#193b49; color:white;
     width:44px; height:44px; cursor:pointer; font-size:24px; flex:none;
 }
-.viewer-bar button:hover,.moves button:hover { background:#33516e }
+.viewer-bar button:hover,.moves button:hover { background:#335d6e }
 #reader { width:min(96vw,1140px); height:92dvh; overflow:hidden }
 #reader[open] { display:flex; flex-direction:column }
 #reader iframe { flex:1; width:100%; min-height:0; border:none }
@@ -37,7 +37,7 @@ html:has(dialog[open]) { overflow:hidden }
 .hq-body { padding:16px 22px; font-size:15px; line-height:1.5 }
 .hq-body .project-tags { margin:12px 0 18px }
 .hq-body .demo-caption { margin-top:8px }
-.lodge { display:grid; grid-template-columns:56% minmax(0,1fr); max-width:1140px; margin:26px auto; scroll-margin-top:60px; box-shadow:0 18px 48px #04091242 }
+.lodge { --accent:#e9b765; display:grid; grid-template-columns:56% minmax(0,1fr); margin:26px 0; scroll-margin-top:60px }
 .scene { position:relative; align-self:center }
 .scene img:first-child { width:100%; height:auto; display:block }
 .little-pip { position:absolute; width:16%; height:auto; left:53%; top:72% }
@@ -46,12 +46,12 @@ html:has(dialog[open]) { overflow:hidden }
     content:''; display:block; margin:auto; width:10px; height:10px; border-radius:50%;
     background:#ffefbe; border:2px solid white; box-shadow:0 0 0 5px #fff3cd30,0 0 18px 4px #ffb654;
 }
-#spots button[aria-pressed=true]::after { background:#74fffa; box-shadow:0 0 0 6px #48eff655,0 0 22px #69ffff }
+#spots button[aria-pressed=true]::after { background:#93d8e0; box-shadow:0 0 0 6px #6fc5cf55,0 0 22px #8bd5dd }
 #spots button:focus-visible { outline:3px solid white }
 #spots button::before {
     content:attr(data-hint); position:absolute; bottom:calc(50% + 18px); left:50%;
     transform:translateX(-50%); padding:7px 11px; border-radius:9px; white-space:nowrap;
-    color:white; background:#071529f5; box-shadow:0 3px 14px #0005; font:600 13px Inter,sans-serif;
+    color:white; background:#08222ef5; box-shadow:0 3px 14px #0005; font:600 13px Inter,sans-serif;
     visibility:hidden; pointer-events:none; z-index:2;
 }
 #spots [data-object=goals]::before { left:auto; right:0; transform:none }
@@ -62,15 +62,15 @@ html:has(dialog[open]) { overflow:hidden }
 .room-info {
     align-self:center; height:clamp(354px,32vw,374px); min-width:0; overflow:auto;
     display:grid; align-items:safe center; grid-template-columns:minmax(0,1fr);
-    font-size:15px; line-height:1.5; background:radial-gradient(ellipse at top right,#16314b,transparent 75%);
+    font-size:15px; line-height:1.5; background:none;
 }
 .room-info [hidden] { display:none!important }
 .room-info h3 { color:white; font:650 24px/1.15 'Space Grotesk',sans-serif }
-.room-info a { color:#97edf1 }
+.room-info a { color:#abd8dd }
 .room-copy { padding:clamp(20px,3vw,38px) }
 .room-copy small { color:#ffc486; text-transform:uppercase; letter-spacing:.16em; font-weight:650; font-size:12px }
 .room-copy h3 { font-size:clamp(26px,2.5vw,34px); margin:10px 0 }
-.room-copy p { font-size:16px; color:#d2e1ed }
+.room-copy p { font-size:16px; color:#dae2e5 }
 #pip { text-align:center }
 #laptop { padding:16px 24px }
 #laptop img { display:block; margin:12px auto 0; height:auto; width:min(100%,310px); border-radius:8px }
@@ -89,7 +89,7 @@ html:has(dialog[open]) { overflow:hidden }
 #puzzle h3 a { font:500 13px Inter,sans-serif }
 #puzzle p { margin:5px auto }
 .moves button { font-size:15px; margin:0 4px; width:40px; height:40px }
-#answer { color:#9df4e4; font-size:13px }
+#answer { color:#b1dce0; font-size:13px }
 #bookDetail { padding:10px 14px; text-align:center }
 .book-tools { display:flex; justify-content:space-between }
 .book-tools button { background:none; border:none; color:var(--accent); cursor:pointer; font:600 14px Inter,sans-serif; padding:7px }
@@ -100,10 +100,10 @@ html:has(dialog[open]) { overflow:hidden }
 #globeCard h3 { font-size:20px }
 #globeCard .globe-selected { grid-column:1/-1; font-size:13px; line-height:1.35 }
 @media(max-width:850px) {
-    .lodge { display:block; max-width:540px }
-    #roomTabs { display:flex; gap:8px; overflow:auto; padding:12px 14px 8px; scrollbar-width:thin; scrollbar-color:#375570 transparent }
-    #roomTabs button { min-height:40px; flex:none; padding:10px 12px; border-radius:18px; background:#142a42; color:white; border:1px solid #375570; cursor:pointer }
-    #roomTabs [aria-pressed=true] { color:#8ff7ff; border-color:#8ff7ff }
+    .lodge { display:block; max-width:540px; margin-inline:auto }
+    #roomTabs { display:flex; gap:8px; overflow:auto; padding:12px 14px 8px; scrollbar-width:thin; scrollbar-color:#375f70 transparent }
+    #roomTabs button { min-height:40px; flex:none; padding:10px 12px; border-radius:18px; background:#143442; color:white; border:1px solid #375f70; cursor:pointer }
+    #roomTabs [aria-pressed=true] { color:#a8e0e6; border-color:#a8e0e6 }
     .room-info { height:370px }
     #roomInfo .log-card { padding:14px }
     .briefs { grid-template-columns:1fr; gap:14px }
@@ -115,8 +115,8 @@ html:has(dialog[open]) { overflow:hidden }
 }
 
 .chess { display:grid; grid-template-columns:repeat(8,1fr); width:166px; margin:auto; }
-.chess span { position:relative; display:grid; place-items:center; aspect-ratio:1; line-height:1; background:#ffdfac; font-size:17px; color:#061425; }
-.chess .dark { background:#8aaabb; }
+.chess span { position:relative; display:grid; place-items:center; aspect-ratio:1; line-height:1; background:#ffdfac; font-size:17px; color:#07202a; }
+.chess .dark { background:#91aab4; }
 .chess span::before,.chess span::after { position:absolute; font-size:7px; }
 .chess span::before { content:attr(data-rank); top:3px; left:3px; }
 .chess span::after { content:attr(data-file); right:3px; bottom:3px; }
@@ -146,7 +146,7 @@ html:has(dialog[open]) { overflow:hidden }
 }
 
 #globeCard .log-meta { font-size:12px }
-#bookDetail .book-notes { scrollbar-width:thin; scrollbar-color:#7cadaf #10233a }
+#bookDetail .book-notes { scrollbar-width:thin; scrollbar-color:#87a1a4 #11313f }
 #bookDetail .book-notes p { line-height:1.4 }
 @media (max-width:360px) {
     #globeCard .globe-panel { padding:8px 12px }
@@ -155,9 +155,9 @@ html:has(dialog[open]) { overflow:hidden }
 
 @media(max-width:600px) { #globeCard .globe-stage { height:220px } }
 
-.experience-grid { display:grid; gap:20px; max-width:1120px; margin:auto }
-.work-entry { display:grid; grid-template-columns:minmax(0,1fr) 31%; overflow:hidden; border-radius:20px; background:var(--card-bg); border:1px solid var(--ice-border) }
-.work-copy { padding:22px 28px; align-self:center }
+.experience-grid { display:grid; gap:36px }
+.work-entry { display:grid; grid-template-columns:minmax(0,1fr) 31%; border-top:1px solid var(--divider); padding-top:28px }
+.work-copy { padding:0 36px 0 0 }
 .work-org { display:flex; gap:12px; align-items:center; color:var(--muted); font-size:15px; font-weight:550 }
 .work-logo { display:grid; place-items:center; overflow:hidden; width:84px; height:38px; flex:none; background:#065387; border-radius:7px }
 .work-logo.uci img { width:144px; height:auto; max-width:none; margin:0 0 -11px 1px; align-self:start; clip-path:inset(0 46.8% 49% 0); transform:translateY(7px) }
@@ -170,7 +170,7 @@ html:has(dialog[open]) { overflow:hidden }
 .work-points li::marker { color:var(--accent) }
 .work-points li+li { margin-top:5px }
 .work-copy .project-tags { margin:14px 0 0; list-style:none }
-.work-art { display:flex; flex-direction:column; justify-content:center; background:linear-gradient(#08203e 45%,#264965 55%); color:#cdeaff; margin:0; min-width:0 }
+.work-art { display:flex; flex-direction:column; justify-content:center; background:#2b5768; border-radius:6px; overflow:hidden; align-self:start; color:#dcebf0; margin:0; min-width:0 }
 .work-art svg { width:100%; display:block }
 .work-art figcaption { text-align:center; font-size:12px; padding:0 6px 12px }
 .scan { opacity:0 }
@@ -184,10 +184,10 @@ html:has(dialog[open]) { overflow:hidden }
 @keyframes locate { from { opacity:0; transform:translateY(-6px) } to { opacity:1; transform:none } }
 @media(max-width:800px) {
     .work-entry { grid-template-columns:1fr }
-    .work-copy { padding:18px }
+    .work-copy { padding:0 0 18px }
     .work-org { font-size:14px }
     .work-art svg { width:238px; max-width:100%; height:auto; mask-image:linear-gradient(to right,transparent,#000 5%,#000 95%,transparent) }
-    .work-art { background:linear-gradient(#08203e,#204c68 40%,#17365a 42%,#17365a 63%,#264965 64%); align-items:center }
+    .work-art { align-items:center }
     .work-art figcaption { padding:7px }
     .work-results { gap:3px 12px }
 }
@@ -195,26 +195,26 @@ html:has(dialog[open]) { overflow:hidden }
 /* Daylight continues from the mountain skyline into the footer. */
 .day #contact {
     background:radial-gradient(ellipse at 78% 36%, #fffce0 0%, transparent 30%),
-               linear-gradient(#def2ff, #a2d6f2 55%, #f3fbff 85%);
+               linear-gradient(#e8f2f5, #add7e7 55%, #f7fafb 85%);
 }
 .day #contact .night-sky { display:none }
-.day #farBack stop:first-child { stop-color:#a2c7de }
-.day #farBack stop:last-child { stop-color:#6195b6 }
-.day #farFront stop:first-child { stop-color:#78a9c9 }
-.day #farFront stop:last-child { stop-color:#42769b }
-.day #rockLit stop:first-child { stop-color:#83b9d5 }
-.day #rockDark stop:first-child { stop-color:#568fb7 }
-.day #snowGround stop:first-child { stop-color:#fbfeff }
-.day #snowGround stop:nth-child(2) { stop-color:#d9ecf7 }
-.day #snowGround stop:last-child { stop-color:#aad1e8 }
+.day #farBack stop:first-child { stop-color:#aac9d6 }
+.day #farBack stop:last-child { stop-color:#6d99aa }
+.day #farFront stop:first-child { stop-color:#83adbe }
+.day #farFront stop:last-child { stop-color:#4e7c8f }
+.day #rockLit stop:first-child { stop-color:#8eb9ca }
+.day #rockDark stop:first-child { stop-color:#6495a9 }
+.day #snowGround stop:first-child { stop-color:#fcfdfe }
+.day #snowGround stop:nth-child(2) { stop-color:#e2ebee }
+.day #snowGround stop:last-child { stop-color:#b3d3df }
 .day #ridgeSnow stop:first-child { stop-color:#fff }
-.day #ridgeSnow stop:nth-child(2) { stop-color:#d7ebf8 }
-.day #ridgeSnow stop:last-child { stop-color:#eaf6ff }
-.day footer { background:#eaf6ff; color:#163955 }
-.day #copyEmail:not([hidden]) { background:#f2fbff; color:#103851; border-color:#88b7ce }
-.day #copyEmail:is(:hover,:focus-visible):not([hidden]) { background:#cff3ff }
+.day #ridgeSnow stop:nth-child(2) { stop-color:#e1ebee }
+.day #ridgeSnow stop:last-child { stop-color:#f0f7f9 }
+.day footer { background:#f0f7f9; color:#164355 }
+.day #copyEmail:not([hidden]) { background:#f6fafb; color:#103f51; border-color:#92b6c4 }
+.day #copyEmail:is(:hover,:focus-visible):not([hidden]) { background:#ddecf1 }
 
-.day #contact h2 { color:#10334e }
+.day #contact h2 { color:#103c4e }
 
 /* Skip off-screen layout/paint work for the bottom mountain scene until scrolled near. */
 #contact { content-visibility:auto; contain-intrinsic-size:auto 480px }

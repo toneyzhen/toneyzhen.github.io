@@ -54,7 +54,7 @@ nav.container { gap: clamp(12px, 2vw, 30px); }
     top: 57.9%;
     width: 17.75%;
     height: 16.45%;
-    background: url(images/lookout.svg?v=2) left center / contain no-repeat;
+    background: url(images/lookout.svg?v=3) left center / contain no-repeat;
     transform-origin: 34% 95%;
 }
 #moon { left: 60.375%; top: 27.26%; width: 10%; aspect-ratio: 1; transform: translate(-50%, -50%); }
@@ -64,13 +64,13 @@ nav.container { gap: clamp(12px, 2vw, 30px); }
     right: 12%;
     width: min(56%, 220px);
     padding: 10px 14px;
-    background: #f1fbff;
-    color: #0b2845;
+    background: #f5f9fb;
+    color: #0c384a;
     border-radius: 15px 15px 15px 3px;
     font-size: clamp(12px, 2.8cqw, 15px);
     line-height: 1.4;
     font-weight: 600;
-    box-shadow: 0 6px 20px #04193055;
+    box-shadow: 0 6px 20px #04273655;
 }
 .landscape.wish::after {
     content: "✦";
@@ -95,27 +95,6 @@ nav.container { gap: clamp(12px, 2vw, 30px); }
     .summit, .landscape, #home, header, #home .stars, .summit::before { transition: background-color .5s, opacity .5s, filter .5s; }
 }
 
-/* The trail continues through the lab, the field station and the cabin. */
-#projects, #experience, #about {
-    isolation: isolate;
-    border-top: 1px solid var(--ice-border);
-    box-shadow: none;
-}
-:is(#projects,#experience,#about)::before {
-    content: "";
-    position: absolute;
-    inset: 0 0 auto;
-    height: 120px;
-    background: var(--scene) center bottom / max(100%, 920px) 100% no-repeat;
-    pointer-events: none;
-    z-index: -1;
-}
-#projects { --scene: url(images/lab.svg); }
-#experience { --scene: url(images/station.svg); }
-#about { --scene: url(images/cabin.svg); }
-@media (max-width: 759px) {
-    :is(#projects,#experience,#about)::before { background-size: 100% 54px; opacity: .62; }
-}
 #skillsMap {
     display: block;
     margin: -22px auto 16px;
@@ -131,17 +110,16 @@ nav.container { gap: clamp(12px, 2vw, 30px); }
 /* Command palette and project constellation */
 #explorer {
     margin: auto;
-    background: #0a1b32;
-    color: #e5f4ff;
+    background: #0b2a37;
+    color: #edf5f7;
     width: min(520px, 94vw);
     max-height: 86dvh;
-    border: 1px solid #426887;
+    border: 1px solid #4c6f7d;
     border-radius: 22px;
     padding: clamp(16px, 4vw, 28px);
 }
-#explorer::backdrop { background: #020918bb; }
+#explorer::backdrop { background: #02151ebb; }
 #explorer h2 { padding-right: 38px; font-size: 25px; text-align: left; margin-bottom: 16px; color: #fff; }
-#explorer h2::after { display: none; }
 #explorer .explorer-close {
     position: absolute;
     z-index: 1;
@@ -152,18 +130,18 @@ nav.container { gap: clamp(12px, 2vw, 30px); }
     font-size: 26px;
     border-radius: 50%;
 }
-#explorer .explorer-close:hover { background: #1e405e; }
+#explorer .explorer-close:hover { background: #1e4b5e; }
 #query {
     width: 100%;
-    background: #132e49;
-    border: 1px solid #417187;
+    background: #133949;
+    border: 1px solid #4b6f7d;
     border-radius: 10px;
     padding: 12px;
     font: inherit;
     color: white;
     color-scheme: dark;
 }
-#query::placeholder { color: #bed4ea; }
+#query::placeholder { color: #c4dae4; }
 #results { max-height: 43dvh; overflow: auto; margin: 14px 0 0; }
 #results a, #explorer #results button {
     text-decoration: none;
@@ -175,89 +153,92 @@ nav.container { gap: clamp(12px, 2vw, 30px); }
     padding: 10px 12px;
 }
 #results :is(a, button):is(:hover,:focus-visible), #explorer #results button:is(:hover,:focus-visible) {
-    background: #1d4160;
+    background: #1d4c60;
     outline-offset: -2px;
 }
 .constellation {
     height: 245px;
     position: relative;
     border-radius: 16px;
-    background: radial-gradient(1px 1px at 52% 32%, #a7dafa, transparent) 0 0 / 43px 37px,
-        radial-gradient(ellipse at center, #15495e, #081325 80%);
+    background: radial-gradient(1px 1px at 52% 32%, #b3ddee, transparent) 0 0 / 43px 37px,
+        radial-gradient(ellipse at center, #154a5e, #09202a 80%);
 }
-.constellation svg { width: 100%; height: 100%; fill: none; stroke: #7de7ff99; stroke-width: .45; }
+.constellation svg { width: 100%; height: 100%; fill: none; stroke: #9adbe299; stroke-width: .45; }
 #explorer .constellation button {
     position: absolute;
     transform: translate(-50%, -50%);
-    background: #10283d;
+    background: #113442;
     padding: 8px;
     border-radius: 12px;
     white-space: nowrap;
     font-size: 14px;
 }
-.constellation button::before { content: "✦"; display: block; color: #86edd8; }
+.constellation button::before { content: "✦"; display: block; color: #9dd0d6; }
 .constellation button:nth-of-type(1) { left: 20%; top: 27%; }
 .constellation button:nth-of-type(2) { left: 66%; top: 15%; }
 .constellation button:nth-of-type(3) { left: 78%; top: 66%; }
 .constellation button:nth-of-type(4) { left: 36%; top: 86%; }
-#explorer button[aria-pressed="true"] { box-shadow: 0 0 18px #86edd87a; outline: 1px solid #86edd8; }
+#explorer button[aria-pressed="true"] { box-shadow: 0 0 18px #9dd0d67a; outline: 1px solid #9dd0d6; }
 #skillInfo { min-height: 110px; padding-top: 16px; }
-#skillInfo a { display: block; margin-top: 6px; color: #90eadd; }
+#skillInfo a { display: block; margin-top: 6px; color: #a4d1d6; }
 
 /* Daylight retains dark instruments and the night sky at the end of the page. */
 .day :is(header, #home, #projects, #experience, #about, .study main) {
-    --text: #163553;
-    --muted: #37546e;
-    --faint: #4b6278;
-    --accent: #035e82;
-    --heading: #0a2848;
-    --header-bg: #f5fcff;
-    --menu-bg: #f5fcff;
-    --section-bg: #dfedf7;
-    --section-alt-bg: #eef7fc;
-    --card-bg: #fbfdff;
-    --divider: #bed8e6;
-    --ice-border: #b4cede;
-    --chip-bg: #e1f2f8;
-    --chip-text: #145376;
+    --text: #164153;
+    --muted: #375e6e;
+    --faint: #516872;
+    --accent: #006662;
+    --mark: #995015;
+    --heading: #10303d;
+    --header-bg: #f8fbfc;
+    --menu-bg: #f8fbfc;
+    --section-bg: #deeff1;
+    --section-alt-bg: #f6f9f9;
+    --card-bg: #fcfdfe;
+    --divider: #c4d8e0;
+    --ice-border: #bad0d8;
+    --chip-bg: #d9e6eb;
+    --chip-text: #145b76;
     color: var(--text);
 }
-.day #home, .day .study { background: #e0f3ff; }
+.day .study { background: #e9f3f6; }
+.day #home {
+    background:
+        radial-gradient(ellipse 42% 35% at 72% 39%, #fff0ccaa, transparent),
+        linear-gradient(180deg, #eaf6f9, #cce8f1 48%, var(--section-alt-bg));
+}
 
 .day .summit::before, .day #home .stars { opacity: 0; }
-.day .study small, .day .outcome strong, .day .case-link { color: #056976; }
-.day .intro-text .hero-status { background: #f6fcffbb; }
-.day :is(.project-card,.log-card,.edu,.edu-item,.pipeline details) {
-    background: var(--card-bg);
-    border-color: #b2cfe1;
-    box-shadow: 0 8px 24px #1649650c;
+.day .study small, .day .outcome strong { color: #056376; }
+.day :is(.log-card,.edu-item,.pipeline details) {
+    background-color: var(--card-bg);
+    border-color: var(--ice-border);
 }
 .day .study :is(h1,.next-study,.pipeline summary) { color: var(--heading); }
 .day .study p { color: var(--text); }
+.project-img { --accent: #9bcfd5; --mark: #e9b765; }
 .day .project-img {
-    --text: #dce8f5;
-    --heading: #f0f7ff;
-    --muted: #b4c9dd;
-    --faint: #a5b8d1;
-    --accent: #83e5ed;
-    --section-bg: #0c1b32;
-    --section-alt-bg: #071425;
-    --card-bg: #10243e;
-    --ice-border: #274465;
-    --divider: #1c3557;
-    --chip-bg: #173652;
-    --chip-text: #bae6fd;
+    --text: #e3ebee;
+    --heading: #f4f9fb;
+    --muted: #bacfd7;
+    --faint: #abc1cb;
+    --accent: #9bcfd5;
+    --section-bg: #0d2a37;
+    --section-alt-bg: #08202a;
+    --card-bg: #113443;
+    --ice-border: #275265;
+    --divider: #1c4557;
+    --chip-bg: #174152;
+    --chip-text: #cee2e9;
     color: var(--text);
 }
-.day :is(.project-card, .log-card, .edu):hover { border-color: #5686a2; }
 .day :is(#home,#projects,#experience,#about,header) :focus-visible { outline-color: #147092; }
-.day .project-img :focus-visible { outline-color: #86fadd; }
-.day .study .pipeline details { background: #f8fdff; }
-.day .study .pipeline details[open] { border-color: #046b88; }
-.day .study .next-study small { color: #056976; }
+.day .project-img :focus-visible { outline-color: #a0dae0; }
+.day .study .pipeline details { background: #fafcfd; }
+.day .study .pipeline details[open] { border-color: #047288; }
+.day .study .next-study small { color: #056376; }
 
-.day .project-metrics strong { color: #046557; }
-.day .nav-resume-btn { color: #e5f7ff; }
+.day .project-metrics strong { color: #045565; }
 .day .edu-leg > :first-child::after { filter: brightness(.6); }
 @media (min-width: 769px) {
     .day .summit { mask-image: linear-gradient(to right, transparent 20%, black 46%, black 94%, transparent 106%), linear-gradient(black 70%, transparent); }
@@ -271,10 +252,9 @@ nav.container { gap: clamp(12px, 2vw, 30px); }
 .project-tools {
     display: flex;
     align-items: center;
-    justify-content: center;
     gap: 0 24px;
     flex-wrap: wrap;
-    margin: -20px auto 18px;
+    margin: -14px 0 18px;
 }
 .project-tools #skillsMap { margin: 0; }
 .project-tools a, .lab-link {
@@ -287,6 +267,6 @@ nav.container { gap: clamp(12px, 2vw, 30px); }
 .project-tools a:hover, .lab-link:hover { text-decoration: underline; text-underline-offset: 4px; }
 @media (max-width: 435px) {
     .project-tools { column-gap: 14px; }
-    .project-tools #skillsMap { width: 100%; }
+    .project-tools #skillsMap { width: 100%; text-align: left; }
     .project-tools a { font-size: 13px; }
 }

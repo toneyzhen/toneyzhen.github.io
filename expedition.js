@@ -262,7 +262,7 @@
     /* Globe                                                               */
     /* ------------------------------------------------------------------ */
 
-    const VISITED_FILL = 'rgba(45, 212, 191, 0.85)';
+    const VISITED_FILL = 'rgba(83, 165, 174, 0.85)';
     let places = [];
     let geoPromise = null;
 
@@ -328,11 +328,11 @@
         const px = (lng) => ((lng + 180) / 360) * W;
         const py = (lat) => ((90 - lat) / 180) * H;
 
-        ctx.fillStyle = '#0b1f3f';
+        ctx.fillStyle = '#0c3344';
         ctx.fillRect(0, 0, W, H);
 
         // faint graticule every 30 degrees
-        ctx.strokeStyle = 'rgba(125, 211, 252, 0.07)';
+        ctx.strokeStyle = 'rgba(143, 209, 234, 0.07)';
         ctx.lineWidth = W / 4096;
         ctx.beginPath();
         for (let lng = -180; lng <= 180; lng += 30) { ctx.moveTo(px(lng), 0); ctx.lineTo(px(lng), H); }
@@ -374,8 +374,8 @@
             }
         }
 
-        paint(geo.countries, '#1b385a', 'rgba(125, 211, 252, 0.5)', 1.2 * W / 4096);
-        paint(geo.states, null, 'rgba(125, 211, 252, 0.3)', 0.8 * W / 4096);
+        paint(geo.countries, '#1b475a', 'rgba(143, 209, 234, 0.5)', 1.2 * W / 4096);
+        paint(geo.states, null, 'rgba(143, 209, 234, 0.3)', 0.8 * W / 4096);
         const url = canvas.toDataURL('image/jpeg', 0.9);
         canvas.width = 0; // frees the drawing's memory now instead of whenever the browser gets to it
         return url;
@@ -437,13 +437,13 @@
                 .backgroundColor('rgba(0,0,0,0)')
                 .globeImageUrl(textureUrl)
                 .showAtmosphere(true)
-                .atmosphereColor('#7dd3fc')
+                .atmosphereColor('#8fd1ea')
                 .atmosphereAltitude(0.2)
                 .polygonsData(visited)
                 .polygonsTransitionDuration(reduceMotion ? 0 : 300)
-                .polygonCapColor((f) => (f.properties.name === selected ? '#99f6e4' : VISITED_FILL))
-                .polygonSideColor(() => 'rgba(45, 212, 191, 0.35)')
-                .polygonStrokeColor(() => 'rgba(153, 246, 228, 0.6)')
+                .polygonCapColor((f) => (f.properties.name === selected ? '#aedce1' : VISITED_FILL))
+                .polygonSideColor(() => 'rgba(83, 165, 174, 0.35)')
+                .polygonStrokeColor(() => 'rgba(174, 220, 225, 0.6)')
                 .polygonAltitude((f) => (f.properties.name === selected ? 0.05 : 0.02))
                 .polygonLabel((f) => `<div class="globe-tooltip"><b>${esc(f.properties.name)}</b><br>Been here</div>`)
                 .onPolygonHover((f) => { globeStage.style.cursor = f ? 'pointer' : ''; })
