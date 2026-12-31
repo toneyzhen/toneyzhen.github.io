@@ -30,7 +30,9 @@ async function run() {
         p.on('pageerror', e => errors.push(e.message));
         const visit = suffix => p.goto(url + suffix);
         const focused = selector => p.waitForFunction(s => document.activeElement.matches(s), {}, selector);
-        const loaded = () => p.waitForFunction(() => document.querySelectorAll('.demo-walk').length === 3);
+        const loaded = () => p.waitForFunction(() => matchMedia('(max-width:899px)').matches
+            ? document.querySelectorAll('.demo-toggle').length === 3
+            : document.querySelectorAll('.demo-walk').length === 3);
         const aligned = id => p.waitForFunction(id => {
             const el = document.getElementById(id);
             const y = el.getBoundingClientRect().top;
@@ -82,16 +84,21 @@ async function run() {
         await loaded();
         const open = async id => {
             await p.click('#project-' + id + ' .case-link');
-            await p.waitForFunction(() => document.querySelector('#reader[open] iframe')?.contentDocument?.querySelector('.case-link'));
+            await p.waitForFunction(() => document.querySelector('#reader[open]:not([aria-busy]) iframe')?.contentDocument?.querySelector('.case-link'));
         };
         await open('rf');
         await p.goBack();
         await focused('#project-rf .case-link');
+        await p.waitForSelector('#reader iframe', {hidden:true});
         assert.equal(p.url(),url+'#projects');
         for (const [id,label] of [['rf','Hide a plot'],['fabflix','Try the search'],['vlm','How it works']]) {
+            console.log('Checking return from', id);
             await open(id);
             await p.frames()[1].evaluate(() => document.querySelector('.case-link').click());
-            await focused('#project-' + id + ' .demo-tabs button[aria-pressed=true]');
+            await focused('#project-' + id + ' .demo-tabs button[aria-pressed=true]').catch(async err => {
+                console.error(await p.evaluate(() => [document.activeElement.outerHTML.slice(0,120),location.href,history.state,document.querySelector('#reader').open]),errors);
+                throw err;
+            });
             assert.equal(await p.evaluate(() => document.activeElement.innerText),label);
         }
         await visit('fabflix.html');
@@ -108,6 +115,9 @@ async function run() {
         await p.emulateMediaFeatures([{name:'prefers-reduced-motion',value:'reduce'}]);
         await visit('#projects');
         await loaded();
+        assert.equal(await p.$$eval('.demo-walk', nodes => nodes.length), 0);
+        await p.click('#project-rf .demo-toggle');
+        await p.waitForSelector('#demo-rf .demo-walk');
         assert.ok(await p.evaluate(() => [...document.querySelectorAll('.demo-walk input')].every(e=>e.value===e.max)));
         await visit('');
         await p.click('#commands');
@@ -115,6 +125,12 @@ async function run() {
         await p.keyboard.press('Enter');
         await focused('#roomInfo');
         assert.ok(await p.$eval('#puzzle', el => !el.hidden));
+        await p.click('.chess [title="g7"]');
+        assert.match(await p.$eval('#answer', el => el.innerText), /Mate!/);
+        await p.click('#roomTabs [data-object=globe]');
+        await p.waitForSelector('#placePicker:enabled');
+        await p.select('#placePicker','California');
+        assert.match(await p.$eval('#globeSelected', el => el.innerText), /California/);
         await p.setJavaScriptEnabled(false);
         await visit('');
         assert.ok(await p.$eval('#navMenu',el=>el.offsetHeight>0));
