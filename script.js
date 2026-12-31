@@ -8,47 +8,64 @@
     else { sync(); window.addEventListener('resize', sync); }
 })();
 
-// Mobile nav toggle
+// Give the collapsed menu a visible focus destination before hiding its links.
 const navToggle = document.getElementById('navToggle');
 const navMenu = document.getElementById('navMenu');
-if (navToggle && navMenu) {
-    navToggle.addEventListener('click', function() {
-        const isOpen = navMenu.classList.toggle('open');
-        navToggle.classList.toggle('open', isOpen);
-        navToggle.setAttribute('aria-expanded', isOpen);
-    });
-
-    navMenu.querySelectorAll('a').forEach(link => {
-        link.addEventListener('click', () => {
-            navMenu.classList.remove('open');
-            navToggle.classList.remove('open');
-            navToggle.setAttribute('aria-expanded', 'false');
-        });
-    });
-
-    // Tapping the page or pressing Escape closes the open menu
-    const dismiss = () => { if (navMenu.classList.contains('open')) navToggle.click(); };
-    document.addEventListener('click', (e) => { if (!e.target.closest('header')) dismiss(); });
-    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') dismiss(); });
+function setMenu(open) {
+    if (!open && navMenu.contains(document.activeElement) && navToggle.offsetWidth) navToggle.focus({preventScroll:true});
+    navMenu.classList.toggle('open', open);
+    navToggle.classList.toggle('open', open);
+    navToggle.setAttribute('aria-expanded', open);
 }
+navToggle.onclick = () => setMenu(!navMenu.classList.contains('open'));
+document.addEventListener('click', e => {
+    if (!navToggle.contains(e.target) && navMenu.classList.contains('open')) setMenu(false);
+});
+document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && navMenu.classList.contains('open')) setMenu(false);
+});
+window.addEventListener('scroll', () => {
+    if (navMenu.classList.contains('open')) setMenu(false);
+}, {passive:true});
+document.querySelector('nav').addEventListener('focusout', e => {
+    if (navMenu.classList.contains('open') && e.relatedTarget && !e.currentTarget.contains(e.relatedTarget)) setMenu(false);
+});
 
-// Links to a section: if the page changed height during the glide, glide again until the section is in place.
-// Any input from the visitor cancels it, so it never fights their scrolling.
-(function () {
-    let target = null;
-    document.addEventListener('click', (e) => {
+// Keep the requested destination anchored while late demos, fonts and activity
+// cards change its position. User input always takes precedence.
+(() => {
+    let target, frame;
+    function align() {
+        if (!target || !target.offsetWidth || document.querySelector('dialog[open]')) return;
+        const offset = target.getBoundingClientRect().top - parseFloat(getComputedStyle(target).scrollMarginTop);
+        if (Math.abs(offset) > 2) target.scrollIntoView({behavior: 'instant'});
+    }
+    function schedule() {
+        cancelAnimationFrame(frame);
+        frame = requestAnimationFrame(align);
+    }
+    function track() {
+        target = document.getElementById(location.hash.slice(1));
+        if (target?.closest('.lodge')) target = null;
+        if (target) schedule();
+    }
+    for (const type of ['wheel', 'touchstart', 'pointerdown', 'keydown']) {
+        window.addEventListener(type, () => { target = null; }, {passive: true});
+    }
+    document.addEventListener('click', e => {
         const link = e.target.closest('a[href^="#"]');
-        target = !e.defaultPrevented && link && document.querySelector(link.hash);
+        if (!link || e.defaultPrevented || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+        target = document.getElementById(link.hash.slice(1));
+        if (target?.closest('.lodge')) target = null;
     });
-    ['wheel', 'touchstart', 'pointerdown', 'keydown'].forEach((type) => {
-        window.addEventListener(type, () => { target = null; }, { passive: true });
+    window.addEventListener('hashchange', () => {
+        // Native clicks already start a smooth scroll. Leave it alone unless
+        // the document changes size underneath it.
+        if (!target || target.id !== location.hash.slice(1)) track();
     });
-    document.addEventListener('scrollend', () => {
-        if (!target) return;
-        const off = target.getBoundingClientRect().top - parseFloat(getComputedStyle(target).scrollMarginTop);
-        if (Math.abs(off) < 2) target = null;
-        else target.scrollIntoView();
-    });
+    if ('ResizeObserver' in window) new ResizeObserver(schedule).observe(document.body);
+    document.addEventListener('demoactivate', e => { target = e.target; });
+    track();
 })();
 
 // Create falling snowflakes
@@ -145,6 +162,11 @@ if (!navigator.connection?.saveData && !window.matchMedia('(prefers-reduced-moti
     if (!link || !dialog || !pages || typeof dialog.showModal !== 'function') return;
 
     const pdfUrl = link.getAttribute('href');
+    const mode = document.getElementById('resumeMode');
+    let textView;
+    dialog.addEventListener('click', e => {
+        if (e.target === dialog || e.target.closest('[data-close]')) dialog.close();
+    });
     let task = null; // the PDF.js loading task; destroying it frees the document and its worker
     let doc = null;
     let renderedWidth = 0;
@@ -153,6 +175,7 @@ if (!navigator.connection?.saveData && !window.matchMedia('(prefers-reduced-moti
     function showStatus(text, withLink) {
         const p = document.createElement('p');
         p.className = 'resume-status';
+        p.setAttribute('role','status');
         p.textContent = text;
         if (withLink) {
             const a = document.createElement('a');
@@ -173,6 +196,39 @@ if (!navigator.connection?.saveData && !window.matchMedia('(prefers-reduced-moti
         return pdfjs.getDocument({ url: new URL(pdfUrl, base).href });
     }
 
+    // Reflow the same PDF on narrow screens. Keep its reading order and join
+    // separately positioned text fragments on each line.
+    async function textPage(page) {
+        const article = document.createElement('article');
+        article.className = 'resume-text';
+        const {items} = await page.getTextContent();
+        let line = '', indent, bulletIndent;
+        function flush() {
+            const text = line.trim();
+            const last = article.lastElementChild;
+            // A wrapped bullet may span several printed lines.
+            if (last?.textContent.startsWith('\u2022') && indent > bulletIndent) {
+                last.append(' ' + text);
+            } else if (text) {
+                if (text.startsWith('\u2022')) bulletIndent = indent;
+                const heading = /^(Education|Skills|Experience|Projects)$/i.test(text);
+                const node = document.createElement(heading ? 'h3' : 'p');
+                node.textContent = text;
+                article.append(node);
+            }
+            line = '';
+        }
+        for (const item of items) {
+            if (item.str == null) continue;
+            if (!line.trim() && item.str.trim()) indent = item.transform[4];
+            line += item.str;
+            if (item.hasEOL) flush();
+        }
+        flush();
+        if (!article.childElementCount) throw Error('No PDF text available');
+        return article;
+    }
+
     async function render(mine = visit) {
         const width = Math.min(pages.clientWidth - 2 * parseFloat(getComputedStyle(pages).paddingLeft), 820);
         if (width <= 0 || Math.abs(width - renderedWidth) < 40) return;
@@ -182,6 +238,10 @@ if (!navigator.connection?.saveData && !window.matchMedia('(prefers-reduced-moti
         for (let n = 1; n <= doc.numPages; n++) {
             const page = await doc.getPage(n);
             if (mine !== visit) return;
+            if (textView) {
+                out.push(await textPage(page));
+                continue;
+            }
             const viewport = page.getViewport({ scale: width / page.getViewport({ scale: 1 }).width });
             const canvas = document.createElement('canvas');
             canvas.width = Math.floor(viewport.width * dpr);
@@ -216,9 +276,19 @@ if (!navigator.connection?.saveData && !window.matchMedia('(prefers-reduced-moti
         }
         if (mine !== visit) return;
         pages.replaceChildren(...out);
+        mode.disabled = false;
+    }
+
+    function setView(text) {
+        textView = text;
+        mode.textContent = text ? 'Page view' : 'Text view';
+        renderedWidth = 0;
+        pages.scrollTop = 0;
     }
 
     async function open() {
+        setView(matchMedia('(max-width: 768px)').matches);
+        mode.disabled = true;
         dialog.showModal();
         const mine = ++visit;
         try {
@@ -227,8 +297,9 @@ if (!navigator.connection?.saveData && !window.matchMedia('(prefers-reduced-moti
                 const t = await loadDocument();
                 if (mine !== visit) { t.destroy(); return; } // closed while loading
                 task = t;
-                doc = await task.promise;
+                const loaded = await task.promise;
                 if (mine !== visit) return;
+                doc = loaded;
             }
             await render(mine);
         } catch (err) {
@@ -238,6 +309,13 @@ if (!navigator.connection?.saveData && !window.matchMedia('(prefers-reduced-moti
             showStatus("The resume couldn't be displayed here.", true);
         }
     }
+
+    mode.onclick = async () => {
+        setView(!textView);
+        const mine = ++visit;
+        try { await render(mine); }
+        catch { if (mine === visit) showStatus('Unable to switch views.', true); }
+    };
 
     // Closing frees the drawn pages and PDF.js, which together hold about 100 MB.
     // The PDF file itself stays in the browser's cache, so reopening is quick.
@@ -255,6 +333,7 @@ if (!navigator.connection?.saveData && !window.matchMedia('(prefers-reduced-moti
     link.addEventListener('click', (e) => {
         if (e.ctrlKey || e.metaKey || e.shiftKey) return; // the visitor asked for a new tab or window
         e.preventDefault();
+        if (navMenu.classList.contains('open')) setMenu(false);
         open();
     });
 
@@ -289,10 +368,16 @@ if (!navigator.connection?.saveData && !window.matchMedia('(prefers-reduced-moti
 
 // Load the two interactive sections independently. Direct links can skip the hero.
 (() => {
-    const projects = () => import('./demos.js?v=10');
+    const projects = () => import('./demos.js?v=11').catch(() => {
+        document.getElementById('demoStatus').textContent = 'Interactive previews unavailable. The charts and case studies are still available.';
+    });
     const personal = () => {
-        import('./expedition.js?v=22');
-        import('./cabin.js?v=9');
+        import('./expedition.js?v=23').catch(() => {
+            document.getElementById('cabinStatus').textContent = 'Some cabin activities could not load. Refresh to try again.';
+        });
+        import('./cabin.js?v=10').catch(() => {
+            document.getElementById('cabinStatus').textContent = 'The cabin controls could not load. Refresh to try again.';
+        });
     };
     const near = (selector, start) => {
         if (!window.IntersectionObserver) return start();
@@ -304,6 +389,7 @@ if (!navigator.connection?.saveData && !window.matchMedia('(prefers-reduced-moti
         document.querySelectorAll(selector).forEach(node => observer.observe(node));
     };
     near('[data-demo]', projects);
+    document.querySelector('[data-view="sideViewer"]').addEventListener('click', projects, {once:true});
     near('#project-vlm, #sideWork, .log-strips, #about', personal);
     // Any jump to a section, from the menu, the search box or a shared link, needs both ready.
     const jump = () => {

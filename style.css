@@ -2242,6 +2242,35 @@ a.log-meta:hover {
     }
 }
 
+/* Keyboard access and scroll clearance under the sticky navigation. */
+.sr-only, .skip-link:not(:focus) {
+    position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%);
+}
+.skip-link:focus {
+    position:fixed; top:8px; left:12px; z-index:999;
+    background:#fff; color:#071525; padding:12px 20px; border-radius:8px;
+}
+main :is(a, button, input, summary, [tabindex="0"]) { scroll-margin-top:calc(var(--header-h, 64px) + 12px) }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px }
+#main:focus, section[tabindex="-1"]:focus { outline:none }
+#main { scroll-margin-top: var(--header-h,64px) }
+.resume-text { max-width:65ch; width:100%; overflow-wrap:anywhere; color:#e3ebee; line-height:1.55 }
+.resume-text h3 { margin:1em 0 .4em; color:#79dfcf }
+.resume-text p { margin:.35em 0 }
+.resume-text p:first-child { font-size:1.3em; font-weight:700 }
+.resume-page a:focus-visible { outline:3px solid #005482; outline-offset:-2px }
+.project-img.unavailable { display:block; height:auto; background:#091d2d; color:white }
+.project-img.unavailable img { height:auto }
+.project-img.unavailable p { padding:12px }
+@media(max-width:768px) {
+    #resumeDialog .resume-bar { position:relative; padding:8px 12px; gap:6px }
+    #resumeDialog .resume-close { position:absolute; top:5px; right:10px; width:44px; height:44px }
+    #resumeDialog .resume-actions { gap:5px; width:100%; justify-content:space-between }
+    #resumeDialog .resume-action { padding:6px clamp(5px, 2vw, 12px) }
+    #resumeTitle { flex-basis:100%; line-height:42px; text-align:left }
+    #resumePages .resume-text { padding:0 6px 18px }
+}
+
 /* ---------- Resume viewer ---------- */
 .resume-dialog {
     width: 900px;
@@ -2263,18 +2292,27 @@ a.log-meta:hover {
     border-bottom: 1px solid var(--divider);
 }
 
-.resume-bar h3 {
+.resume-bar h2::after { display:none }
+.resume-bar h2 {
+    margin: 0;
     color: var(--accent);
     font-size: 20px;
 }
 
 .resume-actions {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
     gap: 8px;
 }
 
 .resume-action {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    background: transparent;
+    cursor: pointer;
+    font-family: inherit;
     padding: 7px 14px;
     border-radius: 50px;
     border: 1px solid var(--ice-border);
@@ -2343,8 +2381,7 @@ a.log-meta:hover {
     border-radius: 2px;
 }
 
-.resume-page a:hover,
-.resume-page a:focus-visible {
+.resume-page a:hover {
     background: rgba(28, 125, 163, 0.15);
     outline: none;
 }
@@ -2575,6 +2612,7 @@ a.log-meta:hover {
 }
 
 .project-img.is-demo {
+    scroll-margin-top: calc(var(--header-h, 64px) + 12px);
     display: block;
     height: auto;
     min-width: 0;
@@ -2785,13 +2823,7 @@ a.log-meta:hover {
     font-size: 12px;
 }
 
-.demo-walk .off {
-    opacity: 0.16;
-}
-
-.demo-walk .off .off {
-    opacity: 1; /* already faint from its parent */
-}
+.demo-walk .off { opacity: 0; }
 
 .demo-bubble {
     justify-self: start;
@@ -2887,7 +2919,7 @@ a.log-meta:hover {
 .demo-trace path { stroke: var(--accent); stroke-width: 1.6; stroke-linecap: round; }
 
 .demo-bar.dim {
-    opacity: 0.6;
+    opacity: 0.82;
 }
 
 .demo-causes {
@@ -2963,7 +2995,7 @@ a.log-meta:hover {
     /* easier to tap */
     .demo-tabs button,
     .replay {
-        min-height: 36px;
+        min-height: 44px;
     }
 
     .nav-toggle {

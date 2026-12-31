@@ -21,25 +21,37 @@
     <link rel="apple-touch-icon" href="apple-touch-icon.png">
     <link rel="preload" href="fonts/inter.woff2?v=2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="fonts/space-grotesk.woff2?v=2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="style.css?v=56">
-    <link rel="stylesheet" href="arctic.css?v=9">
+    <link rel="stylesheet" href="style.css?v=57">
+    <link rel="stylesheet" href="arctic.css?v=10">
     <link rel="stylesheet" href="interactions.css?v=4" media="print" onload="this.media='all'">
+    <noscript><style>
+        @media(max-width:768px) {
+            header { position:static }
+            header nav.container { flex-flow:column; align-items:center }
+            #navToggle, .tools { display:none }
+            #navMenu { display:flex; position:static; flex-flow:row wrap; justify-content:center; width:100%; gap:0 14px }
+            #navMenu li { border:0 }
+            #navMenu a { padding-block:10px }
+        }
+        #roomTabs, #spots, #skillsMap { display:none }
+    </style></noscript>
     <noscript><link rel="stylesheet" href="interactions.css?v=4"></noscript>
     <script>if (navigator.connection?.saveData) document.documentElement.dataset.save = ""; try { document.documentElement.classList.toggle('day', localStorage.getItem('tz-sky') === 'day'); } catch {}</script>
-    <script src="arctic.js?v=9" defer fetchpriority="low"></script>
+    <script src="arctic.js?v=10" defer fetchpriority="low"></script>
     <link rel="stylesheet" href="landscape.css?v=4">
     <script src="landscape.js?v=5" defer fetchpriority="low"></script>
-    <script src="script.js?v=23" defer></script>
-    <link rel="stylesheet" href="portfolio.css?v=7">
-    <script defer src="portfolio.js?v=2"></script>
+    <script src="script.js?v=24" defer></script>
+    <link rel="stylesheet" href="portfolio.css?v=8">
+    <script defer src="portfolio.js?v=3"></script>
 </head>
 <body>
     <div class="snowflakes" id="snowflakes" aria-hidden="true"></div>
 
+    <a class="skip-link" href="#main">Skip to main content</a>
     <header>
         <nav class="container">
             <a class="logo" href="#home">Toney Zhen</a>
-            <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation menu" aria-expanded="false">
+            <button class="nav-toggle" id="navToggle" aria-controls="navMenu" aria-label="Toggle navigation menu" aria-expanded="false">
                 <span></span>
                 <span></span>
                 <span></span>
@@ -63,9 +75,9 @@
         </nav>
     </header>
 
-    <main>
+    <main id="main" tabindex="-1">
 
-    <section id="home" class="hero">
+    <section id="home" tabindex="-1" class="hero">
         <div class="night-sky" aria-hidden="true">
             <div class="stars"></div>
         </div>
@@ -104,9 +116,11 @@
             </div>
         </div>
     </section>
-    <section id="projects">
+    <section id="projects" tabindex="-1">
         <div class="container">
             <h2>Featured Projects</h2>
+            <p id="demoStatus" role="status"></p>
+            <a class="skip-link" href="#sideWork">Skip interactive project demos</a>
             <div class="project-tools">
                 <button id="skillsMap" type="button" hidden><span aria-hidden="true">&#10022;</span> Explore skills by project</button>
                 <a href="digits.html">Draw a digit <span aria-hidden="true">&rarr;</span></a>
@@ -128,7 +142,7 @@
                             <span class="tag">Scikit-learn</span>
                         </div>
                         <div class="project-actions">
-                            <a class="case-link" href="rf.html">Read case study <span aria-hidden="true">&rarr;</span></a>
+                            <a class="case-link" aria-label="Read case study on RF troubleshooting" href="rf.html">Read case study <span aria-hidden="true">&rarr;</span></a>
                             <a class="lab-link" href="rf.html#lab">Explore captures</a>
                         </div>
                     </div>
@@ -152,12 +166,12 @@
                             <span class="tag">LLaVA</span>
                         </div>
                         <div class="project-actions">
-                            <a class="case-link" href="vlm.html">Read case study <span aria-hidden="true">&rarr;</span></a>
+                            <a class="case-link" aria-label="Read case study on vision-language models" href="vlm.html">Read case study <span aria-hidden="true">&rarr;</span></a>
                             <a class="lab-link" href="vlm.html#lab">Try the challenge</a>
                             <a class="project-link" href="https://github.com/n-zad/av-vlm-belief-persistence" target="_blank" rel="noopener">Code and paper</a>
                         </div>
                     </div>
-                    <div class="project-img" data-demo="vlm"><img class="figure" src="images/vlm-history.svg" alt="Two line charts of how often each model reports a pedestrian. Once the pedestrian is in clear view, both Qwen2.5-VL-7B and LLaVA-OneVision-7B report them far less often when they keep their earlier frames and answers" width="640" height="380" loading="lazy" decoding="async"></div>
+                    <div class="project-img" data-demo="vlm"><img class="figure" src="images/vlm-history.svg" alt="Pedestrian detection at the final frame, alone versus with history. Qwen2.5-VL-7B: 43% versus 14%. LLaVA-OneVision-7B: 75% versus 59%." width="640" height="380" loading="lazy" decoding="async"></div>
                 </article>
 
                 <article class="project-card" id="project-fabflix">
@@ -177,7 +191,7 @@
                             <span class="tag">AWS</span>
                         </div>
                         <div class="project-actions">
-                            <a class="case-link" href="fabflix.html">Read case study <span aria-hidden="true">&rarr;</span></a>
+                            <a class="case-link" aria-label="Read case study on FabFlix" href="fabflix.html">Read case study <span aria-hidden="true">&rarr;</span></a>
                             <a class="lab-link" href="fabflix.html#lab">Simulate traffic</a>
                         </div>
                     </div>
@@ -185,7 +199,7 @@
                 </article>
             </div>
 
-            <div id="sideWork" role="group" aria-label="Side projects">
+            <div id="sideWork" tabindex="-1" role="group" aria-label="Side projects">
                 <h3>Side projects</h3>
                 <div class="briefs">
                     <div><button data-view="sideViewer">ToneyHQ &rarr;</button>
@@ -214,7 +228,7 @@
         <div class="ice-shelf"></div>
     </section>
 
-    <section id="experience">
+    <section id="experience" tabindex="-1">
         <div class="container">
             <h2>Experience</h2>
             <div class="experience-grid">
@@ -300,7 +314,7 @@
                     </figure>
                 </article>
             </div>
-            <div class="edu" id="education">
+            <div class="edu" id="education" tabindex="-1">
                 <h2>Education</h2>
                 <div class="penguin-avatar"><img src="images/gradphoto.webp" alt="Toney shaking hands on stage at UCI graduation" width="400" height="599" loading="lazy" decoding="async"></div>
                 <div class="edu-trail" aria-hidden="true">
@@ -340,10 +354,11 @@
         <div class="ice-shelf"></div>
     </section>
 
-    <section id="about">
+    <section id="about" tabindex="-1">
         <div class="container">
             <h2>About Me</h2>
             <p class="log-intro">When I’m away from my laptop, I’m usually reading, playing chess or hiking.</p>
+            <p id="cabinStatus" role="status"></p>
             <div class="lodge">
                 <div class="scene">
                     <img src="images/interior.svg?v=3" width="1000" height="580" loading="lazy" decoding="async" alt="My cabin overlooking the mountains at dusk">
@@ -473,7 +488,7 @@
         <div class="ice-shelf"></div>
     </section>
 
-    <section id="contact">
+    <section id="contact" tabindex="-1">
         <div class="night-sky" aria-hidden="true">
             <div class="stars"></div>
             <div class="aurora"></div>
@@ -596,7 +611,9 @@
         <form method="dialog"><button aria-label="Close" class="explorer-close">&#215;</button></form>
         <h2 id="explorerTitle">Find anything</h2>
         <div id="commandPanel">
-            <input id="query" type="search" placeholder="Search projects, shortcuts, and more" aria-label="Search portfolio">
+            <input id="query" aria-describedby="searchHelp" aria-controls="results" type="search" placeholder="Search projects, shortcuts, and more" aria-label="Search portfolio">
+            <p id="searchHelp">Use arrow keys to browse and Enter to open.</p>
+            <span class="sr-only" id="searchStatus" role="status"></span>
             <div id="results"></div>
         </div>
         <div id="mapPanel" hidden>
@@ -611,14 +628,15 @@
 
     <dialog class="log-dialog resume-dialog" id="resumeDialog" aria-labelledby="resumeTitle">
         <div class="resume-bar">
-            <h3 id="resumeTitle">Resume</h3>
+            <h2 id="resumeTitle">Resume</h2>
             <div class="resume-actions">
-                <a class="resume-action" href="Toney_Resume.pdf" target="_blank" rel="noopener">Open in new tab</a>
+                <button class="resume-action" id="resumeMode" type="button" disabled>Text view</button>
+                <a class="resume-action" href="Toney_Resume.pdf" target="_blank" rel="noopener" aria-label="Open PDF in new tab">Open PDF</a>
                 <a class="resume-action" href="Toney_Resume.pdf" download>Download</a>
                 <button class="resume-close" type="button" data-close aria-label="Close">&times;</button>
             </div>
         </div>
-        <div class="resume-pages" id="resumePages">
+        <div class="resume-pages" id="resumePages" tabindex="0" role="region" aria-label="Resume content">
             <p class="resume-status">Loading resume…</p>
         </div>
     </dialog>
@@ -638,8 +656,8 @@
     </div>
 </dialog>
 
-<dialog class="viewer" id="reader" aria-label="Portfolio viewer">
-    <form class="viewer-bar" method="dialog"><strong></strong><a target="_blank" rel="noopener">New tab &#8599;</a><button aria-label="Close">&times;</button></form>
+<dialog class="viewer" id="reader" aria-labelledby="readerTitle">
+    <form class="viewer-bar" method="dialog"><strong id="readerTitle"></strong><a target="_blank" rel="noopener">New tab &#8599;</a><button aria-label="Close">&times;</button></form>
 </dialog>
 
 </body>

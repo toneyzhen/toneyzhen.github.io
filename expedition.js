@@ -36,13 +36,6 @@
         return h;
     }
 
-    // Close a dialog when its backdrop or close button is clicked
-    document.querySelectorAll('.log-dialog').forEach((dialog) => {
-        dialog.addEventListener('click', (e) => {
-            if (e.target === dialog || e.target.closest('[data-close]')) dialog.close();
-        });
-    });
-
     // Load hidden cabin panels only when a visitor opens them.
     function whenShown(element, callback) {
         if (!element) return;
