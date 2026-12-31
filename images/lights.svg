@@ -1,10 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 400">
 <defs>
-<linearGradient id="a" x2=".22" y2="1"><stop stop-color="#7869fe" stop-opacity="0"/><stop offset=".55" stop-color="#28a8e7" stop-opacity=".25"/><stop offset=".92" stop-color="#36f7c1" stop-opacity=".85"/><stop offset="1" stop-color="#97ffed"/></linearGradient>
+<linearGradient id="a" x2=".22" y2="1"><stop stop-color="#7ec2e9" stop-opacity="0"/><stop offset=".55" stop-color="#43a6cc" stop-opacity=".25"/><stop offset=".92" stop-color="#61c1cc" stop-opacity=".85"/><stop offset="1" stop-color="#aee2e8"/></linearGradient>
 <filter id="soft" x="-25%" y="-50%" width="150%" height="200%"><feGaussianBlur stdDeviation="9"/></filter>
 </defs>
 <g filter="url(#soft)">
 <path fill="url(#a)" d="M0 350C220 80 340 285 480 99S692 153 820 46V-120H0Z"/>
 <path opacity=".64" fill="url(#a)" d="M120 300C366 30 458 347 830 68V-170H0Z"/>
-<path stroke="#54ffdf" stroke-width="9" opacity=".5" fill="none" d="M0 350C220 80 340 285 480 99S692 153 820 46"/>
+<path stroke="#7acfd9" stroke-width="9" opacity=".5" fill="none" d="M0 350C220 80 340 285 480 99S692 153 820 46"/>
 </g></svg>

@@ -1,10 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 620">
-<defs> <linearGradient id="ice" x2=".7" y2=".5"><stop stop-color="#f2ffff"/><stop offset="1" stop-color="#72b9eb"/></linearGradient>
+<defs> <linearGradient id="ice" x2=".7" y2=".5"><stop stop-color="#f6fafb"/><stop offset="1" stop-color="#83c1da"/></linearGradient>
 </defs>
 <!-- Snow shelf and a little lookout -->
-<path fill="#07152b" d="m800 389-165 51-133 28-62 33 45 22 36 54 72 43h207Z"/>
-<path fill="#194675" d="m440 501 126-12-31 22 17 66-52-58zm155-13 125-30-78 42-33 60Z"/>
+<path fill="#082430" d="m800 389-165 51-133 28-62 33 45 22 36 54 72 43h207Z"/>
+<path fill="#195a75" d="m440 501 126-12-31 22 17 66-52-58zm155-13 125-30-78 42-33 60Z"/>
 <path fill="url(#ice)" d="M800 377Q717 390 655 420T530 449Q476 458 433 496L458 506 532 495 571 500 650 472 699 470 800 447Z"/>
-<path fill="#e6fcff" d="M433 496Q476 458 530 449T655 420Q717 390 800 377V389L689 417 644 440 527 461Z"/>
-<ellipse cx="589" cy="458" rx="57" ry="7" fill="#438bc4" opacity=".55"/>
+<path fill="#edf5f8" d="M433 496Q476 458 530 449T655 420Q717 390 800 377V389L689 417 644 440 527 461Z"/>
+<ellipse cx="589" cy="458" rx="57" ry="7" fill="#5597b2" opacity=".55"/>
 </svg>

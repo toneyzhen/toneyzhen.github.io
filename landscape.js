@@ -54,8 +54,7 @@
                     float ray = .32 + .42*noise(coord*53.) + .26*noise(coord*171.);
                     float glow = exp(-abs(y)*10.);
                     float sheet = smoothstep(-.035,.012,y)*exp(-max(y,0.)*5.6);
-                    vec3 tint = mix(vec3(.09,.98,.72),vec3(.24,.53,1.),smoothstep(.0,.27,y+.055*layer));
-                    tint = mix(tint, vec3(.66,.37,1.), smoothstep(.73,1.05,x+.12*sin(t))*.7);
+                    vec3 tint = mix(vec3(.16,.72,.52),vec3(.08,.42,.52),smoothstep(.0,.27,y+.055*layer));
                     color += tint * (sheet*ray*.67 + glow*.21) / (1.+layer*.72);
                 }
                 color *= .78 + .25*cos(6.*(uv.x-pointer));
