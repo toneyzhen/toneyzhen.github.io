@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Toney Zhen's portfolio — AI/ML projects, research experience, and skills in computer vision, deep learning, and full-stack development.">
+    <meta name="description" content="Explore Toney Zhen's AI and machine learning projects, from wireless fault detection to pedestrian recognition, with interactive demos and research at UC Irvine.">
     <title>Toney Zhen | AI/ML Portfolio</title>
     <link rel="canonical" href="https://toneyzhen.github.io/">
     <meta name="theme-color" content="#071525">
@@ -11,7 +11,7 @@
     <meta property="og:url" content="https://toneyzhen.github.io/">
     <meta property="og:title" content="Toney Zhen | AI/ML Engineer &amp; Researcher">
     <meta property="og:description" content="M.S. in AI at SJSU, open to full-time AI/ML engineering roles. Wireless signal diagnosis, vision-language model research and full-stack web apps.">
-    <meta property="og:image" content="https://toneyzhen.github.io/images/og-card.jpg?v=2">
+    <meta property="og:image" content="https://toneyzhen.github.io/images/og-card.jpg?v=3">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta property="og:image:alt" content="Toney Zhen, AI/ML Engineer and Researcher, M.S. in AI at SJSU, open to full-time AI/ML engineering roles">
@@ -21,7 +21,7 @@
     <link rel="apple-touch-icon" href="apple-touch-icon.png">
     <link rel="preload" href="fonts/inter.woff2?v=2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="fonts/space-grotesk.woff2?v=2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="style.css?v=57">
+    <link rel="stylesheet" href="style.css?v=58">
     <link rel="stylesheet" href="arctic.css?v=10">
     <link rel="stylesheet" href="interactions.css?v=4" media="print" onload="this.media='all'">
     <noscript><style>
@@ -40,9 +40,9 @@
     <script src="arctic.js?v=10" defer fetchpriority="low"></script>
     <link rel="stylesheet" href="landscape.css?v=4">
     <script src="landscape.js?v=5" defer fetchpriority="low"></script>
-    <script src="script.js?v=24" defer></script>
-    <link rel="stylesheet" href="portfolio.css?v=8">
-    <script defer src="portfolio.js?v=3"></script>
+    <script src="script.js?v=25" defer></script>
+    <link rel="stylesheet" href="portfolio.css?v=9">
+    <script defer src="portfolio.js?v=4"></script>
 </head>
 <body>
     <div class="snowflakes" id="snowflakes" aria-hidden="true"></div>
@@ -135,7 +135,7 @@
                             <li><strong>0.975</strong> macro-F1</li>
                             <li><strong>14,000+</strong> labeled plot images</li>
                         </ul>
-                        <p class="project-limit"><strong>Weakest spot:</strong> IQ imbalance, at 0.867 F1. The other six problems score 0.979 or higher.</p>
+                        <p class="project-limit"><strong>Main limitation:</strong> IQ imbalance, at 0.867 F1. The other six problems score 0.979 or higher.</p>
                         <div class="project-tags">
                             <span class="tag">Python</span>
                             <span class="tag">PyTorch</span>
@@ -151,11 +151,11 @@
 
                 <article class="project-card" id="project-vlm">
                     <div class="project-content">
-                        <h3>Memory Made These Models Worse</h3>
+                        <h3>When Memory Misleads Vision-Language Models</h3>
                         <p class="project-kind">AV Hallucination Study · AI safety · vision-language models</p>
                         <p>I tested whether two vision-language models could spot a pedestrian after missing them in earlier frames.</p>
                         <ul class="project-metrics" aria-label="Results">
-                            <li><strong>22–25 points</strong> accuracy lost with memory</li>
+                            <li><strong>22–25</strong> percentage points lost with memory</li>
                             <li><strong>145</strong> driving sequences</li>
                         </ul>
                         <p class="project-limit"><strong>Limits:</strong> only two small (7B) models were tested, so larger ones may behave differently.</p>
@@ -180,7 +180,7 @@
                         <p class="project-kind">Full-stack web app · cloud deployment</p>
                         <p>I built search, login and checkout for a movie store and deployed it on AWS with Docker and Kubernetes.</p>
                         <ul class="project-metrics" aria-label="Results">
-                            <li><strong>~8,000</strong> requests/min</li>
+                            <li><strong>~8,000</strong> requests/min in load tests</li>
                             <li><strong>20,000+</strong> movies</li>
                         </ul>
                         <div class="project-tags">
@@ -205,7 +205,7 @@
                     <div><button data-view="sideViewer">ToneyHQ &rarr;</button>
                         <p>I built a personal dashboard with AI tools for job searches, study quizzes and video summaries.</p>
                     </div>
-                    <div><a href="https://toneyzhen.github.io/health-optimizer/" target="_blank" rel="noopener">Health Optimizer</a> <a class="side-code" href="https://github.com/toneyzhen/health-optimizer" target="_blank" rel="noopener">Code</a>
+                    <div><a href="https://toneyzhen.github.io/health-optimizer/" target="_blank" rel="noopener">Health Optimizer</a> <a class="side-code" href="https://github.com/toneyzhen/health-optimizer" target="_blank" rel="noopener">Source code</a>
                         <p>Plain-language health research with free tools for planning your sleep, strength workouts and meals.</p></div>
                 </div>
             </div>
@@ -370,13 +370,13 @@
                     <div id="welcome" class="room-copy">
                         <small>Off the clock</small>
                         <h3>Inside my cabin</h3>
-                        <p>Make yourself at home. Pick a glowing spot to explore my books, music, travels and more.</p>
+                        <p>Make yourself at home. Select a glowing object to explore my books, music, travels and more.</p>
                     </div>
                     <div id="laptop" class="room-copy" hidden>
                         <small>On my laptop</small>
                         <h3>ToneyHQ</h3>
                         <p>I built my own dashboard to keep track of deadlines and turn my study notes into quizzes.</p>
-                        <img src="images/toneyhq-today.webp" alt="Today’s schedule and priorities in ToneyHQ" loading="lazy" decoding="async" width="1200" height="742">
+                        <a href="images/toneyhq-today.webp" target="_blank" rel="noopener" aria-label="Open the full ToneyHQ screenshot"><img src="images/toneyhq-today.webp" alt="Today’s schedule and priorities in ToneyHQ" loading="lazy" decoding="async" width="1200" height="742"></a>
                     </div>
                     <div id="pip" class="room-copy" hidden>
                         <img src="images/lookout.svg?v=3" width="142" height="102" loading="lazy" decoding="async" alt="">
@@ -387,7 +387,7 @@
                         <h3>Chess <a href="https://www.chess.com/member/toney02" target="_blank" rel="noopener">Toney02 on Chess.com ↗</a></h3>
                         <p>I was a Chess Club officer at UC Irvine. Can you find mate in one?</p>
                         <div class="chess" role="img" aria-label="White king f6, white queen g6, black king h8"></div>
-                        <p role="status" id="answer">White to move. Where should the queen go?</p>
+                        <p role="status" id="answer">White to move. Choose an outlined square or a move below.</p>
                         <div class="moves"><button>h6</button><button>g7</button><button>e8</button></div>
                     </div>
                     <div id="bookDetail" hidden>
@@ -423,6 +423,7 @@
                         <aside class="globe-panel">
                             <h3>My travels</h3>
                             <p class="log-meta" id="globePanelMeta"></p>
+                            <select id="placePicker" aria-label="Choose a place to visit" disabled><option value="">Choose a place</option></select>
                             <div class="globe-selected" id="globeSelected" aria-live="polite">
                                 <p class="log-hint">Drag to spin. Select a highlighted place to see where I’ve been.</p>
                             </div>
@@ -439,7 +440,7 @@
                         </div>
                         <div class="shelf-ledge" aria-hidden="true"></div>
                         <p class="log-hint shelf-foot">
-                            <span>Pick a book to take it off the shelf.</span>
+                            <span id="shelfHint">Select a book to see my notes.</span>
                             <a class="shelf-free" href="https://archive.org/details/texts" target="_blank" rel="noopener">Read books free on the Internet Archive</a>
                         </p>
                     </article>

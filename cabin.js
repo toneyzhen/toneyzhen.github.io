@@ -10,11 +10,12 @@ if (standalone) {
     standalone.replaceChildren(template.content.querySelector('.lodge'));
     // The shared cabin sits below an h1 here and below an h2 on the homepage.
     standalone.querySelectorAll('h3').forEach(heading => heading.setAttribute('aria-level', '2'));
-    import('./expedition.js?v=23');
+    import('./expedition.js?v=24');
 }
 
 const board = document.querySelector('.chess');
 const answer = document.getElementById('answer');
+const moves = [...document.querySelectorAll('.moves button')];
 function position(queen) {
     board.replaceChildren();
     for (let row = 8; row >= 1; row--) {
@@ -24,6 +25,13 @@ function position(queen) {
             if ((row + file.charCodeAt(0)) % 2 === 0) square.className = 'dark';
             square.textContent = id === 'f6' ? '♔' : id === queen ? '♕' : id === 'h8' ? '♚' : '';
             square.title = id;
+            const move = moves.find(b => b.textContent === id);
+            if (id === queen) square.classList.add('chosen');
+            else if (move) {
+                square.classList.add('candidate');
+                square.textContent = id;
+                square.onclick = () => move.click();
+            }
             square.setAttribute('aria-hidden', 'true');
             if (file === 'a') square.dataset.rank = row;
             if (row === 1) square.dataset.file = file;
@@ -33,11 +41,12 @@ function position(queen) {
     board.setAttribute('aria-label', 'White king f6, white queen ' + queen + ', black king h8');
 }
 position('g6');
-document.querySelectorAll('.moves button').forEach(button => {
+moves.forEach(button => {
     button.onclick = () => {
         const move = button.textContent;
         const mate = move === 'g7';
         position(move);
+        moves.forEach(b => b.setAttribute('aria-pressed', b === button));
         answer.textContent = mate ? 'Mate! The king on f6 protects the queen.' :
             'Check! The king can escape to ' + (move === 'h6' ? 'g8' : 'h7') + '. Try again.';
     };
@@ -63,11 +72,9 @@ function choose(key) {
     room.setAttribute('aria-label', key ? objects[key][0] : 'Inside my cabin');
     for (const panel of room.children) panel.hidden = panel.id !== id;
     room.scrollTop = 0;
+    strip.setAttribute('aria-label', key ? 'Cabin objects. Select the active object again to return.' : 'Cabin objects');
     document.querySelectorAll('[data-object]').forEach(b => b.setAttribute('aria-pressed', b.dataset.object === key));
-    const tab = strip.querySelector('[aria-pressed=true]');
-    if (tab && strip.clientWidth && (tab.offsetLeft < strip.scrollLeft || tab.offsetLeft + tab.offsetWidth > strip.scrollLeft + strip.clientWidth)) {
-        strip.scrollLeft = tab.offsetLeft - (strip.clientWidth - tab.offsetWidth) / 2;
-    }
+
 }
 for (const [key, [title, hint, id, [l,t,r,b]]] of Object.entries(objects)) {
     const spot = document.createElement('button');
@@ -75,13 +82,25 @@ for (const [key, [title, hint, id, [l,t,r,b]]] of Object.entries(objects)) {
     spot.setAttribute('aria-label', title);
     spot.setAttribute('aria-controls', id);
     const tab = spot.cloneNode();
-    tab.textContent = title;
+    tab.textContent = ({books:'Books', goals:'Goals', music:'Music', globe:'Travel', chess:'Chess'})[key] || title;
+    tab.removeAttribute('aria-label');
     strip.append(tab);
     Object.assign(spot.style, {left:l+'%',top:t+'%',width:(r-l)+'%',height:(b-t)+'%'});
     spot.dataset.hint = hint;
-    spot.onclick = tab.onclick = () => choose(selected === key && get('bookDetail').hidden ? null : key);
+    spot.onclick = tab.onclick = () => {
+        choose(selected === key && get('bookDetail').hidden ? null : key);
+        if (strip.clientWidth && room.getBoundingClientRect().top > innerHeight * .65) {
+            strip.scrollIntoView({block:'start'});
+        }
+    };
     get('spots').append(spot);
 }
+const small = matchMedia('(max-width:850px)');
+function syncTargets() {
+    for (const spot of get('spots').children) spot.tabIndex = small.matches ? -1 : 0;
+}
+small.addEventListener('change', syncTargets);
+syncTargets();
 choose(cabinLinks[location.hash]);
 function revealRoom(behavior) {
     room.tabIndex = -1;

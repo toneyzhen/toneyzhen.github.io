@@ -90,6 +90,10 @@
             spine.style.width = Math.max(24, Math.min(40, Math.round((book.pages || 320) / 12))) + 'px';
             spine.setAttribute('aria-label', `${book.title} by ${book.author}${book.reading ? ' (reading now)' : ''}`);
             spine.title = book.title;
+            const hint = $('shelfHint');
+            const initial = hint.textContent;
+            spine.onfocus = spine.onmouseenter = () => { hint.textContent = book.title; };
+            spine.onblur = spine.onmouseleave = () => { hint.textContent = initial; };
             spine.appendChild(el('span', null, book.title));
             spine.addEventListener('click', () => openBook(i));
             shelf.appendChild(spine);
@@ -282,6 +286,20 @@
 
     function renderPlaces(data) {
         places = data.places || [];
+        const picker = $('placePicker');
+        picker.disabled = !places.length;
+        for (const place of places) picker.add(new Option(place.name, place.name));
+        picker.onchange = () => {
+            if (picker.value) return selectPlace(picker.value);
+            selected = null;
+            $('globeSelected').textContent = 'Drag to spin or choose a place above.';
+            if (globe) {
+                globe.polygonAltitude(globe.polygonAltitude());
+                globe.polygonCapColor(globe.polygonCapColor());
+                globe.pointOfView({lat:34,lng:-98,altitude:1.65}, reduceMotion ? 0 : 600);
+                globe.controls().autoRotate = !reduceMotion;
+            }
+        };
         const states = places.filter((p) => p.type === 'state');
         const countries = places.filter((p) => p.type === 'country');
         const countryCount = countries.length + (states.length ? 1 : 0);
@@ -295,6 +313,7 @@
         const place = places.find(p => p.name === name);
         if (!place) return;
         selected = name;
+        $('placePicker').value = name;
         const panel = $('globeSelected');
         panel.replaceChildren();
 
@@ -454,7 +473,7 @@
             globeLoading.remove();
             if (selected) selectPlace(selected);
         } catch (err) {
-            showGlobeMessage("The 3D globe couldn't load in this browser. Please try again later.");
+            showGlobeMessage("The 3D globe couldn't load in this browser. Use the place list below.");
         }
     }
 
@@ -497,7 +516,17 @@
         $('npStatus').textContent = status;
         $('npTrack').textContent = track || '';
         $('npArtist').textContent = artist || '';
-        $('npArt').style.backgroundImage = art && !navigator.connection?.saveData ? `url("${art.replace(/"/g, '%22')}")` : '';
+        const cover = $('npArt');
+        cover.classList.add('missing');
+        cover.style.backgroundImage = '';
+        if (art && !navigator.connection?.saveData) {
+            const image = new Image();
+            image.onload = () => {
+                cover.style.backgroundImage = 'url(' + JSON.stringify(image.src) + ')';
+                cover.classList.remove('missing');
+            };
+            image.src = art;
+        }
     }
 
     function renderTopList(list, items, kind) {
