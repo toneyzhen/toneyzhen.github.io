@@ -1,5 +1,5 @@
 .study {
-    background: #08202b;
+    background: radial-gradient(ellipse 75% 540px at 85% 0, #154463, transparent), #071426;
 }
 
 .study main { padding-block: clamp(40px, 6vw, 80px); }
@@ -35,14 +35,16 @@
 }
 
 .study figure {
-    border-radius: 8px;
+    border-radius: 18px;
     border: 1px solid #426776;
     padding: 12px;
     background: #11313f;
+    box-shadow: 0 16px 60px #03091366;
 }
 
 .study figure img { display: block; width: 100%; height: auto; border-radius: 9px; }
 .study h2 { text-align: left; font-size: 26px; margin: 0 0 8px; line-height: 1.25; }
+.study h2::after { display: none; }
 .contribution {
     grid-template-columns: 1fr 4fr;
     align-items: start;
@@ -60,9 +62,9 @@
 }
 
 .pipeline details {
-    background: var(--card-bg);
+    background: linear-gradient(135deg, #173653, #0c2039);
     border: 1px solid #356274;
-    border-radius: 6px;
+    border-radius: 16px;
     position: relative;
 }
 

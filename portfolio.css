@@ -4,7 +4,7 @@ html:has(dialog[open]) { overflow:hidden }
     --text:#e3ebee; --heading:#f4f9fb; --muted:#bacfd7; --faint:#abc1cb;
     --accent:#9bcfd5; --section-alt-bg:#08202a; --card-bg:#11313f; --divider:#305362;
     background:#0b2632; color:var(--text); border:1px solid #385d6c;
-    border-radius:8px; overflow:hidden;
+    border-radius:22px; overflow:hidden;
 }
 .viewer {
     margin:auto; padding:0; width:min(94vw,760px); max-height:92dvh;
@@ -37,7 +37,7 @@ html:has(dialog[open]) { overflow:hidden }
 .hq-body { padding:16px 22px; font-size:15px; line-height:1.5 }
 .hq-body .project-tags { margin:12px 0 18px }
 .hq-body .demo-caption { margin-top:8px }
-.lodge { --accent:#e9b765; display:grid; grid-template-columns:56% minmax(0,1fr); margin:26px 0; scroll-margin-top:60px }
+.lodge { display:grid; grid-template-columns:56% minmax(0,1fr); max-width:1140px; margin:26px auto; scroll-margin-top:60px; box-shadow:0 18px 48px #04091242 }
 .scene { position:relative; align-self:center }
 .scene img:first-child { width:100%; height:auto; display:block }
 .little-pip { position:absolute; width:16%; height:auto; left:53%; top:72% }
@@ -62,7 +62,7 @@ html:has(dialog[open]) { overflow:hidden }
 .room-info {
     align-self:center; height:clamp(354px,32vw,374px); min-width:0; overflow:auto;
     display:grid; align-items:safe center; grid-template-columns:minmax(0,1fr);
-    font-size:15px; line-height:1.5; background:none;
+    font-size:15px; line-height:1.5; background:radial-gradient(ellipse at top right,#16314b,transparent 75%);
 }
 .room-info [hidden] { display:none!important }
 .room-info h3 { color:white; font:650 24px/1.15 'Space Grotesk',sans-serif }
@@ -100,7 +100,7 @@ html:has(dialog[open]) { overflow:hidden }
 #globeCard h3 { font-size:20px }
 #globeCard .globe-selected { grid-column:1/-1; font-size:13px; line-height:1.35 }
 @media(max-width:850px) {
-    .lodge { display:block; max-width:540px; margin-inline:auto }
+    .lodge { display:block; max-width:540px }
     #roomTabs { display:flex; gap:8px; overflow:auto; padding:12px 14px 8px; scrollbar-width:thin; scrollbar-color:#375f70 transparent }
     #roomTabs button { min-height:40px; flex:none; padding:10px 12px; border-radius:18px; background:#143442; color:white; border:1px solid #375f70; cursor:pointer }
     #roomTabs [aria-pressed=true] { color:#a8e0e6; border-color:#a8e0e6 }
@@ -155,9 +155,9 @@ html:has(dialog[open]) { overflow:hidden }
 
 @media(max-width:600px) { #globeCard .globe-stage { height:220px } }
 
-.experience-grid { display:grid; gap:36px }
-.work-entry { display:grid; grid-template-columns:minmax(0,1fr) 31%; border-top:1px solid var(--divider); padding-top:28px }
-.work-copy { padding:0 36px 0 0 }
+.experience-grid { display:grid; gap:20px; max-width:1120px; margin:auto }
+.work-entry { display:grid; grid-template-columns:minmax(0,1fr) 31%; overflow:hidden; border-radius:20px; background:var(--card-bg); border:1px solid var(--ice-border) }
+.work-copy { padding:22px 28px; align-self:center }
 .work-org { display:flex; gap:12px; align-items:center; color:var(--muted); font-size:15px; font-weight:550 }
 .work-logo { display:grid; place-items:center; overflow:hidden; width:84px; height:38px; flex:none; background:#065387; border-radius:7px }
 .work-logo.uci img { width:144px; height:auto; max-width:none; margin:0 0 -11px 1px; align-self:start; clip-path:inset(0 46.8% 49% 0); transform:translateY(7px) }
@@ -170,7 +170,7 @@ html:has(dialog[open]) { overflow:hidden }
 .work-points li::marker { color:var(--accent) }
 .work-points li+li { margin-top:5px }
 .work-copy .project-tags { margin:14px 0 0; list-style:none }
-.work-art { display:flex; flex-direction:column; justify-content:center; background:#2b5768; border-radius:6px; overflow:hidden; align-self:start; color:#dcebf0; margin:0; min-width:0 }
+.work-art { display:flex; flex-direction:column; justify-content:center; background:linear-gradient(#08203e 45%,#264965 55%); color:#cdeaff; margin:0; min-width:0 }
 .work-art svg { width:100%; display:block }
 .work-art figcaption { text-align:center; font-size:12px; padding:0 6px 12px }
 .scan { opacity:0 }
@@ -184,10 +184,10 @@ html:has(dialog[open]) { overflow:hidden }
 @keyframes locate { from { opacity:0; transform:translateY(-6px) } to { opacity:1; transform:none } }
 @media(max-width:800px) {
     .work-entry { grid-template-columns:1fr }
-    .work-copy { padding:0 0 18px }
+    .work-copy { padding:18px }
     .work-org { font-size:14px }
     .work-art svg { width:238px; max-width:100%; height:auto; mask-image:linear-gradient(to right,transparent,#000 5%,#000 95%,transparent) }
-    .work-art { align-items:center }
+    .work-art { background:linear-gradient(#08203e,#204c68 40%,#17365a 42%,#17365a 63%,#264965 64%); align-items:center }
     .work-art figcaption { padding:7px }
     .work-results { gap:3px 12px }
 }

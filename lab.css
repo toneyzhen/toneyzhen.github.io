@@ -2,9 +2,9 @@
 .lab {
     margin: 36px 0;
     padding: clamp(16px,3vw,32px);
-    background: #0c2e3d;
+    background: radial-gradient(ellipse at top right, #163b54, transparent 75%), #0b2038;
     border: 1px solid #366476;
-    border-radius: 8px;
+    border-radius: 22px;
     color: #f2f8fa;
     color-scheme: dark;
     --accent: #9ad0d6;
@@ -17,7 +17,7 @@
     background: #103849;
     color: inherit;
     font: 600 14px Inter, sans-serif;
-    border-radius: 4px;
+    border-radius: 24px;
     padding: 8px 15px;
     min-height: 44px;
     min-width: 44px;

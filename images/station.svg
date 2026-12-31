@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 120" preserveAspectRatio="none">
+<style>
+ #day:target ~ .structure .windows { fill: #67a2bd; }
+ @media (prefers-reduced-motion: no-preference) {
+    .signal { animation: pulse 3s ease-in-out infinite; }
+    @keyframes pulse { 0%,100% { opacity: .2 } 45% { opacity: 1 } }
+ }
+</style>
+<g id="day"/>
+<defs>
+ <path id="fir" d="M0 0-9 22-5 21-16 38-9 36-19 53H19L9 36 16 38 5 21 9 22Z" fill="#19456b" stroke="#729bc3" stroke-width="1"/>
+ <g id="forest">
+   <use href="#fir" transform="translate(0 56) scale(.85)"/>
+   <use href="#fir" transform="translate(24 39) scale(1.2)"/>
+   <use href="#fir" transform="translate(41 68) scale(.68)"/>
+   <use href="#fir" transform="translate(63 76) scale(.45)"/>
+ </g>
+ <linearGradient id="snow" x2="0" y2="1"><stop stop-color="#75c9fa" stop-opacity=".32"/><stop offset="1" stop-color="#75c9fa" stop-opacity="0"/></linearGradient>
+ <path id="pine" d="M0 0l-8 15h4l-9 14h5l-10 15h36L8 29h5L4 15h4Z" fill="#316588"/>
+</defs>
+<path fill="url(#snow)" d="M0 42 70 76 176 30 231 63 289 44 410 99 580 116 813 90 941 34 985 65 1098 32 1200 76V120H0Z"/>
+<path fill="none" stroke="#96dbff" opacity=".35" d="M0 42 70 76 176 30 231 63 289 44 410 99M813 90 941 34 985 65 1098 32 1200 76"/>
+<path fill="#719cca" opacity=".26" d="M0 96 96 57 140 68 176 30 235 95 166 52 161 69 124 80 90 73ZM1200 92 1098 32 1120 66 1096 56 1060 91 944 35 974 74 939 54 874 94 950 77 1058 106Z"/>
+<use href="#forest" x="230"/><use href="#forest" transform="translate(960 0) scale(-1 1)"/>
+<path d="M0 92Q115 84 213 95T420 112M800 112Q923 77 1036 94T1200 91V120H0Z" fill="url(#snow)"/>
+<g class="structure" transform="translate(1020 0)" fill="#163556" stroke="#70b4d8" stroke-width="1.5" stroke-linejoin="round"><path d="M-12 96V75H3V58H63V75H85V96ZM-16 75H88M-2 58 11 49H57L69 58M-5 97V104M77 97V104"/>
+ <path d="M76 75 68 21 60 75M64 45 74 55 61 64M72 45 62 55 75 64M50 33H86M68 21V9M5 49V32L26 37 5 43" fill="#33567e"/>
+ <path fill="#ff6c65" d="M6 32 26 37 6 43Z"/>
+ <circle class="signal" cx="68" cy="10" r="3" fill="#ff7755"/>
+ <path class="windows" fill="#ffe69e" d="M9 64H20V71H9ZM25 64H36V71H25ZM41 64H52V71H41ZM-5 81H6V88H-5ZM38 81H50V88H38Z"/>
+ <path d="M14 96V79H28V96M11 98H31M8 102H34" fill="none"/></g>
+<use href="#pine" x="32" y="61"/><use href="#pine" x="65" y="66"/><use href="#pine" x="1140" y="58"/><use href="#pine" x="1174" y="66"/>
+<path d="M0 100Q130 112 255 93T540 119M735 117Q900 85 1000 98T1200 91" fill="none" stroke="#73bbe6" opacity=".5"/>
+</svg>
