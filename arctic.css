@@ -164,13 +164,19 @@ nav.container { gap: clamp(12px, 2vw, 30px); }
     color-scheme: dark;
 }
 #query::placeholder { color: #c4dae4; }
+#searchHelp { color:#bacfd7; margin-top:8px; font-size:13px }
+#query:focus ~ #results > :first-child { background:#21465a; box-shadow:inset 3px 0 #79dfcf }
 #results { max-height: 43dvh; overflow: auto; margin: 14px 0 0; }
+#results small { color:#bacfd7; font-size:12px; margin-left:8px }
 #results a, #explorer #results button {
     text-decoration: none;
     color: inherit;
     text-align: left;
     width: 100%;
-    display: block;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 44px;
     border-radius: 8px;
     padding: 10px 12px;
 }

@@ -8,7 +8,9 @@ if (standalone) {
     const template = document.createElement('template');
     template.innerHTML = await response.text();
     standalone.replaceChildren(template.content.querySelector('.lodge'));
-    import('./expedition.js?v=22');
+    // The shared cabin sits below an h1 here and below an h2 on the homepage.
+    standalone.querySelectorAll('h3').forEach(heading => heading.setAttribute('aria-level', '2'));
+    import('./expedition.js?v=23');
 }
 
 const board = document.querySelector('.chess');
@@ -82,11 +84,15 @@ for (const [key, [title, hint, id, [l,t,r,b]]] of Object.entries(objects)) {
 }
 choose(cabinLinks[location.hash]);
 function revealRoom(behavior) {
+    room.tabIndex = -1;
+    room.focus({preventScroll:true});
     const lodge = room.closest('.lodge');
     const target = lodge.offsetHeight + 80 > innerHeight ? room : lodge;
     target.scrollIntoView({block:'center', behavior});
 }
-if (selected) revealRoom('instant');
+if (selected) {
+    revealRoom('instant');
+}
 
 // Palette shortcuts should reveal the same panel as the corresponding object.
 document.addEventListener('click', e => {

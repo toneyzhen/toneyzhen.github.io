@@ -85,25 +85,69 @@
             byId('mapPanel').hidden = !isMap;
             byId('explorerTitle').textContent = isMap ? 'Skills by project' : 'Find anything';
             if (!isMap) { query.value = ''; search(); }
-            if (!dialog.open) dialog.showModal();
+            if (!dialog.open) {
+                if (document.activeElement === document.body) byId('commands').focus({preventScroll:true});
+                dialog.showModal();
+            }
             (isMap ? map.querySelector('[aria-pressed="true"]') : query).focus();
         }
         const commands = [
-            ['Featured projects', '#projects'], ['Draw a digit (neural network)', 'digits.html'],
-            ['RF capture replay', 'rf.html#lab'],
-            ['Pedestrian challenge', 'vlm.html#lab'], ['Load balancing simulator', 'fabflix.html#lab'], ['Experience', '#experience'], ['Education', '#education'],
-            ['About me', '#about'], ['Contact', '#contact'], ['View resume', () => byId('resumeLink').click()],
-            ['Skills by project', () => openPanel(true)], ['RF troubleshooting', 'rf.html'],
-            ['Driving scene study', 'vlm.html'], ['FabFlix MovieMart', 'fabflix.html'],
-            ['Side projects', '#sideWork'], ['Explore the globe', '#globeCard'],
-            ['2027 goals', '#goals'], ['GitHub', 'https://github.com/toneyzhen'],
-            ['Email Toney', document.querySelector('#contact a[href^="mailto:"]').href],
-            ['Toggle daylight', () => sky.click()]
+            ['Featured projects', '#projects', 'portfolio work'],
+            ['Experience', '#experience', 'research internship UCI Pan UC Irvine FGDC Federal Geographic Data Committee LAMMPS NumPy SciPy Matplotlib'],
+            ['Education', '#education', 'SJSU San Jose State UCI UC Irvine masters degree school graduation'],
+            ['About me', '#about', 'cabin hobbies'],
+            ['Contact', '#contact', 'get in touch hire'],
+            ['View resume', () => byId('resumeLink').click(), 'cv download pdf'],
+            ['Skills by project', () => openPanel(true), 'tech stack technologies'],
+            ['RF troubleshooting', 'rf.html', 'AI RF troubleshooting assistant wireless signal faults machine learning computer vision Python PyTorch scikit-learn CNN ResNet deep learning'],
+            ['Driving scene study', 'vlm.html', 'memory made these models worse AV hallucination study machine learning research VLM vision language models Qwen LLaVA Python'],
+            ['FabFlix MovieMart', 'fabflix.html', 'AWS Docker Kubernetes Java MySQL full stack movie store'],
+            ['Draw a digit', 'digits.html', 'neural network classifier machine learning'],
+            ['RF capture replay', 'rf.html#lab', 'explore captures'],
+            ['Pedestrian challenge', 'vlm.html#lab', 'driving'],
+            ['Load balancing simulator', 'fabflix.html#lab', 'traffic'],
+            ['Side projects', '#sideWork'],
+            ['ToneyHQ', () => document.querySelector('[data-view="sideViewer"]').click(), 'dashboard React TypeScript FastAPI SQLite Python'],
+            ['Health Optimizer', document.querySelector('#sideWork a').href, 'healthoptimizer sleep workouts meals'],
+            ['Bookshelf', '#bookshelf', 'books reading Goodreads'],
+            ['2027 goals', '#goals', 'vision board'],
+            ['Record player', '#musicCard', 'music Spotify artists tracks'],
+            ['Laptop', '#laptop', 'ToneyHQ'],
+            ['Explore the globe', '#globeCard', 'travel places'],
+            ['Chessboard', '#puzzle', 'chess puzzle'],
+            ['Meet Pip', '#pip', 'penguin'],
+            ['GitHub', byId('ghCard').querySelector('a').href, 'code profile'],
+            ['LinkedIn', document.querySelector('#contact a[href*="linkedin"]').href, 'profile'],
+            ['Chess.com', byId('puzzle').querySelector('a').href],
+            ['Email Toney', document.querySelector('#contact a[href^="mailto:"]').href, 'mail contact'],
+            ['Toggle daylight', () => sky.click(), 'dark light night mode theme']
         ];
+        const normalize = text => text.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]/g, '');
+        // Allow a single typo for longer words, without fuzzy-matching acronyms.
+        function closeWord(a,b) {
+            if (a.length < 5 || Math.abs(a.length-b.length) > 1) return false;
+            let i = 0;
+            while (i < a.length && a[i] === b[i]) i++;
+            if (a.length !== b.length) return a.slice(i + (a.length>b.length)) === b.slice(i + (b.length>a.length));
+            return a.slice(i+1) === b.slice(i+1) ||
+                (a[i] === b[i+1] && b[i] === a[i+1] && a.slice(i+2) === b.slice(i+2));
+        }
         function search() {
             results.replaceChildren();
-            for (const [label, action] of commands) {
-                if (!label.toLowerCase().includes(query.value.trim().toLowerCase())) continue;
+            const term = normalize(query.value);
+            const words = query.value.trim().split(/\s+/).map(normalize).filter(Boolean);
+            const matches = [];
+            for (const [label, action, keywords = ''] of commands) {
+                const name = normalize(label);
+                let rank = name === term ? 0 : name.startsWith(term) ? 1 : name.includes(term) ? 2 : 3;
+                const haystack = name + ' ' + normalize(keywords);
+                if (rank === 3 && !words.every(word => haystack.includes(word))) {
+                    if (!label.split(' ').some(word => closeWord(term,normalize(word)))) continue;
+                    rank = 4;
+                }
+                matches.push({label, action, rank});
+            }
+            for (const {label, action} of matches.sort((a,b) => a.rank - b.rank)) {
                 const item = make(typeof action === 'string' ? 'a' : 'button', label);
                 if (typeof action === 'string') {
                     item.href = action;
@@ -113,9 +157,15 @@
                     }
                 }
                 else item.onclick = () => { dialog.close(); action(); };
+                const category = typeof action === 'function' ? 'Action'
+                    : action.startsWith('https:') ? 'External link'
+                    : action.startsWith('#') ? (byId(action.slice(1))?.closest('.lodge') ? 'Cabin' : 'Section')
+                    : action.startsWith('mailto:') ? 'Email' : 'Project';
+                item.append(make('small', category));
                 results.append(item);
             }
             if (!results.children.length) results.textContent = 'No matches. Try “projects” or “resume”.';
+            byId('searchStatus').textContent = matches.length === 1 ? '1 result' : matches.length + ' results';
             results.scrollTop = 0;
         }
         dialog.addEventListener('click', e => {
@@ -128,7 +178,15 @@
         byId('skillsMap').onclick = () => openPanel(true);
         query.oninput = search;
         byId('commandPanel').onkeydown = e => {
-            if (e.key === 'Enter' && e.target === query) results.firstElementChild?.click();
+            if (e.key === 'Escape' && !e.isComposing) {
+                e.preventDefault();
+                dialog.close();
+                return;
+            }
+            if (e.key === 'Enter' && e.target === query && !e.isComposing) {
+                e.preventDefault();
+                results.firstElementChild?.click();
+            }
             if (!['ArrowDown','ArrowUp'].includes(e.key)) return;
             e.preventDefault();
             const items = [query, ...results.children];
