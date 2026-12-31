@@ -1,10 +1,10 @@
 {
-  "updated": "2026-12-30T22:59+00:00",
+  "updated": "2026-12-31T21:30+00:00",
   "recent": {
-    "name": "the cure",
+    "name": "cigarette smoke",
     "artist": "Olivia Rodrigo",
     "art": "https://i.scdn.co/image/ab67616d00001e025cf234eeb7a2edf44bf64a46",
-    "playedAt": 1798667610
+    "playedAt": 1798702058
   },
   "topArtists": [
     {
@@ -25,12 +25,12 @@
   ],
   "topTracks": [
     {
-      "name": "Hollywood",
-      "artist": "Future"
-    },
-    {
       "name": "Velvet",
       "artist": "Koven Wei, SUGAR"
+    },
+    {
+      "name": "Hollywood",
+      "artist": "Future"
     },
     {
       "name": "opposite",
