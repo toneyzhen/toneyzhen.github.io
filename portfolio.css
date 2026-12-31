@@ -37,7 +37,7 @@ html:has(dialog[open]) { overflow:hidden }
 .hq-body { padding:16px 22px; font-size:15px; line-height:1.5 }
 .hq-body .project-tags { margin:12px 0 18px }
 .hq-body .demo-caption { margin-top:8px }
-.lodge { display:grid; grid-template-columns:56% minmax(0,1fr); max-width:1140px; margin:26px auto; scroll-margin-top:60px; box-shadow:0 18px 48px #04091242 }
+.lodge { display:grid; grid-template-columns:56% minmax(0,1fr); max-width:1140px; margin:26px auto; scroll-margin-top:calc(var(--header-h,65px) + 14px); box-shadow:0 18px 48px #04091242 }
 .scene { position:relative; align-self:center }
 .scene img:first-child { width:100%; height:auto; display:block }
 .little-pip { position:absolute; width:16%; height:auto; left:53%; top:72% }
@@ -236,7 +236,7 @@ html:has(dialog[open]) { overflow:hidden }
     border:0; border-top:1px solid var(--divider);
     cursor:pointer; font:600 14px Inter,sans-serif;
 }
-.demo-toggle::after { content:'+'; margin-left:10px }
+.demo-toggle::after { content:'+'; display:inline-block; margin-left:10px }
 .demo-toggle[aria-expanded=true]::after { content:'\2212' }
 .demo-toggle:hover { text-decoration:underline; text-underline-offset:4px }
 .demo-toggle:focus-visible { outline-offset:-4px }
@@ -284,6 +284,7 @@ html:has(dialog[open]) { overflow:hidden }
     #roomInfo { max-height:460px }
 }
 @media(max-width:600px) {
+    .project-metrics li { flex:1 }
     .demo-walk .demo-caption { line-height:1.55 }
 }
 @media(prefers-reduced-motion:no-preference) {
@@ -301,6 +302,8 @@ html:has(dialog[open]) { overflow:hidden }
 @media(max-width:768px) {
     .quick-resume { display:inline-flex; align-items:center; align-self:center; font-size:13px; padding:7px 11px; min-height:38px }
     header:has(.quick-resume) #navMenu li:last-child { display:none }
+    #navMenu { top:calc(100% + 11px); gap:0 }
+    #navMenu a { padding-block:14px }
     nav.container .tools { gap:1px }
 }
 @media(max-width:415px) {

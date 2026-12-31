@@ -2458,6 +2458,7 @@ main :is(a, button, input, summary, [tabindex="0"]) { scroll-margin-top:calc(var
     display: grid;
     grid-template-columns: 1fr auto;
     align-items: baseline;
+    align-content: start;
     gap: 2px 12px;
     padding: 16px 22px;
 }
@@ -3028,6 +3029,8 @@ main :is(a, button, input, summary, [tabindex="0"]) { scroll-margin-top:calc(var
 
     .demo-walk input[type="range"] {
         align-self: start;
+        height: 36px; /* lines up with the Play button */
+        margin-top: 8px;
     }
 
     [data-demo="rf"] .demo-walk-mock {

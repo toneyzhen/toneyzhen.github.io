@@ -34,15 +34,28 @@ document.querySelector('nav').addEventListener('focusout', e => {
 // Keep the requested destination anchored while late demos, fonts and activity
 // cards change its position. User input always takes precedence.
 (() => {
-    let target, frame;
-    function align() {
+    let target, frame, glide, restedAt;
+    function align(behavior) {
         if (!target || !target.offsetWidth || document.querySelector('dialog[open]')) return;
         const offset = target.getBoundingClientRect().top - parseFloat(getComputedStyle(target).scrollMarginTop);
-        if (Math.abs(offset) > 2) target.scrollIntoView({behavior: 'instant'});
+        if (Math.abs(offset) > 2) target.scrollIntoView({behavior});
+    }
+    // An instant correction would cut a clicked link's smooth scroll short, so
+    // wait for the page to come to rest, then ease over whatever is left.
+    function settle() {
+        clearTimeout(glide);
+        glide = setTimeout(() => {
+            glide = 0;
+            if (!target || scrollY === restedAt) return;
+            restedAt = scrollY;
+            align('auto');
+            settle();
+        }, 150);
     }
     function schedule() {
+        if (glide) return;
         cancelAnimationFrame(frame);
-        frame = requestAnimationFrame(align);
+        frame = requestAnimationFrame(() => align('instant'));
     }
     function track() {
         target = document.getElementById(location.hash.slice(1));
@@ -57,7 +70,11 @@ document.querySelector('nav').addEventListener('focusout', e => {
         if (!link || e.defaultPrevented || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
         target = document.getElementById(link.hash.slice(1));
         if (target?.closest('.lodge')) target = null;
+        cancelAnimationFrame(frame);
+        restedAt = undefined;
+        settle();
     });
+    window.addEventListener('scroll', () => { if (glide) settle(); }, {passive: true});
     window.addEventListener('hashchange', () => {
         // Native clicks already start a smooth scroll. Leave it alone unless
         // the document changes size underneath it.

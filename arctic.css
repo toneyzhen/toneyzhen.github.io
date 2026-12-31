@@ -130,7 +130,7 @@ nav.container { gap: clamp(12px, 2vw, 30px); }
 
 /* Command palette and project constellation */
 #explorer {
-    margin: auto;
+    margin: 9dvh auto auto; /* fixed top edge, so it stays put while results change */
     background: #0b2a37;
     color: #edf5f7;
     width: min(520px, 94vw);
@@ -165,6 +165,7 @@ nav.container { gap: clamp(12px, 2vw, 30px); }
 }
 #query::placeholder { color: #c4dae4; }
 #searchHelp { color:#bacfd7; margin-top:8px; font-size:13px }
+@media (hover: none) { #searchHelp { display: none; } }
 #query:focus ~ #results > :first-child { background:#21465a; box-shadow:inset 3px 0 #79dfcf }
 #results { max-height: 43dvh; overflow: auto; margin: 14px 0 0; }
 #results small { color:#bacfd7; font-size:12px; margin-left:8px }
@@ -256,6 +257,8 @@ nav.container { gap: clamp(12px, 2vw, 30px); }
     --chip-text: #cee2e9;
     color: var(--text);
 }
+html.day { scrollbar-color: #86a5b1 #e9f2f5; }
+.day body { scrollbar-color: auto; }
 .day :is(.project-card, .log-card, .edu):hover { border-color: #5686a2; }
 .day :is(#home,#projects,#experience,#about,header) :focus-visible { outline-color: #147092; }
 .day .project-img :focus-visible { outline-color: #a0dae0; }
@@ -267,10 +270,10 @@ nav.container { gap: clamp(12px, 2vw, 30px); }
 .day .nav-resume-btn { color: #0b1f28; }
 .day .edu-leg > :first-child::after { filter: brightness(.6); }
 @media (min-width: 769px) {
-    .day .summit { mask-image: linear-gradient(to right, transparent 20%, black 46%, black 94%, transparent 106%), linear-gradient(black 70%, transparent); }
+    .day .summit { mask-image: linear-gradient(to right, transparent 14%, #0002 24%, #0009 38%, black 52%, black 94%, transparent 106%), linear-gradient(black 70%, transparent); }
 }
 @media (min-width: 1850px) {
-    .day .summit { mask-image: linear-gradient(to right, transparent 20%, black 46%, black 80%, transparent), linear-gradient(black 70%, transparent); }
+    .day .summit { mask-image: linear-gradient(to right, transparent 14%, #0002 24%, #0009 38%, black 52%, black 80%, transparent), linear-gradient(black 70%, transparent); }
 }
 @media (prefers-reduced-motion: reduce) {
     .summit::before { animation: none; }

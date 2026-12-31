@@ -44,6 +44,7 @@
 .lab .demo-trace { height: auto; max-height: 144px; background: #08202b; }
 .scores { display: grid; gap: 10px; margin: 18px 0; font-size: 14px; font-variant-numeric: tabular-nums; }
 .scores > div { display: grid; grid-template-columns: 155px 1fr 54px 96px; gap: 12px; align-items: center; }
+.scores > div > :first-child::first-letter { text-transform: uppercase; }
 .meter { height: 8px; border-radius: 4px; background: #295061; position: relative; }
 .meter i { display: block; height: 100%; border-radius: inherit; background: #97c8ce; }
 .meter b { position: absolute; top: -3px; height: 14px; width: 2px; background: white; }

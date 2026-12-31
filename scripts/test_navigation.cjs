@@ -48,6 +48,20 @@ async function run() {
                 assert.ok(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
                 await visit('');
             }
+            // Content that loads mid-scroll must not cut the glide short with a jump.
+            const steps = await p.evaluate(async () => {
+                const seen = [];
+                document.querySelector('#navMenu a[href="#contact"]').click();
+                for (const start = performance.now(); performance.now() - start < 2500;) {
+                    await new Promise(requestAnimationFrame);
+                    if (seen.length === 5) document.querySelector('#about').style.paddingTop = '150px';
+                    seen.push(scrollY);
+                }
+                return seen;
+            });
+            assert.ok(new Set(steps).size > 15, 'section scroll jumped: ' + [...new Set(steps)]);
+            await aligned('contact');
+            await visit('');
             await p.click('#commands');
             for (const term of ['Python','memory','VLM','RF','UCI','LinkedIn','ToneyHQ','chess','books','music','cabin','r\u00e9sum\u00e9','proejcts']) {
                 assert.ok(await p.$eval('#query',(input,term) => {

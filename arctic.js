@@ -10,6 +10,7 @@
         function updateSky() {
             sky.title = skyLabel();
             sky.setAttribute('aria-label', sky.title);
+            document.querySelector('meta[name=theme-color]').content = root.classList.contains('day') ? '#f8fbfc' : '#071525';
         }
         sky.hidden = false;
         updateSky();
