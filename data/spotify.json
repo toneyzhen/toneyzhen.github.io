@@ -1,10 +1,10 @@
 {
-  "updated": "2026-12-31T21:30+00:00",
+  "updated": "2027-01-01T21:48+00:00",
   "recent": {
-    "name": "cigarette smoke",
+    "name": "drop dead",
     "artist": "Olivia Rodrigo",
     "art": "https://i.scdn.co/image/ab67616d00001e025cf234eeb7a2edf44bf64a46",
-    "playedAt": 1798702058
+    "playedAt": 1798795586
   },
   "topArtists": [
     {
@@ -33,15 +33,15 @@
       "artist": "Future"
     },
     {
-      "name": "opposite",
-      "artist": "Sabrina Carpenter"
-    },
-    {
       "name": "Nicole Kidman",
       "artist": "ADÉLA"
     },
     {
       "name": "Ain't In LA",
+      "artist": "ADÉLA"
+    },
+    {
+      "name": "Superscar",
       "artist": "ADÉLA"
     }
   ]
